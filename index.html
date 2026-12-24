@@ -635,6 +635,19 @@ body{background:radial-gradient(ellipse at 18% 12%,#f9dff0 0%,transparent 42%),r
 @media(max-width:360px){.vibe-machine{padding:15px 11px}.vibe-prompt,.vibe-result{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.vibe-orbit span.spinning{animation:none!important}}
 
+
+/* Since You Asked — a cheeky little gift request reveal. */
+.gift-request{width:100%;max-width:390px;margin:20px auto 4px;padding:18px 16px;border:1px solid #e8c98e66;border-radius:20px;background:linear-gradient(145deg,#fff4df14,#ffffff05);box-shadow:inset 0 1px #ffffff20,0 12px 34px #0003}
+.gift-request .gift-kicker{font:700 9px system-ui,sans-serif;letter-spacing:.2em;color:#f0d39d}
+.gift-request h2{font:italic 25px/1.15 Georgia,serif;color:#fff0d0;margin:10px 0}
+.gift-request p{font:13px/1.65 system-ui,sans-serif;color:#e2e6f0;margin:8px auto;max-width:330px}
+.gift-request .gift-fakes{display:grid;gap:7px;margin:13px 0}
+.gift-request .gift-fakes span{display:block;padding:9px 11px;border:1px solid #e8c98e35;border-radius:12px;background:#090f203f;color:#f3e8d2;font:12px/1.45 system-ui,sans-serif}
+.gift-request button{margin-top:10px;max-width:100%;white-space:normal;line-height:1.45;letter-spacing:.08em}
+.gift-request .gift-real{margin-top:14px;padding:14px 13px;border:1px solid #e8c98e77;border-radius:15px;background:linear-gradient(145deg,#e8c98e18,#ffffff08);color:#fff0d0;font:13px/1.75 system-ui,sans-serif;animation:appear .65s ease both}
+.gift-request .gift-real strong{display:block;color:#ffe2a9;margin-bottom:6px;font:italic 18px Georgia,serif}
+@media(max-width:360px){.gift-request{padding:15px 11px}.gift-request h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.gift-request .gift-real{animation:none}}
 </style>
 </head>
 <body>
@@ -704,6 +717,23 @@ body{background:radial-gradient(ellipse at 18% 12%,#f9dff0 0%,transparent 42%),r
     <div class="vibe-orbit" aria-hidden="true"><span id="vibeOrb">✦</span></div>
     <button class="vibe-button" id="vibeButton" type="button">Check Mimi's 2027 vibe ✨</button>
     <p class="vibe-result hidden" id="vibeResult" aria-live="polite"></p>
+  </div>
+  <div class="gift-request" id="giftRequest">
+    <div class="gift-kicker">SINCE YOU ASKED… 👀</div>
+    <h2>My very important<br>gift request.</h2>
+    <p>Remember when you asked me what gift I want? Well… pinag-isipan ko talaga. HAHAHA. 😂</p>
+    <div class="gift-fakes" aria-label="A few definitely serious gift options">
+      <span>🍟 A lifetime supply of snacks. Non-negotiable.</span>
+      <span>😂 Unlimited kulit privileges. No refunds.</span>
+      <span>🎟️ One VIP pass to annoy you occasionally.</span>
+      <span>👀 A little more of your time… ay, wait.</span>
+    </div>
+    <button type="button" id="giftRequestReveal">REVEAL HER VERY IMPORTANT GIFT REQUEST ✨</button>
+    <div class="gift-real hidden" id="giftRequestReal" aria-live="polite">
+      <strong>Okay, here's my actual answer. 🤍</strong>
+      Honestly, I don't think it's something you can wrap or put in a box. I'd rather have more chances to know you, hear your random stories, share silly moments, and make little memories with you. Nothing grand naman. Just more little moments, whenever life allows.
+      <p>So ayun. That's my gift request. You can start granting it by telling me one random thing about yourself that I don't know yet. HAHAHA. No pressure, Mimi. 😌</p>
+    </div>
   </div>
   <button class="next-scene" data-next="3">Make a wish</button>
 </div>
@@ -960,6 +990,13 @@ document.getElementById('vibeButton').addEventListener('click',()=>{
    playSfx('reveal');
   }
  },115);
+});
+document.getElementById('giftRequestReveal').addEventListener('click',function(){
+ const reveal=document.getElementById('giftRequestReal');
+ reveal.classList.remove('hidden');
+ this.textContent='REQUEST OFFICIALLY SUBMITTED. 😂';
+ this.disabled=true;
+ playSfx('reveal');
 });
 document.getElementById('vanishTrigger').addEventListener('click',function(){this.classList.add('hidden');const note=document.createElement('p');note.className='vanish-message';note.textContent='Oops… this little thought almost floated away: I hope something unexpectedly lovely finds you this year. ✨';this.insertAdjacentElement('afterend',note);setTimeout(()=>{note.remove();document.getElementById('vanishReveal').classList.remove('hidden')},3300)});document.getElementById('vanishReveal').addEventListener('click',function(){this.classList.add('hidden');document.getElementById('vanishKept').classList.remove('hidden')});
 document.getElementById('orbitButton').addEventListener('click',function(){this.classList.add('orbit-active');this.textContent='✦';this.disabled=true;document.getElementById('orbitNote').classList.remove('hidden')});document.getElementById('giftBox').addEventListener('click',function(){this.textContent='✦';this.classList.add('orbit-active');this.disabled=true;document.getElementById('giftNote').classList.remove('hidden');document.getElementById('finish').classList.remove('hidden')});document.getElementById('makeStar').addEventListener('click',function(){if(this.dataset.done)return;this.dataset.done='1';this.classList.add('chosen');this.textContent='✧';this.disabled=true;document.getElementById('wish').textContent='Your wish is on its way…';document.getElementById('constellation').classList.remove('hidden');setTimeout(()=>{document.getElementById('wish').textContent='Look. Your little star found its place.';document.getElementById('finaleLine').classList.remove('hidden');document.getElementById('giftWrap').classList.remove('hidden');fireworks()},1900)});
