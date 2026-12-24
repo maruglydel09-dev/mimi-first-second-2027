@@ -522,6 +522,37 @@ body :is(.num,.signature,.finale-line,.eyebrow){color:#49316f;font-weight:800}
 }
 .chaos-toast .chaos-card button:active{transform:translateY(2px);box-shadow:0 2px 0 #68417f!important}
 .chaos-toast .chaos-card .memory-orbit{color:#241532!important;font-weight:900!important}
+/* VISIT-BY-VISIT COUNTDOWN TEASER */
+.countdown-tease{
+  position:relative;
+  margin:18px auto 4px;
+  max-width:440px;
+  padding:14px 17px 13px;
+  border:1.5px solid #bd91d7;
+  border-radius:18px;
+  background:linear-gradient(135deg,#fff0fa 0%,#f1eaff 52%,#e8faff 100%);
+  box-shadow:0 9px 24px #8e6eb522,inset 0 1px 0 #fff;
+  animation:teaseFloat 3.8s ease-in-out infinite;
+}
+.countdown-tease .tease-label{
+  display:block;
+  margin-bottom:6px;
+  color:#69418a!important;
+  font-size:10px;
+  line-height:1.2;
+  font-weight:900;
+  letter-spacing:1.7px;
+}
+.countdown-tease p{
+  margin:0;
+  color:#30203f!important;
+  font-size:14px;
+  line-height:1.55;
+  font-weight:800;
+}
+@keyframes teaseFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.countdown-tease{animation:none}}
+
 </style>
 </head>
 <body>
@@ -540,6 +571,11 @@ body :is(.num,.signature,.finale-line,.eyebrow){color:#49316f;font-weight:800}
 <div class="unit"><span class="num" id="seconds">00</span><small>Seconds</small></div>
 </div>
 <p class="note" id="status">JANUARY 1, 2027 · 12:00 AM · PHILIPPINE TIME</p>
+<div class="countdown-tease" aria-live="polite">
+  <span class="tease-label">PSST… A LITTLE UPDATE</span>
+  <p id="countdownTease">May sasabihin sana ako… pero hindi pa. Hehe. 👀</p>
+</div>
+
 <div class="rule"></div>
 <p class="sub" style="font-size:13px">No need to rush. Just come back when the new year arrives. ✦</p>
 </section>
@@ -700,6 +736,26 @@ function sendShootingStar(){if(window.matchMedia('(prefers-reduced-motion: reduc
 document.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;for(let i=0;i<4;i++){const p=document.createElement('span');p.className='tap-spark';p.textContent=['✦','✧','·'][i%3];p.style.left=(e.clientX+(Math.random()*24-12))+'px';p.style.top=(e.clientY+(Math.random()*18-9))+'px';p.style.setProperty('--dx',(Math.random()*70-35)+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),850)}});for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.opacity=(.2+Math.random()*.7);sky.appendChild(s)}
 // January 1, 2027 00:00:00 in Manila (UTC+8) = 2026-12-31T16:00:00Z.
 const target=Date.UTC(2026,11,31,16,0,0);
+const countdownTeasers=[
+ "Bumalik ka na naman? 👀 Curious ka na ba? Hindi pa puwede, hehe.",
+ "Reminder lang: may surprise dito. At oo, worth the wait 'to. 🤭",
+ "Checking the countdown again won't make midnight come faster… pero cute effort. 😂",
+ "May tinatago ako. Hindi ko sasabihin. Kahit tanungin mo pa ako nicely. 😌",
+ "If you're reading this again, consider this your tiny hint: get ready to smile. ✨",
+ "Uy, excited ka na? Same. Pero shhh… secret muna. 🤫",
+ "One little surprise is waiting here. No peeking behind the curtain! 🎀",
+ "Aba, regular visitor na yata kita. May points system ba 'to? 😂"
+];
+const teaseNode=document.getElementById('countdownTease');
+if(teaseNode){
+ let teaseIndex=0;
+ try{
+  const previous=Number(localStorage.getItem('mimiCountdownTeaseIndex'));
+  teaseIndex=Number.isInteger(previous)&&previous>=0?(previous+1)%countdownTeasers.length:0;
+  localStorage.setItem('mimiCountdownTeaseIndex',String(teaseIndex));
+ }catch(_){teaseIndex=Math.floor(Math.random()*countdownTeasers.length)}
+ teaseNode.textContent=countdownTeasers[teaseIndex];
+}
 const params=new URLSearchParams(location.search);
 const preview=params.get('preview')==='1';
 const waiting=document.getElementById('waiting'),arrival=document.getElementById('arrival');
