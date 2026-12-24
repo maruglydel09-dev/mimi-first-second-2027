@@ -96,8 +96,12 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
 @keyframes moonCrew{30%{transform:translateY(-16px) rotate(-20deg) scale(1.2)}65%{transform:translateY(5px) rotate(18deg)}}
 @media(prefers-reduced-motion:reduce){.secret-speck,.chaos-toast,.moon-charm.napping{animation:none!important}}
 \n/* Keep the surprise cards centered: the generic appear animation resets transforms. */
-.chaos-toast{left:50%!important;right:auto!important;top:50%!important;width: min(86vw,320px)!important;max-width:calc(100vw - 32px)!important;box-sizing:border-box!important;transform:translate(-50%,-50%) scale(.96)!important;animation:chaosToastIn .42s cubic-bezier(.2,.8,.2,1) both!important;overflow-wrap:anywhere}
-@keyframes chaosToastIn{from{opacity:0;transform:translate(-50%,-50%) scale(.94);filter:blur(5px)}to{opacity:1;transform:translate(-50%,-50%) scale(1);filter:none}}
+.chaos-toast{position:fixed!important;inset:0!important;z-index:30!important;display:grid!important;place-items:center!important;width:auto!important;max-width:none!important;height:auto!important;box-sizing:border-box!important;padding:18px!important;transform:none!important;border:0!important;border-radius:0!important;background:#050a18a8!important;box-shadow:none!important;animation:none!important;overflow:visible!important;pointer-events:auto!important}
+.chaos-toast strong,.chaos-toast p,.chaos-toast button{grid-column:1;justify-self:center}
+.chaos-toast strong,.chaos-toast p,.chaos-toast button{width:min(86vw,320px);box-sizing:border-box;text-align:center}
+.chaos-toast strong{align-self:end;margin:0;padding:23px 20px 8px;border:1px solid #e8c98e88;border-bottom:0;border-radius:22px 22px 0 0;background:linear-gradient(145deg,#1d2b4cfa,#0c1429fa);box-shadow:0 -12px 40px #0005}
+.chaos-toast p{align-self:center;margin:0;padding:8px 20px 12px;border-left:1px solid #e8c98e88;border-right:1px solid #e8c98e88;background:#101a35}
+.chaos-toast button{align-self:start;margin:0;padding:14px 18px;border:1px solid #e8c98e88;border-top:0;border-radius:0 0 22px 22px;background:#101a35;white-space:normal;line-height:1.5}
 .chaos-toast p{max-width:100%;overflow-wrap:anywhere}
 \n</style>
 </head>
