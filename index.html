@@ -801,6 +801,106 @@ body{background:radial-gradient(ellipse at 18% 12%,#f9dff0 0%,transparent 42%),r
  .memory-moment .chaos-card button{margin-top:13px!important}
 }
 
+
+/* AURORA GLASS — a fresh visual identity, separate from the old pastel and gold-star looks. */
+:root{
+ color-scheme:dark;
+ --gold:#b9c7ff;--cream:#f7f5ff;--muted:#c2c6e8;
+ --aurora-ink:#100d27;--aurora-lilac:#b6a0ff;--aurora-ice:#8ce8ff;--aurora-pink:#f1a8e8;
+}
+html,body{background:#100d27!important;color:#f7f5ff!important}
+body{
+ background:
+  radial-gradient(ellipse at 12% 18%,#563c9a99 0,transparent 42%),
+  radial-gradient(ellipse at 88% 28%,#146d91a8 0,transparent 40%),
+  radial-gradient(ellipse at 50% 100%,#673c8c88 0,transparent 48%),
+  linear-gradient(145deg,#100d27 0%,#17183d 48%,#10152f 100%)!important;
+}
+body::before{
+ content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;
+ background:
+  conic-gradient(from 205deg at 35% 42%,transparent 0 18%,#9a79ff19 25%,#75e8ff20 32%,transparent 43% 65%,#e7a2f01a 73%,transparent 82%);
+ filter:blur(48px);animation:auroraDrift 22s ease-in-out infinite alternate;
+}
+@keyframes auroraDrift{from{transform:translate3d(-3%,1%,0) rotate(-7deg) scale(.96)}to{transform:translate3d(4%,-2%,0) rotate(8deg) scale(1.08)}}
+#sky{opacity:.32;mix-blend-mode:screen}
+#sky .star{background:#d9f8ff;box-shadow:0 0 8px #a9eaff}
+.wrap{z-index:1}
+.panel{
+ border:1px solid #c5caff55!important;border-radius:30px!important;
+ background:linear-gradient(135deg,#ffffff1c,#b5baff0a 55%,#82e7ff0b)!important;
+ box-shadow:0 28px 90px #05051699,inset 0 1px #ffffff35,0 0 55px #8b7aff18!important;
+ backdrop-filter:blur(22px) saturate(145%)!important;
+}
+.eyebrow,.signature,.scene .next-scene::after{color:#b9caff!important}
+h1,.scene h1{color:#fffaff!important;text-shadow:0 5px 35px #b5a2ff35}
+.sub,.message,.wish,.adventure-prompt{color:#e4e6ff!important}
+.note,.unit small,.surprise-caption,.adventure-progress{color:#c1c9ec!important}
+.rule{background:linear-gradient(90deg,transparent,#9feaff,#b9a5ff,transparent)!important}
+.num{color:#f6f7ff!important;text-shadow:0 0 24px #8ce8ff35}
+button{
+ border:1px solid #a9dfffaa!important;color:#fff!important;
+ background:linear-gradient(115deg,#7770d966,#4ab6d344 58%,#c17ddc33)!important;
+ box-shadow:0 8px 28px #08071f66,inset 0 1px #ffffff45!important;
+ backdrop-filter:blur(12px);transition:transform .25s,filter .25s,box-shadow .25s!important;
+}
+button:hover{filter:brightness(1.18);box-shadow:0 10px 32px #7e8cff35,inset 0 1px #ffffff55!important}
+.scene button:not(.star-choice){animation:auroraButton 3.5s ease-in-out infinite!important}
+@keyframes auroraButton{50%{box-shadow:0 0 28px 3px #8ce8ff25,inset 0 1px #ffffff55}}
+.scene{isolation:isolate}
+.scene::before{
+ content:"";position:absolute;z-index:-1;inset:8% -4%;border-radius:36px;
+ background:linear-gradient(135deg,#ffffff0a,#a8a2ff0a 48%,#72eaff0a);
+ border:1px solid #c7caff1c;filter:blur(.1px);pointer-events:none;
+}
+.midnight{background:radial-gradient(ellipse at 50% 45%,#34306a,#15132f 56%,#09091b)!important}
+.midnight p{color:#b9caff!important}
+.midnight strong{color:#f6f4ff!important}
+.moon-charm{
+ color:#d9d4ff!important;border-color:#a9caff88!important;
+ background:linear-gradient(145deg,#5e57a9ee,#182b54ed)!important;
+ box-shadow:0 6px 28px #08071f88,0 0 26px #a58aff55!important;
+}
+.moon-goodbye,.chaos-toast{
+ border-color:#a9caff88!important;
+ background:linear-gradient(145deg,#292553f5,#142d4af5)!important;
+ color:#fbfaff!important;box-shadow:0 20px 70px #050516bb,0 0 34px #8d83ff20!important;
+}
+.chaos-toast p{color:#e2e8ff!important}
+.secret-speck{color:#a9efff!important;filter:drop-shadow(0 0 10px #8ce8ff)!important}
+.star-sidekick{background:linear-gradient(145deg,#4b4389ee,#163e5aee)!important;box-shadow:0 0 25px #8ce8ff44!important}
+.sidekick-spark{color:#d9f8ff!important;text-shadow:0 0 16px #8ce8ff!important}
+.star-choice{
+ border-color:#a9dfffaa!important;background:linear-gradient(145deg,#7770d944,#4ab6d322)!important;
+ color:#f5f4ff!important;box-shadow:0 0 22px #8ce8ff22!important;
+}
+.star-choice.chosen{background:#9b8bff55!important;box-shadow:0 0 32px #8ce8ff88!important}
+.constellation line{stroke:#a9eaff!important}
+.constellation circle{fill:#e4fbff!important;filter:drop-shadow(0 0 7px #8ce8ff)!important}
+.final-star{filter:hue-rotate(35deg)}
+#scene7 .secret-note,.envelope-note,.gift-note,.clue-reveal,.fortune-reveal,.year-adventure{
+ border-color:#a9caff66!important;
+ background:linear-gradient(135deg,#ffffff18,#9a8dff0c 55%,#72eaff0c)!important;
+ color:#f5f4ff!important;box-shadow:inset 0 1px #ffffff35,0 18px 55px #05051655!important;
+ backdrop-filter:blur(18px) saturate(135%)!important;
+}
+#scene7 .secret-note::before{color:#a9eaff!important}
+.clue-button{border-color:#a9caff88!important;background:#ffffff12!important;color:#fff!important}
+.clue-button span{color:#a9eaff!important}
+.fortune-button{border-color:#d1b4ff!important;background:linear-gradient(120deg,#7b69d988,#369bb588)!important}
+.envelope{border-color:#a9dfff!important;background:#8b83ff33!important;color:#f5f4ff!important}
+.gift-box{filter:drop-shadow(0 0 16px #a58aff66)}
+#arrival::after{color:#a9dfff55!important}
+.shooting-star{background:linear-gradient(90deg,transparent,#dffaff,#bba8ff)!important;box-shadow:0 0 12px #8ce8ff!important}
+.shooting-star::after{background:#fff!important;box-shadow:0 0 14px 4px #8ce8ff!important}
+.tap-spark{color:#c9f7ff!important;text-shadow:0 0 14px #8ce8ff!important}
+footer{color:#b3bbdf!important}
+@media(max-width:520px){
+ .panel{border-radius:25px!important;padding:clamp(24px,7vw,38px) clamp(17px,5vw,27px)!important}
+ .scene::before{inset:5% -2%}
+}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
+
 </style>
 </head>
 <body>
