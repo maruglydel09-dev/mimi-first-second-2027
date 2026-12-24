@@ -219,6 +219,14 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
 .confession-card strong{color:#ffd4e7!important}
 @media(prefers-reduced-motion:reduce){.final-star{display:none!important}}
 
+
+.memory-moment .chaos-card{border-color:#e8c98e88!important;background:radial-gradient(ellipse at 50% 0%,#e8c98e22,transparent 65%),linear-gradient(145deg,#1d2b4cfa,#0c1429fa)!important}
+.memory-moment .chaos-card strong{color:#fff0ce!important;font-size:25px!important}
+.memory-date{font:10px/1.5 system-ui,sans-serif!important;letter-spacing:.28em;color:#e8c98e!important;margin:4px auto 14px!important}
+.memory-orbit{width:68px;height:68px;display:grid;place-items:center;margin:0 auto 16px;border:1px solid #e8c98e88;border-radius:50%;color:#ffe8b8;font:32px Georgia,serif;text-shadow:0 0 18px #e8c98e;box-shadow:0 0 28px #e8c98e33;animation:memoryPulse 3s ease-in-out infinite}
+@keyframes memoryPulse{50%{transform:scale(1.09) rotate(18deg);box-shadow:0 0 42px #e8c98e66}}
+@media(prefers-reduced-motion:reduce){.memory-orbit{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -423,7 +431,11 @@ document.getElementById('encoreDoor').addEventListener('click',function(){this.c
   document.getElementById('lastEncore').addEventListener('click',()=>{
    reminder.remove();fireworks();playSfx('reveal');
    const encore=document.createElement('div');encore.className='chaos-toast';encore.innerHTML='<div class="chaos-card"><strong>BONUS UNLOCKED! 🎆</strong><p>Your first little universe of 2027 is officially complete. May this year be kind to you, Mimi. Keep shining, okay? ✨</p><button type="button" id="closeEncore">Hehe. Happy 2027! 💗</button></div>';document.body.appendChild(encore);
-   document.getElementById('closeEncore').addEventListener('click',()=>{encore.remove();document.body.classList.remove('crew-finale')});
+   document.getElementById('closeEncore').addEventListener('click',()=>{
+   encore.remove();
+   const memory=document.createElement('div');memory.className='chaos-toast memory-moment';memory.innerHTML='<div class="chaos-card"><div class="memory-orbit">✧</div><strong>Your first little universe of 2027</strong><p class="memory-date">01 · 01 · 2027</p><p>One midnight, a few wishes, a little bit of kulit, and a tiny universe made just for you. Here’s to all the lovely little moments still waiting to happen, Mimi. ✨</p><button type="button" id="keepMemory">Keep this little moment. 💗</button></div>';document.body.appendChild(memory);playSfx('reveal');
+   document.getElementById('keepMemory').addEventListener('click',()=>{memory.remove();document.body.classList.remove('crew-finale')});
+  });
   });
  },1050);
 })})},2200)});
