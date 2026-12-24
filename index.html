@@ -285,7 +285,7 @@ const params=new URLSearchParams(location.search);
 const preview=params.get('preview')==='1';
 const waiting=document.getElementById('waiting'),arrival=document.getElementById('arrival');
 let unlocked=false;
-function unlock(){if(unlocked)return;unlocked=true;const veil=document.getElementById('midnight');setTimeout(()=>{veil.classList.add('show');setTimeout(()=>{waiting.classList.add('hidden');arrival.classList.remove('hidden');arrival.classList.add('reveal');fireworks();setTimeout(()=>veil.classList.remove('show'),700)},1700)},preview?350:0)}
+function unlock(){if(unlocked)return;unlocked=true;const veil=document.getElementById('midnight');setTimeout(()=>{veil.classList.add('show');setTimeout(()=>{waiting.classList.add('hidden');arrival.classList.remove('hidden');arrival.classList.add('reveal');fireworks();setTimeout(sendWanderingStar,9000);setTimeout(()=>veil.classList.remove('show'),700)},1700)},preview?350:0)}
 function tick(){
  const left=target-Date.now();
  if(left<=0){unlock();return}
@@ -310,8 +310,7 @@ const originalShowScene=showScene;
 const sceneObserver=new MutationObserver(()=>{const finale=document.getElementById('scene4');const lastLetter=document.getElementById('scene5');if(lastLetter.classList.contains('active'))setTimeout(()=>{if(lastLetter.classList.contains('active'))document.getElementById('encoreDoor').classList.remove('hidden')},4300);if(finale.classList.contains('active')){moon.classList.remove('wave');void moon.offsetWidth;moon.classList.add('wave');const bye=document.createElement('span');bye.className='moon-goodbye';bye.textContent='Okay, that’s really everything na… unless may next surprise na naman. Hehe. 🌙';document.body.appendChild(bye);setTimeout(()=>bye.remove(),4300);setTimeout(()=>{if(finale.classList.contains('active'))revealSecret()},5200)}});
 sceneObserver.observe(document.getElementById('scene4'),{attributes:true,attributeFilter:['class']});
 
-function sendWanderingStar(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(!arrival.classList.contains('hidden')){const star=document.createElement('span');star.className='wander-star';star.textContent='✦';star.style.setProperty('--wander-y',(18+Math.random()*58)+'vh');document.body.appendChild(star);setTimeout(()=>star.remove(),5400)}setTimeout(sendWanderingStar,14500+Math.random()*9500)}
-setTimeout(sendWanderingStar,9000);
+function sendWanderingStar(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||arrival.classList.contains('hidden'))return;const star=document.createElement('span');star.className='wander-star';star.textContent='✦';star.style.setProperty('--wander-y',(18+Math.random()*58)+'vh');document.body.appendChild(star);setTimeout(()=>star.remove(),5400);setTimeout(sendWanderingStar,14500+Math.random()*9500)}
 function fireworks(){
  const c=document.getElementById('burst'),ctx=c.getContext('2d');let w,h,parts=[];
  function size(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio}size();addEventListener('resize',size);
