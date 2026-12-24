@@ -189,6 +189,21 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
 @media(max-width:380px){.sound-toggle{width:40px;height:40px;right:12px!important;bottom:max(12px,env(safe-area-inset-bottom))!important}}
 @media(prefers-reduced-motion:reduce){.sound-toggle{transition:none!important}}
 
+
+/* New Year identity: a threshold into a fresh little universe, not a delivery. */
+.universe-gate{position:relative;width:104px;height:104px;margin:18px auto 10px;display:grid;place-items:center;isolation:isolate}
+.gate-orbit{position:absolute;inset:4px;border:1px solid #e8c98e99;border-radius:50%;box-shadow:0 0 25px #8daee955,inset 0 0 22px #e8c98e22;animation:gateTurn 9s linear infinite}
+.gate-orbit:before,.gate-orbit:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#fff4df;box-shadow:0 0 13px 3px #e8c98e;left:9px;top:14px}
+.gate-orbit:after{width:4px;height:4px;left:auto;right:4px;top:62px;background:#a9c9ff;box-shadow:0 0 12px 3px #a9c9ff}
+.gate-core{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#f6dfad33,#172746 68%,#0b1327);border:1px solid #e8c98e88;color:#fff0ce;font:italic 22px Georgia,serif;box-shadow:0 0 35px #779bd955;animation:gatePulse 3s ease-in-out infinite}
+.gate-spark{position:absolute;right:-5px;top:7px;color:#fff4df;font-size:17px;animation:gateSpark 2s ease-in-out infinite}
+@keyframes gateTurn{to{transform:rotate(360deg)}}@keyframes gatePulse{50%{transform:scale(1.07);box-shadow:0 0 48px #779bd988}}@keyframes gateSpark{50%{transform:translate(5px,-7px) scale(1.5);opacity:.45}}
+.orbit-wrap{display:grid;justify-items:center;gap:9px;margin:16px auto 0}
+.orbit-button{width:58px;height:58px;border:1px solid #e8c98e99!important;border-radius:50%!important;padding:0!important;background:radial-gradient(circle,#e8c98e44,#172746 70%)!important;color:#fff0ce!important;font:28px Georgia,serif!important;box-shadow:0 0 25px #8daee955!important;animation:orbitPulse 2.4s ease-in-out infinite}
+.orbit-button.orbit-active{animation:orbitPop .65s ease forwards;background:radial-gradient(circle,#fff4df88,#263e68)!important}
+@keyframes orbitPulse{50%{transform:scale(1.12);box-shadow:0 0 38px #a9c9ff88!important}}@keyframes orbitPop{45%{transform:scale(1.35) rotate(35deg);filter:brightness(1.7)}100%{transform:scale(1);filter:none}}
+@media(prefers-reduced-motion:reduce){.gate-orbit,.gate-core,.gate-spark,.orbit-button{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -218,7 +233,7 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
   <div class="rule"></div>
   <p class="message reveal">New year na naman. I hope this one brings you more reasons to smile, more little wins to celebrate, and plenty of moments that make ordinary days feel a bit less ordinary.</p>
   <p class="sub" style="margin-top:22px">And because a new year deserves at least one tiny plot twist…</p>
-  <button class="next-scene" data-next="1">Continue</button>
+  <div class="universe-gate" aria-hidden="true"><span class="gate-orbit"></span><span class="gate-core">2027</span><span class="gate-spark">✦</span></div><button class="next-scene" data-next="1">Step into 2027</button>
 </div>
 <div class="scene" id="scene1">
   <div class="eyebrow">A LITTLE NOTE, JUST BECAUSE</div>
@@ -226,7 +241,7 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
   <div class="rule"></div>
   <p class="message">Thank you for being part of a few of my days. I hope life is a little kinder to you this year. Take care of yourself, enjoy the little things, and don't forget to have fun along the way.</p>
   <p class="sub" style="margin-top:18px">No pressure, no grand speech — just wishing you a really good 2027. 🌙</p>
-  <div class="envelope-wrap"><button id="tinyEnvelope" class="envelope" aria-label="Open a tiny envelope">✉</button><span class="surprise-caption">A tiny envelope found its way here…</span><p id="envelopeNote" class="envelope-note hidden">P.S. Sana may random happy moments ka this year — yung tipong mapapangiti ka na lang bigla. Hehe. ✨</p></div>
+  <div class="orbit-wrap"><button id="orbitButton" class="orbit-button" aria-label="Activate a little orbit">✧</button><span class="surprise-caption">Psst… may little signal from your new universe.</span><p id="orbitNote" class="envelope-note hidden">Signal received! ✨ Sana may random happy moments ka this year — yung tipong mapapangiti ka na lang bigla. Hehe.</p></div>
   <button class="next-scene" data-next="2">There's one more thing</button>
 </div>
 <div class="scene" id="scene2">
@@ -252,7 +267,7 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
       <circle cx="35" cy="95" r="3"/><circle cx="91" cy="45" r="4"/><circle cx="151" cy="77" r="5"/><circle cx="211" cy="35" r="4"/><circle cx="265" cy="91" r="3"/>
     </svg>
     <p id="finaleLine" class="finale-line hidden">One little star for your year ahead. Make it a good one, Mimi. Happy 2027. ✨</p>
-    <div id="giftWrap" class="gift-wrap hidden"><button id="giftBox" class="gift-box" aria-label="Open your tiny New Year gift">🎁</button><span class="surprise-caption">Wait… may naiwan pang gift.</span><p id="giftNote" class="gift-note hidden">A little reminder to keep a pocketful of wonder wherever 2027 takes you. ✨</p></div>
+    <div id="giftWrap" class="orbit-wrap hidden"><button id="giftBox" class="orbit-button" aria-label="Send your constellation a little spark">✧</button><span class="surprise-caption">One last spark for your constellation.</span><p id="giftNote" class="gift-note hidden">A little reminder to keep a pocketful of wonder wherever 2027 takes you. ✨</p></div>
     <button id="finish" class="hidden">One last look</button>
   </div>
 </div>
@@ -348,8 +363,8 @@ soundButton.addEventListener('click',async()=>{
 document.addEventListener('click',e=>{
  const el=e.target.closest('button');if(!el||el===soundButton)return;
  if(el.id==='makeStar')playSfx('star');
- else if(el.id==='tinyEnvelope')playSfx('envelope');
- else if(el.id==='giftBox')playSfx('gift');
+ else if(el.id==='orbitButton')playSfx('star');
+ else if(el.id==='giftBox')playSfx('star');
  else if(el.classList.contains('moon-charm'))playSfx('moon');
  else if(el.classList.contains('star-sidekick'))playSfx('sparkle');
  else if(el.classList.contains('next-scene')||el.id==='finish'||el.classList.contains('secret-trigger'))playSfx('transition');
@@ -387,7 +402,7 @@ function showScene(n){if(sceneBusy)return;activeSceneIndex=n;const scenes=[...do
 document.querySelectorAll('.next-scene').forEach(btn=>btn.addEventListener('click',()=>{if(!btn.dataset.teased){btn.dataset.teased='1';btn.classList.add('button-tease');btn.textContent=btn.dataset.next==='1'?'Hehe, not yet. Tap again!':'Nice try. One more tap!';setTimeout(()=>btn.classList.remove('button-tease'),650);return}showScene(Number(btn.dataset.next))}));
 document.getElementById('encoreDoor').addEventListener('click',function(){this.classList.add('hidden');document.getElementById('encoreNote').classList.remove('hidden');fireworks();sidekick.classList.add('happy');setTimeout(()=>{if(!document.getElementById('scene5').classList.contains('active'))return;const pop=document.createElement('div');pop.className='chaos-toast';pop.innerHTML='<div class="chaos-card"><strong>WAIT LANG. 😭</strong><p>May nakalimutan pala akong sabihin… promise, cute lang ’to.</p><button type="button" id="bonusReveal">Okay, ano na naman? 😂</button></div>';document.body.appendChild(pop);document.getElementById('bonusReveal').addEventListener('click',()=>{pop.remove();document.body.classList.add('crew-finale');sidekick.classList.add('happy');moon.classList.add('wave');fireworks();const last=document.createElement('div');last.className='chaos-toast';last.innerHTML='<div class="chaos-card"><strong>Team 2027! 🌙✦</strong><p>Moon says: kaya mo ’yan.<br>Star says: we believe in you.<br>And I say: sana maging gentle ang year na ’to sa’yo. ✨</p><button type="button" id="crewOkay">Okay, last na talaga. Hehe.</button></div>';document.body.appendChild(last);document.getElementById('crewOkay').addEventListener('click',()=>{last.remove();document.body.classList.remove('crew-finale')})})},2200)});
 document.getElementById('vanishTrigger').addEventListener('click',function(){this.classList.add('hidden');const note=document.createElement('p');note.className='vanish-message';note.textContent='Oops… this little thought almost floated away: I hope something unexpectedly lovely finds you this year. ✨';this.insertAdjacentElement('afterend',note);setTimeout(()=>{note.remove();document.getElementById('vanishReveal').classList.remove('hidden')},3300)});document.getElementById('vanishReveal').addEventListener('click',function(){this.classList.add('hidden');document.getElementById('vanishKept').classList.remove('hidden')});
-document.getElementById('tinyEnvelope').addEventListener('click',function(){this.classList.add('open');this.textContent='✧';this.disabled=true;document.getElementById('envelopeNote').classList.remove('hidden')});document.getElementById('giftBox').addEventListener('click',function(){this.textContent='✨';this.disabled=true;document.getElementById('giftNote').classList.remove('hidden');document.getElementById('finish').classList.remove('hidden')});document.getElementById('makeStar').addEventListener('click',function(){if(this.dataset.done)return;this.dataset.done='1';this.classList.add('chosen');this.textContent='✧';this.disabled=true;document.getElementById('wish').textContent='Your wish is on its way…';document.getElementById('constellation').classList.remove('hidden');setTimeout(()=>{document.getElementById('wish').textContent='Look. Your little star found its place.';document.getElementById('finaleLine').classList.remove('hidden');document.getElementById('giftWrap').classList.remove('hidden');fireworks()},1900)});
+document.getElementById('orbitButton').addEventListener('click',function(){this.classList.add('orbit-active');this.textContent='✦';this.disabled=true;document.getElementById('orbitNote').classList.remove('hidden')});document.getElementById('giftBox').addEventListener('click',function(){this.textContent='✦';this.classList.add('orbit-active');this.disabled=true;document.getElementById('giftNote').classList.remove('hidden');document.getElementById('finish').classList.remove('hidden')});document.getElementById('makeStar').addEventListener('click',function(){if(this.dataset.done)return;this.dataset.done='1';this.classList.add('chosen');this.textContent='✧';this.disabled=true;document.getElementById('wish').textContent='Your wish is on its way…';document.getElementById('constellation').classList.remove('hidden');setTimeout(()=>{document.getElementById('wish').textContent='Look. Your little star found its place.';document.getElementById('finaleLine').classList.remove('hidden');document.getElementById('giftWrap').classList.remove('hidden');fireworks()},1900)});
 document.getElementById('finish').addEventListener('click',()=>showScene(4));
 const secretDoor=document.getElementById('secretDoor');
 secretDoor.addEventListener('click',()=>showScene(5));
