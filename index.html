@@ -620,6 +620,21 @@ body{background:radial-gradient(ellipse at 18% 12%,#f9dff0 0%,transparent 42%),r
 .midnight strong{color:#fff!important}
 #sky .star{background:#9b6db5!important;opacity:.55}
 @media(prefers-reduced-motion:reduce){.panel button{transition:none!important}}
+
+/* New Year vibe machine — one playful animated interaction, not a collectible/reveal sequence. */
+.vibe-machine{width:100%;max-width:390px;margin:22px auto 4px;padding:18px 15px 17px;border:1px solid #b8a5dc;border-radius:22px;background:linear-gradient(145deg,#fff9f0,#f0eaff 58%,#e4f7f4);box-shadow:0 12px 34px #44345b22}
+.vibe-label{font:800 10px/1.4 system-ui,sans-serif;letter-spacing:.17em;color:#38294f}
+.vibe-prompt{max-width:310px;margin:9px auto 10px;color:#38294f;font:700 13px/1.55 system-ui,sans-serif}
+.vibe-orbit{width:74px;height:74px;margin:12px auto;display:grid;place-items:center;border-radius:50%;border:2px solid #8c72b6;background:radial-gradient(circle at 35% 30%,#fff,#e5d8ff 55%,#c8f0e8);box-shadow:0 0 0 7px #fff9,0 8px 22px #4d3a6b22}
+.vibe-orbit span{font:34px/1 Georgia,serif;color:#3c2c58;text-shadow:0 2px 0 #fff}
+.vibe-orbit span.spinning{animation:vibeSpin .23s linear infinite}
+@keyframes vibeSpin{to{transform:rotate(360deg) scale(1.15)}}
+.vibe-button{margin-top:5px!important;background:linear-gradient(110deg,#d8c5ff,#c5eee4)!important;border:1px solid #8d78b5!important;color:#2e2342!important;font:800 11px/1.3 system-ui,sans-serif!important;letter-spacing:.03em!important;text-transform:none!important;padding:13px 18px!important}
+.vibe-button:disabled{opacity:.72;cursor:wait}
+.vibe-result{max-width:320px;margin:13px auto 0;padding:13px 14px;border:1px solid #a998c9;border-radius:15px;background:#fff;color:#302443;font:750 13px/1.65 system-ui,sans-serif;animation:appear .45s ease both}
+@media(max-width:360px){.vibe-machine{padding:15px 11px}.vibe-prompt,.vibe-result{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.vibe-orbit span.spinning{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -683,20 +698,12 @@ body{background:radial-gradient(ellipse at 18% 12%,#f9dff0 0%,transparent 42%),r
   <button id="vanishTrigger" class="vanish-trigger" type="button">Wait… did a little message just disappear?</button>
   <button id="vanishReveal" class="vanish-reveal hidden" type="button">Read it anyway ✨</button>
   <p id="vanishKept" class="gift-note hidden">Tiny reminder before we move on: you don't have to have everything figured out to make this year meaningful. One little step at a time, okay? 🌙</p>
-  <div class="year-adventure" id="yearAdventure">
-    <div class="adventure-label">A TINY 2027 SIDE QUEST</div>
-    <p class="adventure-prompt">Before your wish, collect three little discoveries. Choose whichever catches your eye. 👀</p>
-    <div class="clue-row">
-      <button class="clue-button" type="button" data-clue="0"><span>01</span> A little giggle</button>
-      <button class="clue-button" type="button" data-clue="1"><span>02</span> A tiny reminder</button>
-      <button class="clue-button" type="button" data-clue="2"><span>03</span> A 2027 wish</button>
-    </div>
-    <p class="clue-reveal hidden" id="clueReveal" aria-live="polite"></p>
-    <div class="fortune-area">
-      <button class="fortune-button" id="fortuneButton" type="button">🍀 Reveal my 2027 fortune</button>
-      <p class="fortune-reveal hidden" id="fortuneReveal" aria-live="polite"></p>
-    </div>
-    <p class="adventure-progress" id="adventureProgress">0 of 3 discoveries found</p>
+  <div class="vibe-machine" id="vibeMachine">
+    <div class="vibe-label">THE OFFICIAL 2027 VIBE CHECK</div>
+    <p class="vibe-prompt">Let's consult the highly questionable New Year science. Ready? 😂</p>
+    <div class="vibe-orbit" aria-hidden="true"><span id="vibeOrb">✦</span></div>
+    <button class="vibe-button" id="vibeButton" type="button">Check Mimi's 2027 vibe ✨</button>
+    <p class="vibe-result hidden" id="vibeResult" aria-live="polite"></p>
   </div>
   <button class="next-scene" data-next="3">Make a wish</button>
 </div>
@@ -921,35 +928,38 @@ document.getElementById('encoreDoor').addEventListener('click',function(){this.c
   });
  },1050);
 })})},2200)});
-// The New Year side quest: three tiny discoveries plus one playful fortune.
-const clueMessages=[
- "Achievement unlocked: survived another year of plot twists. Honestly? Iconic behavior. 😂",
- "Tiny reminder: you don't need to do everything at once. Small steps count, too. 💛",
- "Your 2027 wish: more belly laughs, kind people, peaceful days, and surprises that make you go 'hala, ang saya.' ✨"
+// One playful New Year-only interaction: a spinning 2027 vibe check.
+const vibeReadings=[
+ "Your 2027 vibe: soft life, loud laughter, and absolutely no unnecessary drama. Approved. 💅",
+ "Forecast says: main-character growth with a suspicious amount of cute little plot twists. 👀",
+ "Your energy this year: brave choices, cozy days, spontaneous kulit, and very good snacks. 😂",
+ "The official reading: more reasons to say 'HALA, ANG saya!' and fewer reasons to overthink. ✨",
+ "2027 has assigned you: CEO of your own happiness. Benefits include rest days and extra dessert. 🍰",
+ "Vibe detected: quietly becoming the best version of yourself. Ayie, character development! 🌷"
 ];
-let foundClues=new Set();
-document.querySelectorAll('.clue-button').forEach(button=>button.addEventListener('click',()=>{
- const index=Number(button.dataset.clue);
- document.getElementById('clueReveal').textContent=clueMessages[index];
- document.getElementById('clueReveal').classList.remove('hidden');
- button.classList.add('found');button.textContent='✓ Found!';
- foundClues.add(index);
- document.getElementById('adventureProgress').textContent=foundClues.size+' of 3 discoveries found'+(foundClues.size===3?' — side quest complete! 🎉':'');
-}));
-const fortunes=[
- "Your 2027 forecast: unexpected laughter, new little adventures, and at least one very good plot twist. 🍀",
- "Lucky prediction: something you've been hoping for may find its way to you. Keep showing up for yourself. ✨",
- "Your year is giving: main-character growth, soft days, brave choices, and really good snacks. 😂",
- "A little luck says you'll collect more reasons to smile than you expect. One day at a time, Mimi. 💗",
- "2027 advice from the universe: say yes to good things, rest when you need to, and never underestimate your own magic. 🌷"
-];
-document.getElementById('fortuneButton').addEventListener('click',()=>{
- const pick=fortunes[Math.floor(Math.random()*fortunes.length)];
- const reveal=document.getElementById('fortuneReveal');
- reveal.textContent=pick;reveal.classList.remove('hidden');
- document.getElementById('fortuneButton').textContent='🍀 Fortune revealed!';
- document.getElementById('fortuneButton').disabled=true;
- playSfx('reveal');
+let vibeIndex=0;
+document.getElementById('vibeButton').addEventListener('click',()=>{
+ const button=document.getElementById('vibeButton');
+ const orb=document.getElementById('vibeOrb');
+ const result=document.getElementById('vibeResult');
+ if(button.disabled)return;
+ button.disabled=true;
+ result.classList.remove('hidden');
+ result.textContent='Analyzing the vibes… please do not disturb the very serious science. 🧪';
+ orb.classList.add('spinning');
+ let ticks=0;
+ const spin=setInterval(()=>{
+  orb.textContent=['✦','✧','✺','✹'][ticks%4];
+  ticks++;
+  if(ticks>=10){
+   clearInterval(spin);
+   orb.classList.remove('spinning');
+   result.textContent=vibeReadings[Math.floor(Math.random()*vibeReadings.length)];
+   button.textContent='Run the vibe check again 😂';
+   button.disabled=false;
+   playSfx('reveal');
+  }
+ },115);
 });
 document.getElementById('vanishTrigger').addEventListener('click',function(){this.classList.add('hidden');const note=document.createElement('p');note.className='vanish-message';note.textContent='Oops… this little thought almost floated away: I hope something unexpectedly lovely finds you this year. ✨';this.insertAdjacentElement('afterend',note);setTimeout(()=>{note.remove();document.getElementById('vanishReveal').classList.remove('hidden')},3300)});document.getElementById('vanishReveal').addEventListener('click',function(){this.classList.add('hidden');document.getElementById('vanishKept').classList.remove('hidden')});
 document.getElementById('orbitButton').addEventListener('click',function(){this.classList.add('orbit-active');this.textContent='✦';this.disabled=true;document.getElementById('orbitNote').classList.remove('hidden')});document.getElementById('giftBox').addEventListener('click',function(){this.textContent='✦';this.classList.add('orbit-active');this.disabled=true;document.getElementById('giftNote').classList.remove('hidden');document.getElementById('finish').classList.remove('hidden')});document.getElementById('makeStar').addEventListener('click',function(){if(this.dataset.done)return;this.dataset.done='1';this.classList.add('chosen');this.textContent='✧';this.disabled=true;document.getElementById('wish').textContent='Your wish is on its way…';document.getElementById('constellation').classList.remove('hidden');setTimeout(()=>{document.getElementById('wish').textContent='Look. Your little star found its place.';document.getElementById('finaleLine').classList.remove('hidden');document.getElementById('giftWrap').classList.remove('hidden');fireworks()},1900)});
