@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d20">
+<meta name="description" content="A little midnight surprise for Mimi.">
+<title>Meet Me at the First Second</title>
+<style>
+:root{color-scheme:dark;--gold:#e8c98e;--cream:#fff4df;--muted:#aeb8d2}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#080d20;color:var(--cream);font-family:Georgia,'Times New Roman',serif}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 42%,#1c2c50 0%,#101a35 38%,#080d20 78%)}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff4df;opacity:.7;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.55)}}
+.wrap{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:32px 20px}
+.panel{width:min(100%,520px);text-align:center;padding:clamp(26px,7vw,48px) clamp(20px,6vw,42px);border:1px solid #d8c18b45;border-radius:28px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 25px 90px #0006,inset 0 1px #ffffff18;backdrop-filter:blur(12px)}
+.eyebrow{font:600 10px/1.5 system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:400;font-size:clamp(38px,10vw,62px);line-height:1.02;letter-spacing:-.045em;margin:22px 0 14px}
+.sub{font-size:16px;line-height:1.7;color:#d2d9e9;margin:0 auto;max-width:360px}
+.rule{width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:27px auto}
+.clock{display:flex;justify-content:center;gap:clamp(8px,3vw,18px);margin:25px 0 8px}
+.unit{min-width:58px}.num{display:block;font:300 clamp(30px,8vw,46px)/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff8e9}
+.unit small{display:block;margin-top:7px;font:10px system-ui,sans-serif;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.note{font:11px system-ui,sans-serif;color:#9caac7;letter-spacing:.08em;margin-top:22px}
+button{border:1px solid #e8c98e99;color:#fff2d7;background:linear-gradient(135deg,#b78d4b44,#fff4df0d);border-radius:999px;padding:14px 24px;font:600 11px system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;cursor:pointer;transition:transform .25s,background .25s}
+button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
+.hidden{display:none!important}
+.reveal{animation:appear 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes appear{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:2}
+.message{font-size:18px;line-height:1.85;color:#e6e9f1}
+.signature{font:11px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:28px}
+footer{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#8491ad;font:9px system-ui,sans-serif;letter-spacing:.16em}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main class="wrap">
+<section class="panel" id="waiting" aria-live="polite">
+<div class="eyebrow">A little something for Mimi</div>
+<h1>Meet Me at<br>the First Second.</h1>
+<p class="sub">Somewhere between the last second of this year and the first of the next, there's a little surprise with your name on it.</p>
+<div class="rule"></div>
+<div class="eyebrow">Until 2027 begins</div>
+<div class="clock" id="clock">
+<div class="unit"><span class="num" id="days">00</span><small>Days</small></div>
+<div class="unit"><span class="num" id="hours">00</span><small>Hours</small></div>
+<div class="unit"><span class="num" id="minutes">00</span><small>Minutes</small></div>
+<div class="unit"><span class="num" id="seconds">00</span><small>Seconds</small></div>
+</div>
+<p class="note" id="status">JANUARY 1, 2027 · 12:00 AM · PHILIPPINE TIME</p>
+<div class="rule"></div>
+<p class="sub" style="font-size:13px">No need to rush. Just come back when the new year arrives. ✦</p>
+</section>
+<section class="panel hidden" id="arrival">
+<div class="eyebrow">12:00 AM · A NEW YEAR BEGINS</div>
+<h1 class="reveal">Hello,<br>2027.</h1>
+<p class="sub reveal">Okay, you made it. Happy New Year, Mimi! ✨</p>
+<div class="rule"></div>
+<p class="message reveal">New year na naman. I hope this one brings you more reasons to smile, more little wins to celebrate, and plenty of moments that make ordinary days feel a bit less ordinary.</p>
+<p class="sub reveal" style="margin-top:16px">And because a new year deserves at least one tiny plot twist…</p>
+<div class="rule"></div>
+<button id="twist">One last little thing</button>
+<div id="last" class="hidden">
+<p class="message" style="margin-top:24px">Thank you for being part of a few of my days. I hope life is a little kinder to you this year. Take care of yourself, enjoy the little things, and don't forget to have fun along the way. No pressure, no grand speech — just wishing you a really good 2027. 🌙</p>
+<div class="signature">Here's to the little things · 2027</div>
+</div>
+</section>
+</main>
+<canvas class="burst" id="burst"></canvas>
+<footer>MADE FOR A LITTLE MIDNIGHT MOMENT</footer>
+<script>
+(function(){
+const sky=document.getElementById('sky');
+for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.opacity=(.2+Math.random()*.7);sky.appendChild(s)}
+// January 1, 2027 00:00:00 in Manila (UTC+8) = 2026-12-31T16:00:00Z.
+const target=Date.UTC(2026,11,31,16,0,0);
+const params=new URLSearchParams(location.search);
+const preview=params.get('preview')==='1';
+const waiting=document.getElementById('waiting'),arrival=document.getElementById('arrival');
+let unlocked=false;
+function unlock(){if(unlocked)return;unlocked=true;waiting.classList.add('hidden');arrival.classList.remove('hidden');arrival.classList.add('reveal');fireworks()}
+function tick(){
+ const left=target-Date.now();
+ if(left<=0){unlock();return}
+ const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
+ document.getElementById('days').textContent=String(d).padStart(2,'0');
+ document.getElementById('hours').textContent=String(h).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+}
+if(preview)unlock();else{tick();setInterval(tick,250)}
+document.getElementById('twist').addEventListener('click',function(){document.getElementById('last').classList.remove('hidden');this.classList.add('hidden');fireworks()});
+function fireworks(){
+ const c=document.getElementById('burst'),ctx=c.getContext('2d');let w,h,parts=[];
+ function size(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio}size();addEventListener('resize',size);
+ for(let k=0;k<5;k++){const x=w*(.18+Math.random()*.64),y=h*(.18+Math.random()*.42);for(let i=0;i<48;i++){const a=Math.PI*2*i/48,v=(1+Math.random()*3)*devicePixelRatio;parts.push({x,y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,life:55+Math.random()*35,max:90})}}
+ let frame=0;function draw(){ctx.clearRect(0,0,w,h);parts.forEach(p=>{p.x+=p.dx;p.y+=p.dy;p.dy+=.018*devicePixelRatio;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle='#'+(['e8c98e','fff4df','9fb9ed'][Math.floor(p.life/9)%3]);ctx.beginPath();ctx.arc(p.x,p.y,1.5*devicePixelRatio,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;parts=parts.filter(p=>p.life>0);if(parts.length&&frame++<150)requestAnimationFrame(draw);else ctx.clearRect(0,0,w,h)}requestAnimationFrame(draw)
+}
+})();
+</script>
+</body>
+</html>
