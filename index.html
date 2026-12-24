@@ -681,6 +681,54 @@ body{background:radial-gradient(ellipse at 18% 12%,#f9dff0 0%,transparent 42%),r
 }
 .gift-request .gift-real strong{color:#513817!important;font-weight:700!important}
 .gift-request .gift-real p{color:#26344b!important;font-weight:700!important}
+
+
+/* Mimi's replies: make the final WAIT LANG sequence feel like live chat, not generic CTA buttons. */
+.chaos-toast .chaos-card{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+.chaos-toast .chaos-card button{
+  position:relative!important;
+  align-self:flex-end!important;
+  width:auto!important;
+  max-width:92%!important;
+  min-width:72%!important;
+  margin:24px 0 2px auto!important;
+  padding:13px 17px 13px 42px!important;
+  border-radius:19px 19px 5px 19px!important;
+  text-align:left!important;
+  background:linear-gradient(135deg,#f7c9e6 0%,#e2d5ff 55%,#c8f0f8 100%)!important;
+  border:1.5px solid #76508f!important;
+  color:#241532!important;
+  box-shadow:0 4px 0 #76508f,0 8px 18px #795b9630!important;
+  font:800 14px/1.45 system-ui,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.chaos-toast .chaos-card button::before{
+  content:"M";
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  width:23px;height:23px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#9b6fc1,#e89acb);
+  color:#fff;font:900 11px system-ui,sans-serif;
+  box-shadow:0 2px 7px #68417f55;
+}
+.chaos-toast .chaos-card button::after{
+  content:"";
+  position:absolute;right:-5px;bottom:5px;width:9px;height:9px;
+  background:#c8f0f8;border-right:1.5px solid #76508f;
+  transform:skewY(-35deg) rotate(8deg);
+}
+.chaos-toast .chaos-card button:active{
+  transform:translateY(2px) scale(.985)!important;
+  box-shadow:0 2px 0 #76508f!important;
+}
+.chaos-toast .chaos-card button:focus-visible{outline:3px solid #8d65b3;outline-offset:4px}
+@media(max-width:380px){
+ .chaos-toast .chaos-card button{max-width:100%!important;font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .chaos-toast .chaos-card button{transition:none!important}
+}
+
 </style>
 </head>
 <body>
