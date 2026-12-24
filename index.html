@@ -328,8 +328,8 @@ async function startSoundtrack(){
  if(audioStarted)return;
  try{
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  audioContext=new AC();masterGain=audioContext.createGain();masterGain.gain.value=.9;masterGain.connect(audioContext.destination);
-  musicGain=audioContext.createGain();musicGain.gain.value=.82;musicGain.connect(masterGain);
+  audioContext=new AC();masterGain=audioContext.createGain();masterGain.gain.value=.95;masterGain.connect(audioContext.destination);
+  musicGain=audioContext.createGain();musicGain.gain.value=.9;musicGain.connect(masterGain);
   await audioContext.resume();audioStarted=true;soundButton.textContent='♫';soundButton.setAttribute('aria-label','Mute music and sound effects');soundButton.title='Music and sound effects are on';
   musicLoop();
   makeTone(1046.5,.8,.07,'sine');makeTone(1318.5,.7,.045,'triangle',.12);makeTone(1568,.9,.035,'sine',.24);
