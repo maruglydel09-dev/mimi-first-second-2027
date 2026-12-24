@@ -1047,17 +1047,19 @@ document.getElementById('encoreDoor').addEventListener('click',function(){this.c
    const encore=document.createElement('div');encore.className='chaos-toast';encore.innerHTML='<div class="chaos-card"><strong>BONUS UNLOCKED! 🎆</strong><p>Your first little universe of 2027 is officially complete. May this year be kind to you, Mimi. Keep shining, okay? ✨</p><button type="button" id="closeEncore">Hehe. Happy 2027! 💗</button></div>';document.body.appendChild(encore);
    document.getElementById('closeEncore').addEventListener('click',()=>{
    encore.remove();
-   const memory=document.createElement('div');memory.className='chaos-toast memory-moment';memory.innerHTML='<div class="chaos-card"><div class="memory-orbit">✧</div><strong>Your first little universe of 2027</strong><p class="memory-date">01 · 01 · 2027</p><p>One midnight, a few wishes, a little bit of kulit, and a tiny universe made just for you. Here’s to all the lovely little moments still waiting to happen, Mimi. ✨</p><p class="memory-ps hidden" id="memoryPS">P.S. Sana, somewhere in 2027, may random moment na bigla kang mapapangiti—and sana maalala mong you deserve that kind of happiness. No reason needed. Hehe. 💗</p><p class="photo-hint hidden" id="photoHint">This little moment is yours. Screenshot it if you want to keep it. ✨</p><button type="button" id="keepMemory">There's one tiny P.S. 👀</button></div>';document.body.appendChild(memory);playSfx('reveal');
-   document.getElementById('keepMemory').addEventListener('click',function(){
-    const ps=document.getElementById('memoryPS'),hint=document.getElementById('photoHint');
-    if(ps.classList.contains('hidden')){
-     ps.classList.remove('hidden');this.textContent='Show my keepsake moment 📸';playSfx('reveal');grandFinale();
-    }else if(hint.classList.contains('hidden')){
-     hint.classList.remove('hidden');this.textContent='Finish & keep this memory ✨';memory.classList.add('photo-ready');
-     grandFinale();
-    }else{
-     memory.remove();document.body.classList.remove('crew-finale');playSfx('reveal');
-    }
+   const memory=document.createElement('div');
+   memory.className='chaos-toast memory-moment';
+   memory.innerHTML='<div class="chaos-card"><div class="memory-orbit">✧</div><strong>Your first little universe of 2027</strong><p class="memory-date">01 · 01 · 2027</p><p>One midnight, a few wishes, a little bit of kulit, and a tiny universe made just for you. Here’s to all the lovely little moments still waiting to happen, Mimi. ✨</p><p class="memory-ps">P.S. Sana, somewhere in 2027, may random moment na bigla kang mapapangiti—and sana maalala mong you deserve that kind of happiness. No reason needed. Hehe. 💗</p><p class="photo-hint">This little moment is yours. Screenshot it if you want to keep it. ✨</p><button type="button" id="keepMemory">Close keepsake & finish ✨</button></div>';
+   document.body.appendChild(memory);
+   playSfx('reveal');
+   const finishMemory=()=>{
+    memory.remove();
+    document.body.classList.remove('crew-finale');
+    playSfx('reveal');
+   };
+   memory.querySelector('#keepMemory').addEventListener('click',finishMemory);
+   memory.addEventListener('click',event=>{
+    if(event.target===memory)finishMemory();
    });
   });
   });
