@@ -323,8 +323,8 @@ async function startSoundtrack(){
   musicLoop();
  }catch(e){soundButton.textContent='♪';soundButton.title='Tap to enable sound'}
 }
-document.addEventListener('pointerdown',startSoundtrack,{once:true,capture:true});
-document.addEventListener('keydown',startSoundtrack,{once:true,capture:true});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#soundToggle'))return;startSoundtrack()},{once:true,capture:true});
+document.addEventListener('keydown',e=>{if(e.target.closest('#soundToggle'))return;startSoundtrack()},{once:true,capture:true});
 soundButton.addEventListener('click',async()=>{
  if(!audioStarted){await startSoundtrack();return}
  soundMuted=!soundMuted;
