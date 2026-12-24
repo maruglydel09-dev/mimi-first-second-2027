@@ -458,6 +458,36 @@ body .num{color:#50327f!important}
 body a{color:#49336f!important}
 body a:visited{color:#49336f!important}
 
+
+/* FINAL LEGIBILITY PASS: strong type weight and dark contrast throughout */
+html,body,body *{
+  font-weight:700!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,b,em,label,a,li,dt,dd,blockquote,figcaption,div,section,article){
+  color:#292039!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+body :is(.muted,.note,footer,.sub,.eyebrow,.unit small,.memory-date,.hint,.caption,.description,.secondary){
+  color:#51435f!important;
+  opacity:1!important;
+}
+body :is(button,input,textarea,select){font-weight:800!important;color:#292039!important}
+body :is(input,textarea)::placeholder{color:#655574!important;opacity:1!important;font-weight:700!important}
+body button,body button *{font-weight:800!important}
+body :is(.moon-charm,.star-choice,.memory-orbit,.final-star,.sidekick-spark){
+  font-weight:800!important;
+}
+body :is(.chaos-toast,.chaos-toast *, .confession-card,.confession-card *, .memory-moment,.memory-moment *){
+  color:#292039!important;opacity:1!important;font-weight:700!important;
+}
+body :is(.num,.signature,.finale-line,.eyebrow){color:#49316f!important;font-weight:800!important}
+@media(prefers-contrast:more){
+ body,body *{color:#21172d!important}
+}
+
 </style>
 </head>
 <body>
