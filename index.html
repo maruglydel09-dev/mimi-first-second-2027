@@ -553,6 +553,26 @@ body :is(.num,.signature,.finale-line,.eyebrow){color:#49316f;font-weight:800}
 @keyframes teaseFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.countdown-tease{animation:none}}
 
+
+/* COUNTDOWN EXTRAS — small, playful and mobile-friendly */
+.visit-reward{margin:10px auto 0;padding:9px 12px;max-width:440px;border-radius:14px;background:#fff7d9;border:1px solid #d9b95f;color:#35223f;font:800 12px/1.45 system-ui,sans-serif}
+.visit-reward .reward-label{display:block;font-size:9px;letter-spacing:1.5px;color:#70448a;margin-bottom:3px}
+.countdown-glitch{min-height:19px;margin:8px auto 0;color:#ffe4a8;font:800 11px/1.4 system-ui,sans-serif;letter-spacing:.03em}
+#seconds.glitch{animation:numberGlitch .42s steps(2,end)}
+@keyframes numberGlitch{0%{transform:translateX(0);text-shadow:none}25%{transform:translateX(-3px);text-shadow:3px 0 #ff9bd4,-3px 0 #8eeaff}55%{transform:translateX(3px);text-shadow:-3px 0 #ff9bd4,3px 0 #8eeaff}100%{transform:none;text-shadow:none}}
+.midnight-checklist{margin:13px auto 0;padding:11px 13px;max-width:440px;text-align:left;border:1px solid #d5b8e4;border-radius:15px;background:linear-gradient(135deg,#fff7fc,#f0f0ff);color:#30203f}
+.midnight-checklist strong{display:block;margin-bottom:7px;font:900 10px/1.3 system-ui,sans-serif;letter-spacing:1.3px;color:#69418a}
+.midnight-checklist label{display:flex;align-items:center;gap:8px;padding:4px 0;color:#30203f;font:800 11px/1.35 system-ui,sans-serif}
+.midnight-checklist input{width:15px;height:15px;accent-color:#8053a1;flex:0 0 auto}
+#waiting.countdown-final{border-color:#ffe3a0;box-shadow:0 0 0 2px #ffe3a044,0 0 55px #f7c8ff55,inset 0 1px #ffffff55;animation:midnightReady 1s ease-in-out infinite alternate}
+#waiting.countdown-final .eyebrow{color:#ffe4a8}
+#waiting.countdown-final .num{color:#fff0bd;text-shadow:0 0 18px #ffd98a}
+#waiting.countdown-final .countdown-tease{animation:teaseFloat .7s ease-in-out infinite}
+#waiting.countdown-final h1{animation:readyPulse .8s ease-in-out infinite alternate}
+@keyframes midnightReady{to{box-shadow:0 0 0 4px #ffe3a044,0 0 75px #f7c8ff88,inset 0 1px #ffffff66}}
+@keyframes readyPulse{to{text-shadow:0 0 22px #ffd98a;transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){#waiting.countdown-final,.countdown-glitch,#seconds.glitch{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -574,6 +594,15 @@ body :is(.num,.signature,.finale-line,.eyebrow){color:#49316f;font-weight:800}
 <div class="countdown-tease" aria-live="polite">
   <span class="tease-label">PSST… A LITTLE UPDATE</span>
   <p id="countdownTease">May sasabihin sana ako… pero hindi pa. Hehe. 👀</p>
+</div>
+<div class="visit-reward" aria-live="polite"><span class="reward-label">TODAY'S VERY IMPORTANT ACHIEVEMENT</span><span id="visitReward">Certified Midnight Detective 👀</span></div>
+<p class="countdown-glitch" id="countdownGlitch" aria-live="polite">The countdown is behaving. For now. 😇</p>
+<div class="midnight-checklist" id="midnightChecklist">
+<strong>MIDNIGHT PREPARATION CHECKLIST</strong>
+<label><input type="checkbox" data-check="comfy"> Get comfy.</label>
+<label><input type="checkbox" data-check="smile"> Prepare your biggest smile.</label>
+<label><input type="checkbox" data-check="peek"> Stop trying to peek. 🤨</label>
+<label><input type="checkbox" data-check="ready"> Be ready for 2027!</label>
 </div>
 
 <div class="rule"></div>
@@ -756,6 +785,45 @@ if(teaseNode){
  }catch(_){teaseIndex=Math.floor(Math.random()*countdownTeasers.length)}
  teaseNode.textContent=countdownTeasers[teaseIndex];
 }
+const visitRewards=[
+ "Certified Midnight Detective 👀",
+ "Professional Countdown Checker 🕵️",
+ "Gold Medal in Being Curious 🥇",
+ "Official Member of the No-Peeking Club 🤫",
+ "Midnight VIP. Very Important Person. 🎀",
+ "Achievement unlocked: Bumalik Na Naman 😂",
+ "Chief Excitement Officer for 2027 ✨",
+ "You have excellent taste in surprises. Obviously. 😌"
+];
+try{
+ const visits=Math.max(0,Number(localStorage.getItem('mimiCountdownVisits'))||0);
+ const rewardIndex=visits%visitRewards.length;
+ const rewardNode=document.getElementById('visitReward');
+ if(rewardNode)rewardNode.textContent=visitRewards[rewardIndex];
+ localStorage.setItem('mimiCountdownVisits',String(visits+1));
+}catch(_){}
+document.querySelectorAll('#midnightChecklist input[data-check]').forEach(box=>{
+ const key='mimiMidnightCheck_'+box.dataset.check;
+ try{box.checked=localStorage.getItem(key)==='1'}catch(_){}
+ box.addEventListener('change',()=>{try{localStorage.setItem(key,box.checked?'1':'0')}catch(_){}});
+});
+const glitchLines=[
+ "Hoy. May countdown number na nagpa-cute. 😂",
+ "Walang nangyayari dito. Definitely. 👀",
+ "The clock said: kalma lang, excited ka lang. 😭",
+ "Tiny system check: surprise still classified. 🤫",
+ "Did that number just wink? Baka pagod ka lang. 😌"
+];
+let glitchTimer;
+function countdownGlitch(){
+ const node=document.getElementById('countdownGlitch'),secondsNode=document.getElementById('seconds');
+ if(!node||!secondsNode||document.getElementById('waiting').classList.contains('countdown-final'))return;
+ node.textContent=glitchLines[Math.floor(Math.random()*glitchLines.length)];
+ secondsNode.classList.remove('glitch');void secondsNode.offsetWidth;secondsNode.classList.add('glitch');
+ setTimeout(()=>secondsNode.classList.remove('glitch'),500);
+ glitchTimer=setTimeout(countdownGlitch,19000+Math.random()*18000);
+}
+glitchTimer=setTimeout(countdownGlitch,14000);
 const params=new URLSearchParams(location.search);
 const preview=params.get('preview')==='1';
 const waiting=document.getElementById('waiting'),arrival=document.getElementById('arrival');
@@ -763,6 +831,7 @@ let unlocked=false;
 function unlock(){if(unlocked)return;unlocked=true;const veil=document.getElementById('midnight');setTimeout(()=>{veil.classList.add('show');setTimeout(()=>{waiting.classList.add('hidden');arrival.classList.remove('hidden');arrival.classList.add('reveal');fireworks();setTimeout(sendWanderingStar,9000);setTimeout(()=>veil.classList.remove('show'),700)},1700)},preview?350:0)}
 function tick(){
  const left=target-Date.now();
+ if(left<=10_000){document.getElementById('waiting').classList.add('countdown-final');const tease=document.getElementById('countdownTease');if(tease)tease.textContent='OKAY, THIS IS REALLY HAPPENING. READY NA? 😭✨';const glitch=document.getElementById('countdownGlitch');if(glitch)glitch.textContent='No more teasing. Midnight is almost here. 💗';}
  if(left<=0){unlock();return}
  const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
  document.getElementById('days').textContent=String(d).padStart(2,'0');
