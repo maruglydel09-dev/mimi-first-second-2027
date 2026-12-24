@@ -95,6 +95,10 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
 .crew-finale .moon-charm{animation:moonCrew 1.3s ease!important}.crew-finale .star-sidekick{animation:sidekickHappy 1s ease 2!important}
 @keyframes moonCrew{30%{transform:translateY(-16px) rotate(-20deg) scale(1.2)}65%{transform:translateY(5px) rotate(18deg)}}
 @media(prefers-reduced-motion:reduce){.secret-speck,.chaos-toast,.moon-charm.napping{animation:none!important}}
+\n/* Keep the surprise cards centered: the generic appear animation resets transforms. */
+.chaos-toast{left:50%!important;right:auto!important;top:50%!important;width: min(86vw,320px)!important;max-width:calc(100vw - 32px)!important;box-sizing:border-box!important;transform:translate(-50%,-50%) scale(.96)!important;animation:chaosToastIn .42s cubic-bezier(.2,.8,.2,1) both!important;overflow-wrap:anywhere}
+@keyframes chaosToastIn{from{opacity:0;transform:translate(-50%,-50%) scale(.94);filter:blur(5px)}to{opacity:1;transform:translate(-50%,-50%) scale(1);filter:none}}
+.chaos-toast p{max-width:100%;overflow-wrap:anywhere}
 \n</style>
 </head>
 <body>
