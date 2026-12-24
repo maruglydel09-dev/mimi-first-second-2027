@@ -279,7 +279,7 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
 </main>
 <div class="midnight" id="midnight" aria-live="polite"><div><p>Wait… there’s something else.</p><strong>One more second.</strong></div></div>
 <canvas class="burst" id="burst"></canvas>
-<button id="soundToggle" class="sound-toggle" type="button" aria-label="Sound will start after your first tap" title="Sound starts on your first tap">♫</button>
+<button id="soundToggle" class="sound-toggle" type="button" aria-label="Tap anywhere to start music" title="Tap anywhere to start music; use this button to mute">♫</button>
 <footer>MADE FOR A LITTLE MIDNIGHT MOMENT</footer>
 <script>
 (function(){
@@ -308,8 +308,8 @@ function playSfx(kind){
 function musicLoop(){
  if(!audioStarted||soundMuted||!audioContext||audioContext.state!=='running')return;
  const freq=melody[musicStep%melody.length];
- makeTone(freq,1.45,.012,'sine');
- if(musicStep%4===0)makeTone(freq/2,2.1,.008,'triangle',.08);
+ makeTone(freq,1.55,.055,'sine');
+ if(musicStep%4===0){makeTone(freq/2,2.25,.025,'triangle',.08);makeTone(freq*1.5,1.1,.018,'sine',.16);}
  musicStep++;
  musicTimer=setTimeout(musicLoop,1850);
 }
@@ -321,6 +321,7 @@ async function startSoundtrack(){
   musicGain=audioContext.createGain();musicGain.gain.value=.48;musicGain.connect(masterGain);
   await audioContext.resume();audioStarted=true;soundButton.textContent='♫';soundButton.setAttribute('aria-label','Mute music and sound effects');soundButton.title='Music and sound effects are on';
   musicLoop();
+  makeTone(1046.5,.8,.07,'sine');makeTone(1318.5,.7,.045,'triangle',.12);makeTone(1568,.9,.035,'sine',.24);
  }catch(e){soundButton.textContent='♪';soundButton.title='Tap to enable sound'}
 }
 document.addEventListener('pointerdown',e=>{if(e.target.closest('#soundToggle'))return;startSoundtrack()},{once:true,capture:true});
