@@ -69,7 +69,8 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
 </div>
 </section>
 </main>
-<div class="midnight" id="midnight" aria-live="polite"><div><p>Wait… there’s something else.</p><strong>One more second.</strong></div></div>\n<canvas class="burst" id="burst"></canvas>
+<div class="midnight" id="midnight" aria-live="polite"><div><p>Wait… there’s something else.</p><strong>One more second.</strong></div></div>
+<canvas class="burst" id="burst"></canvas>
 <footer>MADE FOR A LITTLE MIDNIGHT MOMENT</footer>
 <script>
 (function(){
@@ -92,7 +93,8 @@ function tick(){
  document.getElementById('seconds').textContent=String(s).padStart(2,'0');
 }
 if(preview)unlock();else{tick();setInterval(tick,250)}
-document.getElementById('twist').addEventListener('click',function(){document.getElementById('last').classList.remove('hidden');document.getElementById('hiddenNote').classList.remove('hidden');document.getElementById('starMoment').classList.remove('hidden');this.classList.add('hidden');fireworks()});\ndocument.getElementById('makeStar').addEventListener('click',function(){this.classList.add('chosen');this.textContent='✧';document.getElementById('wish').textContent='A little star for a year full of good things. Keep this one. ✨';fireworks()});
+document.getElementById('twist').addEventListener('click',function(){document.getElementById('last').classList.remove('hidden');document.getElementById('hiddenNote').classList.remove('hidden');document.getElementById('starMoment').classList.remove('hidden');this.classList.add('hidden');fireworks()});
+document.getElementById('makeStar').addEventListener('click',function(){this.classList.add('chosen');this.textContent='✧';document.getElementById('wish').textContent='A little star for a year full of good things. Keep this one. ✨';fireworks()});
 function fireworks(){
  const c=document.getElementById('burst'),ctx=c.getContext('2d');let w,h,parts=[];
  function size(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio}size();addEventListener('resize',size);
