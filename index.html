@@ -127,6 +127,16 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
   <div class="rule"></div>
   <p class="finale-line">Here's to more little wins, unexpected happy moments, and a kinder 2027. Happy New Year, Mimi. ✨</p>
   <div class="signature">Made for the first second · 2027</div>
+  <button id="secretDoor" class="secret-trigger hidden">Psst… one last thing</button>
+</div>
+<div class="scene" id="scene5">
+  <div class="eyebrow">OKAY, NOW THIS IS THE LAST ONE</div>
+  <h1>One more<br>little note.</h1>
+  <div class="rule"></div>
+  <p class="secret-note">Akala mo tapos na, hehe. I just wanted to sneak in one last thing: I hope you get to be proud of yourself this year, even for the little things no one else notices. You deserve those happy moments, Mimi. Ingat palagi, okay? ✨</p>
+  <div class="secret-sign">A tiny extra, just for you · 2027</div>
+  <div class="rule"></div>
+  <p class="sub">There. Now you can officially enjoy your new year. 🌙</p>
 </div>
 </section>
 </main>
@@ -159,6 +169,12 @@ function showScene(n){if(sceneBusy)return;const scenes=[...document.querySelecto
 document.querySelectorAll('.next-scene').forEach(btn=>btn.addEventListener('click',()=>showScene(Number(btn.dataset.next))));
 document.getElementById('makeStar').addEventListener('click',function(){if(this.dataset.done)return;this.dataset.done='1';this.classList.add('chosen');this.textContent='✧';this.disabled=true;document.getElementById('wish').textContent='Your wish is on its way…';document.getElementById('constellation').classList.remove('hidden');setTimeout(()=>{document.getElementById('wish').textContent='Look. Your little star found its place.';document.getElementById('finaleLine').classList.remove('hidden');document.getElementById('finish').classList.remove('hidden');fireworks()},1900)});
 document.getElementById('finish').addEventListener('click',()=>showScene(4));
+const secretDoor=document.getElementById('secretDoor');
+secretDoor.addEventListener('click',()=>showScene(5));
+const revealSecret=()=>{if(!secretDoor.classList.contains('hidden'))return;secretDoor.classList.remove('hidden')};
+const originalShowScene=showScene;
+const sceneObserver=new MutationObserver(()=>{const finale=document.getElementById('scene4');if(finale.classList.contains('active')){setTimeout(()=>{if(finale.classList.contains('active'))revealSecret()},5200)}});
+sceneObserver.observe(document.getElementById('scene4'),{attributes:true,attributeFilter:['class']});
 function fireworks(){
  const c=document.getElementById('burst'),ctx=c.getContext('2d');let w,h,parts=[];
  function size(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio}size();addEventListener('resize',size);
