@@ -286,7 +286,9 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
 const sky=document.getElementById('sky');
 const soundButton=document.getElementById('soundToggle');
 let audioContext=null,masterGain=null,musicGain=null,audioStarted=false,soundMuted=false,musicTimer=null,musicStep=0;
-const melody=[523.25,659.25,783.99,587.33,783.99,659.25,880,783.99,659.25,587.33,523.25,392];
+const melody=[523.25,659.25,783.99,1046.5,783.99,659.25,587.33,783.99,880,1046.5,1174.66,1046.5,783.99,659.25,587.33,523.25];
+const bassline=[130.81,130.81,164.81,164.81,174.61,174.61,146.83,146.83];
+const chords=[[523.25,659.25,783.99],[440,554.37,659.25],[349.23,440,523.25],[392,493.88,587.33]];
 function makeTone(freq,duration=1.1,volume=.035,wave='sine',delay=0){
  if(!audioContext||soundMuted||audioContext.state!=='running')return;
  const now=audioContext.currentTime+delay,osc=audioContext.createOscillator(),gain=audioContext.createGain();
@@ -307,11 +309,20 @@ function playSfx(kind){
 }
 function musicLoop(){
  if(!audioStarted||soundMuted||!audioContext||audioContext.state!=='running')return;
- const freq=melody[musicStep%melody.length];
- makeTone(freq,1.55,.055,'sine');
- if(musicStep%4===0){makeTone(freq/2,2.25,.025,'triangle',.08);makeTone(freq*1.5,1.1,.018,'sine',.16);}
+ const step=musicStep%16;
+ const freq=melody[step];
+ const bass=bassline[Math.floor(step/2)%bassline.length];
+ // Bright, bouncy lead with a little bell-like harmony.
+ makeTone(freq,.31,.052,'triangle');
+ if(step%2===1)makeTone(freq*2,.18,.012,'sine',.045);
+ // A warm bass pulse and a soft kick keep the rhythm moving.
+ makeTone(bass,.22,.045,'sine');
+ if(step%4===0)makeTone(92,.13,.075,'sine');
+ // Little offbeat sparkle and chord stabs give it a celebratory lift.
+ if(step%2===1)makeTone(1760,.055,.012,'sine',.035);
+ if(step%4===0){const chord=chords[Math.floor(step/4)];chord.forEach((n,i)=>makeTone(n,.48,.014,'sine',i*.025));}
  musicStep++;
- musicTimer=setTimeout(musicLoop,1850);
+ musicTimer=setTimeout(musicLoop,380);
 }
 async function startSoundtrack(){
  if(audioStarted)return;
