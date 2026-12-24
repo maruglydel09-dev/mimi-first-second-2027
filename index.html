@@ -227,6 +227,105 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
 @keyframes memoryPulse{50%{transform:scale(1.09) rotate(18deg);box-shadow:0 0 42px #e8c98e66}}
 @media(prefers-reduced-motion:reduce){.memory-orbit{animation:none!important}}
 
+
+/* MIDNIGHT DREAM FESTIVAL — visual refresh; all scenes, copy and interactions preserved. */
+:root{
+ color-scheme:dark;
+ --gold:#f1d6a0;
+ --cream:#fff7f2;
+ --muted:#c3c4e6;
+ --violet:#b7a0ff;
+ --ice:#a9e7ff;
+}
+html,body{background:#09091d;color:var(--cream)}
+body{
+ background:
+  radial-gradient(ellipse at 14% 18%,#48347a88 0%,transparent 36%),
+  radial-gradient(ellipse at 88% 28%,#164c7180 0%,transparent 34%),
+  radial-gradient(ellipse at 52% 92%,#34205f88 0%,transparent 42%),
+  linear-gradient(145deg,#09091d 0%,#11142f 48%,#080d20 100%);
+}
+body::before{
+ content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 25% 30%,#9b78ff20,transparent 34%),
+  radial-gradient(ellipse at 72% 42%,#65d9ff18,transparent 38%),
+  radial-gradient(ellipse at 50% 80%,#e8a8ff14,transparent 40%);
+ filter:blur(38px);animation:festivalAurora 18s ease-in-out infinite alternate;
+}
+@keyframes festivalAurora{0%{transform:translate3d(-2%,1%,0) rotate(-4deg) scale(1)}100%{transform:translate3d(3%,-2%,0) rotate(5deg) scale(1.12)}}
+#sky{z-index:0}
+.star{background:#e8f7ff;box-shadow:0 0 7px #a9e7ff;opacity:.8}
+.wrap{z-index:1}
+.panel{
+ border:1px solid #b9a8ff55;
+ border-radius:30px;
+ background:linear-gradient(145deg,#ffffff12,#9d8bff08 48%,#ffffff05);
+ box-shadow:0 28px 100px #02030e99,0 0 55px #7964d51c,inset 0 1px #ffffff24;
+ backdrop-filter:blur(18px) saturate(1.2);
+}
+.eyebrow,.signature{color:#d9c5ff}
+h1{color:#fff8ff;text-shadow:0 0 34px #b7a0ff26}
+.sub,.message{color:#e1e4fb}
+.note{color:#b9c3e9}
+.rule{background:linear-gradient(90deg,transparent,#b7a0ff,#a9e7ff,transparent)}
+.num{color:#f8f5ff;text-shadow:0 0 22px #9b8bff33}
+.unit small{color:#bfc7e8}
+button{
+ border:1px solid #c4b4ff99;
+ color:#fffaff;
+ background:linear-gradient(115deg,#8065c65c,#4b8da64a 55%,#ffffff12);
+ box-shadow:0 8px 28px #02030e55,inset 0 1px #ffffff30;
+ backdrop-filter:blur(12px);
+}
+button:hover{background:linear-gradient(115deg,#9a7de77a,#5aaac66b,#ffffff20);box-shadow:0 0 28px #a88cff3a}
+.scene button:not(.star-choice){box-shadow:0 0 22px #9f8bff22;animation:festivalButtonGlow 3s ease-in-out infinite}
+@keyframes festivalButtonGlow{50%{box-shadow:0 0 28px #9d8bff42,0 0 14px #8ee6ff22}}
+#arrival::after{color:#c9b9ff77;text-shadow:0 0 18px #9b8bff88}
+.moon-charm{
+ border-color:#b9a8ff77!important;
+ background:linear-gradient(145deg,#41346eeF,#101b39ed)!important;
+ color:#f2eaff!important;
+ box-shadow:0 5px 24px #0007,0 0 24px #9d8bff55!important;
+}
+.star-choice{border-color:#b9a8ff99;background:radial-gradient(circle,#8e78c94d,#ffffff08);color:#eff7ff;box-shadow:0 0 24px #9d8bff44}
+.star-choice.chosen{background:#9d8bff55;box-shadow:0 0 34px #a9e7ff88}
+.constellation line{stroke:#b7a0ff}
+.constellation circle{fill:#e7f8ff;filter:drop-shadow(0 0 7px #a9e7ff)}
+.finale-line{color:#f0e7ff}
+#scene5 .secret-note{
+ border-color:#b9a8ff66;
+ background:linear-gradient(145deg,#b7a0ff18,#7adfff08,#ffffff05);
+ box-shadow:inset 0 1px #ffffff24,0 18px 60px #02030e66,0 0 30px #9d8bff15;
+}
+#scene5 .secret-note::before{color:#d8c8ff}
+.chaos-toast{
+ border-color:#b9a8ff99;
+ background:radial-gradient(ellipse at 50% 0%,#9d8bff28,transparent 65%),linear-gradient(145deg,#24204afa,#10162ffa);
+ box-shadow:0 20px 80px #02030ecc,0 0 40px #9d8bff26;
+ color:#fff7ff;
+ backdrop-filter:blur(18px);
+}
+.chaos-toast p{color:#e4e5fb}
+.chaos-toast button{border-color:#b9a8ff99}
+.memory-moment .chaos-card{border-color:#b9a8ff99!important;background:radial-gradient(ellipse at 50% 0%,#a9e7ff22,transparent 60%),linear-gradient(145deg,#282044fa,#10162ffa)!important}
+.memory-moment .chaos-card strong{color:#f6efff!important}
+.memory-date{color:#c9bbff!important}
+.memory-orbit{border-color:#b9a8ff99;color:#e9e1ff;text-shadow:0 0 18px #b7a0ff;box-shadow:0 0 30px #9d8bff44}
+.confession-card{border-color:#e9b7e5aa!important;box-shadow:0 18px 70px #0009,0 0 36px #d88bdf33!important}
+.confession-card strong{color:#ffe3f8!important}
+.confession-card .confession-foot{color:#f2d6f1}
+.star-sidekick{background:linear-gradient(145deg,#3b3266ee,#152b49ed)!important;box-shadow:0 0 24px #a9e7ff44!important}
+.sidekick-spark{color:#e6ddff;text-shadow:0 0 16px #b7a0ff,0 0 26px #a9e7ff}
+.secret-speck{color:#c9c0ff!important;filter:drop-shadow(0 0 10px #a9e7ff)}
+.moon-goodbye{border-color:#b9a8ff66;background:#171a39ed;color:#f2eaff}
+.final-star{background:linear-gradient(90deg,transparent,#fff,#a9e7ff,#c5a8ff);box-shadow:0 0 18px #b9a8ff}
+.final-star:after{color:#fff;text-shadow:0 0 18px #a9e7ff}
+#waiting{border-color:#b9a8ff66}
+#waiting .eyebrow{color:#d9c5ff}
+footer{color:#aab3dc}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
+
 </style>
 </head>
 <body>
