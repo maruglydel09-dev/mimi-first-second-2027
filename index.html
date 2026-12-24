@@ -178,6 +178,17 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
 }
 @media(prefers-reduced-motion:reduce){.wander-star,.vanish-message{animation:none!important;opacity:1}}
 
+
+/* Original, lightweight midnight soundtrack controls. */
+.sound-toggle{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;
+ width:44px;height:44px;padding:0!important;display:grid;place-items:center;border-radius:50%!important;
+ border:1px solid #e8c98e77!important;background:#14213bed!important;color:#f8dfad!important;
+ font:18px/1 system-ui,sans-serif!important;letter-spacing:0!important;box-shadow:0 5px 22px #0006!important;
+ backdrop-filter:blur(10px);text-transform:none!important;animation:none!important}
+.sound-toggle:focus-visible{outline:2px solid #f8dfad;outline-offset:3px}
+@media(max-width:380px){.sound-toggle{width:40px;height:40px;right:12px!important;bottom:max(12px,env(safe-area-inset-bottom))!important}}
+@media(prefers-reduced-motion:reduce){.sound-toggle{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -268,10 +279,73 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
 </main>
 <div class="midnight" id="midnight" aria-live="polite"><div><p>Wait… there’s something else.</p><strong>One more second.</strong></div></div>
 <canvas class="burst" id="burst"></canvas>
+<button id="soundToggle" class="sound-toggle" type="button" aria-label="Sound will start after your first tap" title="Sound starts on your first tap">♫</button>
 <footer>MADE FOR A LITTLE MIDNIGHT MOMENT</footer>
 <script>
 (function(){
 const sky=document.getElementById('sky');
+const soundButton=document.getElementById('soundToggle');
+let audioContext=null,masterGain=null,musicGain=null,audioStarted=false,soundMuted=false,musicTimer=null,musicStep=0;
+const melody=[523.25,659.25,783.99,587.33,783.99,659.25,880,783.99,659.25,587.33,523.25,392];
+function makeTone(freq,duration=1.1,volume=.035,wave='sine',delay=0){
+ if(!audioContext||soundMuted||audioContext.state!=='running')return;
+ const now=audioContext.currentTime+delay,osc=audioContext.createOscillator(),gain=audioContext.createGain();
+ osc.type=wave;osc.frequency.setValueAtTime(freq,now);
+ gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),now+.045);
+ gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+ osc.connect(gain);gain.connect(musicGain||masterGain);osc.start(now);osc.stop(now+duration+.04);
+}
+function playSfx(kind){
+ if(!audioContext||!audioStarted||soundMuted||audioContext.state!=='running')return;
+ const now=audioContext.currentTime;
+ const notes={tap:[740,.12,.025],star:[1174.66,.65,.055],envelope:[587.33,.3,.04],gift:[880,.7,.05],transition:[440,.55,.035],moon:[659.25,.42,.035],sparkle:[987.77,.38,.035],firework:[196,.75,.045],reveal:[783.99,.6,.045],click:[523.25,.18,.025]};
+ const [freq,duration,volume]=notes[kind]||notes.tap;
+ makeTone(freq,duration,volume,'sine');
+ if(kind==='star'||kind==='gift'||kind==='reveal'){makeTone(freq*1.25,duration*.72,volume*.55,'triangle',.11);makeTone(freq*1.5,duration*.58,volume*.35,'sine',.22)}
+ if(kind==='firework'){makeTone(freq*2.02,.55,volume*.3,'triangle',.08);makeTone(freq*3.01,.42,volume*.2,'sine',.16)}
+ if(kind==='transition'){makeTone(freq*1.5,.45,volume*.45,'sine',.12)}
+}
+function musicLoop(){
+ if(!audioStarted||soundMuted||!audioContext||audioContext.state!=='running')return;
+ const freq=melody[musicStep%melody.length];
+ makeTone(freq,1.45,.012,'sine');
+ if(musicStep%4===0)makeTone(freq/2,2.1,.008,'triangle',.08);
+ musicStep++;
+ musicTimer=setTimeout(musicLoop,1850);
+}
+async function startSoundtrack(){
+ if(audioStarted)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  audioContext=new AC();masterGain=audioContext.createGain();masterGain.gain.value=.72;masterGain.connect(audioContext.destination);
+  musicGain=audioContext.createGain();musicGain.gain.value=.48;musicGain.connect(masterGain);
+  await audioContext.resume();audioStarted=true;soundButton.textContent='♫';soundButton.setAttribute('aria-label','Mute music and sound effects');soundButton.title='Music and sound effects are on';
+  musicLoop();
+ }catch(e){soundButton.textContent='♪';soundButton.title='Tap to enable sound'}
+}
+document.addEventListener('pointerdown',startSoundtrack,{once:true,capture:true});
+document.addEventListener('keydown',startSoundtrack,{once:true,capture:true});
+soundButton.addEventListener('click',async()=>{
+ if(!audioStarted){await startSoundtrack();return}
+ soundMuted=!soundMuted;
+ if(audioContext&&audioContext.state==='suspended'&&!soundMuted)await audioContext.resume();
+ soundButton.textContent=soundMuted?'♪×':'♫';soundButton.setAttribute('aria-label',soundMuted?'Turn music and sound effects on':'Mute music and sound effects');soundButton.title=soundMuted?'Sound is muted':'Music and sound effects are on';
+ if(musicTimer){clearTimeout(musicTimer);musicTimer=null}
+ if(!soundMuted)musicLoop();
+});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button');if(!el||el===soundButton)return;
+ if(el.id==='makeStar')playSfx('star');
+ else if(el.id==='tinyEnvelope')playSfx('envelope');
+ else if(el.id==='giftBox')playSfx('gift');
+ else if(el.classList.contains('moon-charm'))playSfx('moon');
+ else if(el.classList.contains('star-sidekick'))playSfx('sparkle');
+ else if(el.classList.contains('next-scene')||el.id==='finish'||el.classList.contains('secret-trigger'))playSfx('transition');
+ else if(el.classList.contains('secret-speck')||el.id==='vanishReveal')playSfx('reveal');
+ else if(el.id==='encoreDoor'||el.id==='vanishTrigger')playSfx('sparkle');
+ else playSfx('tap');
+},true);
+
 const sidekick=document.createElement('button');sidekick.type='button';sidekick.className='star-sidekick';sidekick.innerHTML='<span class="sidekick-spark">✦</span><span class="sidekick-face">•ᴗ•</span>';sidekick.setAttribute('aria-label','A tiny star friend');document.body.appendChild(sidekick);
 let starTaps=0;sidekick.addEventListener('click',()=>{starTaps++;sidekick.classList.remove('happy','dizzy');void sidekick.offsetWidth;sidekick.classList.add(starTaps%4===0?'dizzy':'happy');sidekick.querySelector('.sidekick-face').textContent=starTaps%4===0?'xᴗx':starTaps%3===0?'>ᴗ<':starTaps%2===0?'•o•':'•ᴗ•';const note=document.createElement('span');note.className='moon-goodbye';note.textContent=starTaps===1?'Oh! You found my good side.':starTaps%4===0?'Hala, hilo na ako.':'Hehe, again!';note.style.left='5%';note.style.bottom='16%';note.style.top='auto';document.body.appendChild(note);setTimeout(()=>note.remove(),1500)});
 const moon=document.createElement('button');moon.type='button';moon.className='moon-charm';moon.textContent='☾';moon.setAttribute('aria-label','Say hello to the little moon');moon.title='Psst. Tap me.';document.body.appendChild(moon);let moonNapTimer;function scheduleMoonNap(){clearTimeout(moonNapTimer);moonNapTimer=setTimeout(()=>{if(Math.random()>.45){moon.classList.add('napping');setTimeout(()=>moon.classList.remove('napping'),1200)}scheduleMoonNap()},18000+Math.random()*14000)}scheduleMoonNap();let activeSceneIndex=0;const moonLines=[['hi, Mimi! 🌙','Hoy, welcome to 2027!','Okay, main character entrance mo na.'],['Psst… may tiny note ka.','I’m just checking if you opened the envelope. Hehe.'],['Reminder lang: good things are allowed to find you.','Moon-approved reminder. 🌙'],['Make a good wish ha. I’ll keep watch.','Star duty: activated.'],['Okay, that’s a wrap… or is it?','I’m not crying, may stardust lang.'],['Sige, last note na talaga. Probably.','Take your time reading, no rush.']];moon.addEventListener('click',()=>{moon.classList.remove('blink','peek');void moon.offsetWidth;moon.classList.add(Math.random()>.5?'blink':'peek');const note=document.createElement('span');note.className='moon-goodbye';note.textContent=moonLines[activeSceneIndex][Math.floor(Math.random()*moonLines[activeSceneIndex].length)];note.style.right='6%';note.style.top='19%';document.body.appendChild(note);setTimeout(()=>note.remove(),1800)});
@@ -312,6 +386,7 @@ sceneObserver.observe(document.getElementById('scene4'),{attributes:true,attribu
 
 function sendWanderingStar(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||arrival.classList.contains('hidden'))return;const star=document.createElement('span');star.className='wander-star';star.textContent='✦';star.style.setProperty('--wander-y',(18+Math.random()*58)+'vh');document.body.appendChild(star);setTimeout(()=>star.remove(),5400);setTimeout(sendWanderingStar,14500+Math.random()*9500)}
 function fireworks(){
+ playSfx('firework');
  const c=document.getElementById('burst'),ctx=c.getContext('2d');let w,h,parts=[];
  function size(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio}size();addEventListener('resize',size);
  for(let k=0;k<5;k++){const x=w*(.18+Math.random()*.64),y=h*(.18+Math.random()*.42);for(let i=0;i<48;i++){const a=Math.PI*2*i/48,v=(1+Math.random()*3)*devicePixelRatio;parts.push({x,y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,life:55+Math.random()*35,max:90})}}
