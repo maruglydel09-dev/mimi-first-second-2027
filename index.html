@@ -729,6 +729,20 @@ body{background:radial-gradient(ellipse at 18% 12%,#f9dff0 0%,transparent 42%),r
  .chaos-toast .chaos-card button{transition:none!important}
 }
 
+
+
+/* Keepsake moment: a calm, photo-worthy card after the final reveal. */
+.memory-moment{width:min(90vw,430px)!important;max-height:min(86svh,760px);overflow-y:auto;padding:16px!important;background:#08091bef!important;border-color:#c7b3ff88!important;box-shadow:0 24px 90px #02030ecc,0 0 55px #a88cff33!important}
+.memory-moment .chaos-card{padding:clamp(20px,5vw,30px)!important;border-radius:24px!important;background:radial-gradient(ellipse at 50% 0%,#b7a0ff25,transparent 58%),radial-gradient(ellipse at 100% 100%,#79dff022,transparent 50%),linear-gradient(145deg,#211b43,#11172f)!important;border:1px solid #c7b3ff88!important}
+.memory-moment .chaos-card>p:not(.memory-date){color:#f2efff!important;font:14px/1.75 Georgia,serif!important}
+.memory-moment .memory-ps{margin:16px auto 0!important;padding:13px 14px;border:1px dashed #d7c6ff88;border-radius:15px;background:#ffffff0b;color:#fff0d0!important;font:italic 13px/1.7 Georgia,serif!important;animation:appear .7s ease both}
+.memory-moment .photo-hint{margin:12px auto 0!important;color:#d9caff!important;font:700 10px/1.5 system-ui,sans-serif!important;letter-spacing:.04em}
+.memory-moment .chaos-card button{margin-top:18px!important;max-width:100%;white-space:normal}
+.memory-moment.photo-ready{border-color:transparent!important;background:transparent!important;box-shadow:none!important}
+.memory-moment.photo-ready .chaos-card{box-shadow:0 22px 75px #02030eaa,0 0 55px #a88cff33!important}
+@media(max-height:700px){.memory-moment{max-height:82svh;padding:10px!important}.memory-moment .memory-orbit{width:48px;height:48px;margin-bottom:9px}.memory-moment .chaos-card{padding:17px!important}.memory-moment .chaos-card strong{font-size:21px!important}}
+@media(prefers-reduced-motion:reduce){.memory-moment .memory-ps{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1033,8 +1047,16 @@ document.getElementById('encoreDoor').addEventListener('click',function(){this.c
    const encore=document.createElement('div');encore.className='chaos-toast';encore.innerHTML='<div class="chaos-card"><strong>BONUS UNLOCKED! 🎆</strong><p>Your first little universe of 2027 is officially complete. May this year be kind to you, Mimi. Keep shining, okay? ✨</p><button type="button" id="closeEncore">Hehe. Happy 2027! 💗</button></div>';document.body.appendChild(encore);
    document.getElementById('closeEncore').addEventListener('click',()=>{
    encore.remove();
-   const memory=document.createElement('div');memory.className='chaos-toast memory-moment';memory.innerHTML='<div class="chaos-card"><div class="memory-orbit">✧</div><strong>Your first little universe of 2027</strong><p class="memory-date">01 · 01 · 2027</p><p>One midnight, a few wishes, a little bit of kulit, and a tiny universe made just for you. Here’s to all the lovely little moments still waiting to happen, Mimi. ✨</p><button type="button" id="keepMemory">Keep this little moment. 💗</button></div>';document.body.appendChild(memory);playSfx('reveal');
-   document.getElementById('keepMemory').addEventListener('click',()=>{memory.remove();document.body.classList.remove('crew-finale')});
+   const memory=document.createElement('div');memory.className='chaos-toast memory-moment';memory.innerHTML='<div class="chaos-card"><div class="memory-orbit">✧</div><strong>Your first little universe of 2027</strong><p class="memory-date">01 · 01 · 2027</p><p>One midnight, a few wishes, a little bit of kulit, and a tiny universe made just for you. Here’s to all the lovely little moments still waiting to happen, Mimi. ✨</p><p class="memory-ps hidden" id="memoryPS">P.S. Sana, somewhere in 2027, may random moment na bigla kang mapapangiti—and sana maalala mong you deserve that kind of happiness. No reason needed. Hehe. 💗</p><p class="photo-hint hidden" id="photoHint">This little moment is yours. Screenshot it if you want to keep it. ✨</p><button type="button" id="keepMemory">There's one tiny P.S. 👀</button></div>';document.body.appendChild(memory);playSfx('reveal');
+   document.getElementById('keepMemory').addEventListener('click',function(){
+    const ps=document.getElementById('memoryPS'),hint=document.getElementById('photoHint');
+    if(ps.classList.contains('hidden')){
+     ps.classList.remove('hidden');this.textContent='Okay, this is the keepsake moment 📸';playSfx('reveal');grandFinale();
+    }else{
+     hint.classList.remove('hidden');this.textContent='One little universe, just for you. 💗';this.disabled=true;memory.classList.add('photo-ready');
+     grandFinale();
+    }
+   });
   });
   });
  },1050);
@@ -1090,6 +1112,10 @@ const sceneObserver=new MutationObserver(()=>{const finale=document.getElementBy
 sceneObserver.observe(document.getElementById('scene4'),{attributes:true,attributeFilter:['class']});
 
 function sendWanderingStar(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||arrival.classList.contains('hidden'))return;const star=document.createElement('span');star.className='wander-star';star.textContent='✦';star.style.setProperty('--wander-y',(18+Math.random()*58)+'vh');document.body.appendChild(star);setTimeout(()=>star.remove(),5400);setTimeout(sendWanderingStar,14500+Math.random()*9500)}
+function grandFinale(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ fireworks();setTimeout(fireworks,420);setTimeout(fireworks,980);setTimeout(fireworks,1680);
+}
 function fireworks(){
  playSfx('firework');
  const c=document.getElementById('burst'),ctx=c.getContext('2d');let w,h,parts=[];
