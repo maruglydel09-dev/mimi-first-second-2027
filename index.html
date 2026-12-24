@@ -77,6 +77,11 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
 #encoreDoor{margin-top:20px}.gift-note{margin:12px auto 0}
 @media(prefers-reduced-motion:reduce){.star-sidekick,.button-tease,.moon-charm.peek{animation:none!important}}
 
+/* Keep the moon above scene cards and give it a clear, tappable home. */
+.moon-charm{position:fixed!important;top:max(14px,env(safe-area-inset-top))!important;right:max(14px,env(safe-area-inset-right))!important;z-index:8!important;width:46px;height:46px;display:grid;place-items:center;border:1px solid #e8c98e66!important;border-radius:50%!important;background:linear-gradient(145deg,#253454ee,#101a35e8)!important;color:#f8dfad!important;font-size:29px!important;line-height:1;box-shadow:0 5px 24px #0005,0 0 20px #e8c98e33!important;backdrop-filter:blur(9px);pointer-events:auto!important;cursor:pointer;opacity:.96}
+.moon-charm:focus-visible{outline:2px solid #f8dfad;outline-offset:3px}
+@media(max-width:380px){.moon-charm{width:40px;height:40px;font-size:25px!important;right:10px!important;top:max(10px,env(safe-area-inset-top))!important}}
+
 </style>
 </head>
 <body>
