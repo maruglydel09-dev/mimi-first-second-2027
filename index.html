@@ -95,7 +95,22 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
 .crew-finale .moon-charm{animation:moonCrew 1.3s ease!important}.crew-finale .star-sidekick{animation:sidekickHappy 1s ease 2!important}
 @keyframes moonCrew{30%{transform:translateY(-16px) rotate(-20deg) scale(1.2)}65%{transform:translateY(5px) rotate(18deg)}}
 @media(prefers-reduced-motion:reduce){.secret-speck,.chaos-toast,.moon-charm.napping{animation:none!important}}
-\n/* Keep the surprise cards centered: the generic appear animation resets transforms. */
+\n/* New Year side quest: compact, playful discoveries (no gift/parcel motif). */
+.year-adventure{width:100%;max-width:390px;margin:22px auto 4px;padding:17px 14px;border:1px solid #e8c98e55;border-radius:20px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:inset 0 1px #ffffff20,0 12px 34px #0003}
+.adventure-label{font:700 9px system-ui,sans-serif;letter-spacing:.2em;color:#f0d39d}
+.adventure-prompt{font:13px/1.55 system-ui,sans-serif;color:#e9e4d8;margin:9px auto 13px;max-width:310px}
+.clue-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.clue-button{min-width:0;padding:11px 5px!important;border-radius:13px!important;border:1px solid #e8c98e66!important;background:#ffffff0b!important;color:#fff0d0!important;font:700 10px/1.35 system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;white-space:normal}
+.clue-button span{display:block;color:#e8c98e;font-size:9px;margin-bottom:5px}
+.clue-button.found{background:#e8c98e2b!important;border-color:#f6d99b!important}
+.clue-reveal,.fortune-reveal{max-width:320px;margin:12px auto 0;padding:12px 13px;border-radius:13px;background:#090f20;color:#fff0d0;border:1px solid #e8c98e66;font:13px/1.6 system-ui,sans-serif;animation:appear .45s ease both}
+.fortune-area{margin-top:13px}
+.fortune-button{padding:12px 16px!important;font-size:10px!important;letter-spacing:.08em!important;background:linear-gradient(120deg,#b58ad944,#65c7c244)!important;border-color:#d9c8ff99!important;color:#fff!important}
+.adventure-progress{margin:10px 0 0;color:#c6cce0;font:10px system-ui,sans-serif;letter-spacing:.06em}
+@media(max-width:360px){.clue-row{gap:5px}.clue-button{font-size:9px!important;padding:10px 3px!important}.year-adventure{padding:14px 10px}}
+@media(prefers-reduced-motion:reduce){.clue-reveal,.fortune-reveal{animation:none!important}}
+
+/* Keep the surprise cards centered: the generic appear animation resets transforms. */
 .chaos-toast{position:fixed!important;inset:0!important;z-index:30!important;display:grid!important;place-items:center!important;width:auto!important;max-width:none!important;height:auto!important;box-sizing:border-box!important;padding:18px!important;transform:none!important;border:0!important;border-radius:0!important;background:#050a18a8!important;box-shadow:none!important;animation:none!important;overflow:visible!important;pointer-events:auto!important}
 .chaos-toast strong,.chaos-toast p,.chaos-toast button{grid-column:1;justify-self:center}
 .chaos-toast strong,.chaos-toast p,.chaos-toast button{width:min(86vw,320px);box-sizing:border-box;text-align:center}
@@ -636,6 +651,21 @@ body :is(.num,.signature,.finale-line,.eyebrow){color:#49316f;font-weight:800}
   <button id="vanishTrigger" class="vanish-trigger" type="button">Wait… did a little message just disappear?</button>
   <button id="vanishReveal" class="vanish-reveal hidden" type="button">Read it anyway ✨</button>
   <p id="vanishKept" class="gift-note hidden">Tiny reminder before we move on: you don't have to have everything figured out to make this year meaningful. One little step at a time, okay? 🌙</p>
+  <div class="year-adventure" id="yearAdventure">
+    <div class="adventure-label">A TINY 2027 SIDE QUEST</div>
+    <p class="adventure-prompt">Before your wish, collect three little discoveries. Choose whichever catches your eye. 👀</p>
+    <div class="clue-row">
+      <button class="clue-button" type="button" data-clue="0"><span>01</span> A little giggle</button>
+      <button class="clue-button" type="button" data-clue="1"><span>02</span> A tiny reminder</button>
+      <button class="clue-button" type="button" data-clue="2"><span>03</span> A 2027 wish</button>
+    </div>
+    <p class="clue-reveal hidden" id="clueReveal" aria-live="polite"></p>
+    <div class="fortune-area">
+      <button class="fortune-button" id="fortuneButton" type="button">🍀 Reveal my 2027 fortune</button>
+      <p class="fortune-reveal hidden" id="fortuneReveal" aria-live="polite"></p>
+    </div>
+    <p class="adventure-progress" id="adventureProgress">0 of 3 discoveries found</p>
+  </div>
   <button class="next-scene" data-next="3">Make a wish</button>
 </div>
 <div class="scene" id="scene3">
@@ -859,6 +889,36 @@ document.getElementById('encoreDoor').addEventListener('click',function(){this.c
   });
  },1050);
 })})},2200)});
+// The New Year side quest: three tiny discoveries plus one playful fortune.
+const clueMessages=[
+ "Achievement unlocked: survived another year of plot twists. Honestly? Iconic behavior. 😂",
+ "Tiny reminder: you don't need to do everything at once. Small steps count, too. 💛",
+ "Your 2027 wish: more belly laughs, kind people, peaceful days, and surprises that make you go 'hala, ang saya.' ✨"
+];
+let foundClues=new Set();
+document.querySelectorAll('.clue-button').forEach(button=>button.addEventListener('click',()=>{
+ const index=Number(button.dataset.clue);
+ document.getElementById('clueReveal').textContent=clueMessages[index];
+ document.getElementById('clueReveal').classList.remove('hidden');
+ button.classList.add('found');button.textContent='✓ Found!';
+ foundClues.add(index);
+ document.getElementById('adventureProgress').textContent=foundClues.size+' of 3 discoveries found'+(foundClues.size===3?' — side quest complete! 🎉':'');
+}));
+const fortunes=[
+ "Your 2027 forecast: unexpected laughter, new little adventures, and at least one very good plot twist. 🍀",
+ "Lucky prediction: something you've been hoping for may find its way to you. Keep showing up for yourself. ✨",
+ "Your year is giving: main-character growth, soft days, brave choices, and really good snacks. 😂",
+ "A little luck says you'll collect more reasons to smile than you expect. One day at a time, Mimi. 💗",
+ "2027 advice from the universe: say yes to good things, rest when you need to, and never underestimate your own magic. 🌷"
+];
+document.getElementById('fortuneButton').addEventListener('click',()=>{
+ const pick=fortunes[Math.floor(Math.random()*fortunes.length)];
+ const reveal=document.getElementById('fortuneReveal');
+ reveal.textContent=pick;reveal.classList.remove('hidden');
+ document.getElementById('fortuneButton').textContent='🍀 Fortune revealed!';
+ document.getElementById('fortuneButton').disabled=true;
+ playSfx('reveal');
+});
 document.getElementById('vanishTrigger').addEventListener('click',function(){this.classList.add('hidden');const note=document.createElement('p');note.className='vanish-message';note.textContent='Oops… this little thought almost floated away: I hope something unexpectedly lovely finds you this year. ✨';this.insertAdjacentElement('afterend',note);setTimeout(()=>{note.remove();document.getElementById('vanishReveal').classList.remove('hidden')},3300)});document.getElementById('vanishReveal').addEventListener('click',function(){this.classList.add('hidden');document.getElementById('vanishKept').classList.remove('hidden')});
 document.getElementById('orbitButton').addEventListener('click',function(){this.classList.add('orbit-active');this.textContent='✦';this.disabled=true;document.getElementById('orbitNote').classList.remove('hidden')});document.getElementById('giftBox').addEventListener('click',function(){this.textContent='✦';this.classList.add('orbit-active');this.disabled=true;document.getElementById('giftNote').classList.remove('hidden');document.getElementById('finish').classList.remove('hidden')});document.getElementById('makeStar').addEventListener('click',function(){if(this.dataset.done)return;this.dataset.done='1';this.classList.add('chosen');this.textContent='✧';this.disabled=true;document.getElementById('wish').textContent='Your wish is on its way…';document.getElementById('constellation').classList.remove('hidden');setTimeout(()=>{document.getElementById('wish').textContent='Look. Your little star found its place.';document.getElementById('finaleLine').classList.remove('hidden');document.getElementById('giftWrap').classList.remove('hidden');fireworks()},1900)});
 document.getElementById('finish').addEventListener('click',()=>showScene(4));
