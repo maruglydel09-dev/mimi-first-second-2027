@@ -31,7 +31,7 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
 .burst{position:fixed;inset:0;pointer-events:none;z-index:2}
 .message{font-size:18px;line-height:1.85;color:#e6e9f1}
 .signature{font:11px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:28px}
-footer{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#8491ad;font:9px system-ui,sans-serif;letter-spacing:.16em}
+.midnight{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#030611;text-align:center;padding:28px;opacity:0;pointer-events:none;transition:opacity 1s ease}.midnight.show{opacity:1;pointer-events:auto}.midnight p{font:600 11px system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#e8c98e}.midnight strong{display:block;font:italic 32px Georgia,serif;letter-spacing:0;color:#fff4df;margin-top:18px}.extra{margin-top:22px;padding-top:20px;border-top:1px solid #d8c18b45}.star-choice{display:inline-grid;place-items:center;width:54px;height:54px;margin:14px 5px 0;border-radius:50%;border:1px solid #e8c98e88;background:#ffffff0b;color:#ffe8b8;font-size:23px;cursor:pointer;transition:.3s}.star-choice.chosen{background:#e8c98e33;box-shadow:0 0 30px #e8c98e88;transform:scale(1.12)}.wish{font:13px/1.7 system-ui,sans-serif;color:#d2d9e9;margin-top:12px;min-height:24px}footer{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#8491ad;font:9px system-ui,sans-serif;letter-spacing:.16em}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -69,7 +69,7 @@ footer{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#8491ad
 </div>
 </section>
 </main>
-<canvas class="burst" id="burst"></canvas>
+<div class="midnight" id="midnight" aria-live="polite"><div><p>Wait… there’s something else.</p><strong>One more second.</strong></div></div>\n<canvas class="burst" id="burst"></canvas>
 <footer>MADE FOR A LITTLE MIDNIGHT MOMENT</footer>
 <script>
 (function(){
@@ -81,7 +81,7 @@ const params=new URLSearchParams(location.search);
 const preview=params.get('preview')==='1';
 const waiting=document.getElementById('waiting'),arrival=document.getElementById('arrival');
 let unlocked=false;
-function unlock(){if(unlocked)return;unlocked=true;waiting.classList.add('hidden');arrival.classList.remove('hidden');arrival.classList.add('reveal');fireworks()}
+function unlock(){if(unlocked)return;unlocked=true;const veil=document.getElementById('midnight');setTimeout(()=>{veil.classList.add('show');setTimeout(()=>{waiting.classList.add('hidden');arrival.classList.remove('hidden');arrival.classList.add('reveal');fireworks();setTimeout(()=>veil.classList.remove('show'),700)},1700)},preview?350:0)}
 function tick(){
  const left=target-Date.now();
  if(left<=0){unlock();return}
@@ -92,7 +92,7 @@ function tick(){
  document.getElementById('seconds').textContent=String(s).padStart(2,'0');
 }
 if(preview)unlock();else{tick();setInterval(tick,250)}
-document.getElementById('twist').addEventListener('click',function(){document.getElementById('last').classList.remove('hidden');this.classList.add('hidden');fireworks()});
+document.getElementById('twist').addEventListener('click',function(){document.getElementById('last').classList.remove('hidden');document.getElementById('hiddenNote').classList.remove('hidden');document.getElementById('starMoment').classList.remove('hidden');this.classList.add('hidden');fireworks()});\ndocument.getElementById('makeStar').addEventListener('click',function(){this.classList.add('chosen');this.textContent='✧';document.getElementById('wish').textContent='A little star for a year full of good things. Keep this one. ✨';fireworks()});
 function fireworks(){
  const c=document.getElementById('burst'),ctx=c.getContext('2d');let w,h,parts=[];
  function size(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio}size();addEventListener('resize',size);
