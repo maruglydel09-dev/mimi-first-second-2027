@@ -973,6 +973,137 @@ button:disabled{color:#e7eaff!important;opacity:.88}
 ::selection{background:#8ce8ff66;color:#ffffff}
 :focus-visible{outline:2px solid #b9efff!important;outline-offset:3px}
 
+
+/* MIDNIGHT PRISM — NEW YEAR EDITION
+   One cohesive palette: ink-plum, sapphire, rose light and champagne-white.
+   Contrast is deliberately enforced on every text-bearing surface. */
+:root{
+ color-scheme:dark;
+ --np-ink:#090b20;--np-plum:#211337;--np-blue:#173b68;
+ --np-rose:#f3a8c6;--np-ice:#9beaff;--np-champagne:#ffe5b5;
+ --np-white:#fffaff;--np-soft:#e9e9ff;
+}
+html,body{min-height:100%;background:var(--np-ink)!important;color:var(--np-white)!important}
+body{
+ background:
+  radial-gradient(ellipse at 8% 12%,#75365e99 0,transparent 34%),
+  radial-gradient(ellipse at 91% 17%,#145b8d99 0,transparent 37%),
+  radial-gradient(ellipse at 50% 105%,#49306f99 0,transparent 45%),
+  linear-gradient(145deg,#090b20 0%,#17112f 48%,#091b32 100%)!important;
+}
+body::before{
+ content:"";position:fixed;inset:-18%;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 22% 40%,#f3a8c61c,transparent 35%),
+  radial-gradient(ellipse at 72% 34%,#78dfff20,transparent 38%),
+  conic-gradient(from 220deg at 50% 50%,transparent 0 25%,#f7c98b12 31%,transparent 38% 62%,#a78bfa18 70%,transparent 78%);
+ filter:blur(38px);animation:prismDrift 24s ease-in-out infinite alternate;
+}
+@keyframes prismDrift{from{transform:translate3d(-2%,1%,0) rotate(-5deg) scale(.96)}to{transform:translate3d(3%,-2%,0) rotate(6deg) scale(1.06)}}
+#sky{opacity:.23;mix-blend-mode:screen}
+#sky .star{background:#fff1d7;box-shadow:0 0 9px #f3a8c6}
+.wrap{position:relative;z-index:1}
+.panel,#waiting,#arrival{
+ background:linear-gradient(145deg,rgba(31,23,57,.97),rgba(11,28,52,.97))!important;
+ border:1px solid #d9c5ff66!important;border-radius:30px!important;
+ box-shadow:0 28px 90px #02040fbf,inset 0 1px #ffffff35,0 0 48px #9b8aff16!important;
+ backdrop-filter:blur(20px) saturate(125%)!important;
+}
+#arrival .scene{isolation:isolate}
+#arrival .scene::before{
+ inset:5% -3%!important;border-radius:27px!important;
+ background:linear-gradient(145deg,rgba(42,28,68,.98),rgba(12,35,59,.98))!important;
+ border:1px solid #b9d9ff55!important;
+ box-shadow:0 18px 50px #02040f66,inset 0 1px #ffffff25!important;
+}
+#waiting *,#arrival .scene *,#midnight *,
+.chaos-toast *, .moon-goodbye{
+ color:var(--np-white)!important;
+}
+#waiting h1,#arrival .scene h1{color:#fffaff!important;text-shadow:0 4px 28px #f3a8c633!important}
+#waiting .sub,#arrival .scene .sub,
+#arrival .scene .message,#arrival .scene .wish,
+#arrival .scene .finale-line{color:#f1efff!important}
+#waiting .eyebrow,#arrival .scene .eyebrow,
+#waiting .reward-label,#waiting .tease-label,
+#arrival .scene .signature{color:var(--np-champagne)!important}
+#waiting .note,#waiting .unit small,
+#waiting .countdown-tease,#waiting .visit-reward,
+#waiting .countdown-glitch,#waiting .midnight-checklist,
+#waiting .midnight-checklist label{color:#e9edff!important}
+#waiting .num{color:#ffffff!important;text-shadow:0 0 22px #9beaff55!important}
+.rule{background:linear-gradient(90deg,transparent,#f3a8c6,#9beaff,#ffe5b5,transparent)!important}
+button,.clue-button,.fortune-button,.star-choice,.envelope,.gift-box{
+ color:#fffaff!important;
+ background:linear-gradient(115deg,#56366f,#24527a 58%,#713b67)!important;
+ border:1px solid #d5c8ffbb!important;
+ box-shadow:0 8px 28px #02040f88,inset 0 1px #ffffff44,0 0 18px #9beaff16!important;
+ text-shadow:0 1px 3px #08091f99!important;
+}
+button:hover{filter:brightness(1.17)!important;box-shadow:0 10px 32px #9beaff35,inset 0 1px #ffffff66!important}
+button:disabled{color:#e9e9f8!important;opacity:.9}
+.scene button:not(.star-choice){animation:prismButton 3.4s ease-in-out infinite!important}
+@keyframes prismButton{50%{box-shadow:0 0 26px 2px #f3a8c633,inset 0 1px #ffffff55!important}}
+/* All in-flow cards, prompts, notes and interactive reveals use a readable solid glass. */
+#waiting .countdown-tease,#waiting .visit-reward,
+#waiting .countdown-glitch,#waiting .midnight-checklist,
+.year-adventure,.secret-note,.envelope-note,.gift-note,
+.clue-reveal,.fortune-reveal,.vibe-result,.vanish-message,
+.orbit-wrap,.vibe-machine,.gift-request,.gift-real,.gift-fakes{
+ background:linear-gradient(145deg,rgba(12,19,45,.98),rgba(25,24,58,.98))!important;
+ border:1px solid #b9d9ff88!important;border-radius:18px!important;
+ color:#fffaff!important;
+ box-shadow:0 14px 38px #02040f88,inset 0 1px #ffffff22!important;
+ backdrop-filter:blur(16px)!important;
+}
+#waiting .countdown-tease *,#waiting .visit-reward *,
+#waiting .countdown-glitch *,#waiting .midnight-checklist *,
+.year-adventure *, .secret-note *, .envelope-note *,
+.gift-note *, .clue-reveal *, .fortune-reveal *,
+.vibe-result *, .vanish-message *, .orbit-wrap *,
+.vibe-machine *, .gift-request *, .gift-real *, .gift-fakes *{
+ color:#f7f5ff!important;
+}
+#waiting .midnight-checklist input{accent-color:#f3a8c6}
+.adventure-label,.clue-button span{color:var(--np-champagne)!important}
+#scene7 .secret-note::before{color:var(--np-ice)!important}
+.chaos-toast{
+ background:linear-gradient(145deg,rgba(37,23,64,.99),rgba(10,35,59,.99))!important;
+ border:1px solid #e3c8ffbb!important;border-radius:24px!important;
+ box-shadow:0 24px 85px #02040fdd,0 0 35px #f3a8c622!important;
+}
+.chaos-toast p{color:#f3f1ff!important}
+.midnight{background:radial-gradient(ellipse at 50% 45%,#49305f,#15142f 58%,#080b1d)!important}
+.midnight p{color:var(--np-champagne)!important}
+.midnight strong{color:#fffaff!important}
+.moon-charm{
+ color:#fff0d4!important;border-color:#f3c9ddaa!important;
+ background:linear-gradient(145deg,#57375f,#173b61)!important;
+ box-shadow:0 6px 28px #02040f99,0 0 25px #f3a8c644!important;
+}
+.moon-goodbye{background:#111b3af5!important;border:1px solid #e0c9ff99!important;color:#fffaff!important}
+.secret-speck{color:#ffe5b5!important;filter:drop-shadow(0 0 10px #f3a8c6)!important}
+.star-sidekick{background:linear-gradient(145deg,#56366f,#17466a)!important;border:1px solid #b9d9ff88!important}
+.sidekick-spark{color:#fff0d4!important;text-shadow:0 0 16px #f3a8c6!important}
+.star-choice{border-color:#d5c8ff!important;background:linear-gradient(145deg,#56366f,#24527a)!important;color:#fff!important}
+.star-choice.chosen{background:#794d86!important;box-shadow:0 0 32px #f3a8c688!important}
+.constellation line{stroke:#f3c9dd!important}
+.constellation circle{fill:#fff1d7!important;filter:drop-shadow(0 0 7px #f3a8c6)!important}
+.envelope{background:linear-gradient(145deg,#704766,#274f75)!important}
+.gift-box{filter:drop-shadow(0 0 16px #f3a8c666)}
+#arrival::after{color:#f3c9dd88!important}
+.shooting-star{background:linear-gradient(90deg,transparent,#fff1d7,#f3a8c6)!important;box-shadow:0 0 12px #f3a8c6!important}
+.shooting-star::after{background:#fff!important;box-shadow:0 0 14px 4px #f3a8c6!important}
+.tap-spark{color:#fff1d7!important;text-shadow:0 0 14px #f3a8c6!important}
+footer{color:#d6d9f2!important}
+::selection{background:#f3a8c677;color:#fff!important}
+:focus-visible{outline:2px solid #ffe5b5!important;outline-offset:3px}
+@media(max-width:520px){
+ .panel{border-radius:25px!important;padding:clamp(24px,7vw,38px) clamp(17px,5vw,27px)!important}
+ #arrival .scene::before{inset:3% -1%!important}
+}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
+
 </style>
 </head>
 <body>
