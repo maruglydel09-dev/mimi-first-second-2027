@@ -103,6 +103,45 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
 .chaos-toast p{align-self:center;margin:0;padding:8px 20px 12px;border-left:1px solid #e8c98e88;border-right:1px solid #e8c98e88;background:#101a35}
 .chaos-toast button{align-self:start;margin:0;padding:14px 18px;border:1px solid #e8c98e88;border-top:0;border-radius:0 0 22px 22px;background:#101a35;white-space:normal;line-height:1.5}
 .chaos-toast p{max-width:100%;overflow-wrap:anywhere}
+
+/* Mobile-safe modal layout for the encore popups. */
+.chaos-toast{
+ position:fixed!important;inset:0!important;z-index:40!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;height:100vh!important;height:100dvh!important;
+ max-width:none!important;margin:0!important;padding:
+ max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+ max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))!important;
+ box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;
+ background:#050a18b8!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;transform:none!important;animation:none!important;
+}
+.chaos-card{
+ width:min(100%,340px)!important;max-width:340px!important;min-width:0!important;
+ max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+ overflow-y:auto!important;overscroll-behavior:contain!important;
+ margin:auto!important;padding:24px clamp(18px,5vw,24px)!important;
+ box-sizing:border-box!important;text-align:center!important;
+ border:1px solid #e8c98e88!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#1d2b4cfa,#0c1429fa)!important;
+ box-shadow:0 18px 70px #0009!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+}
+.chaos-card strong{display:block!important;width:100%!important;margin:0 0 12px!important;
+ font:500 clamp(21px,6vw,24px)/1.25 Georgia,serif!important;color:#f8e9c9!important}
+.chaos-card p{display:block!important;width:100%!important;max-width:100%!important;
+ margin:0!important;padding:0!important;border:0!important;background:transparent!important;
+ font:14px/1.65 system-ui,sans-serif!important;color:#d5ddef!important;
+ white-space:normal!important;overflow-wrap:anywhere!important}
+.chaos-card button{display:block!important;width:100%!important;max-width:100%!important;
+ min-height:48px!important;margin:18px 0 0!important;padding:13px 16px!important;
+ border:1px solid #e8c98e99!important;border-radius:999px!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+ font:600 11px/1.5 system-ui,sans-serif!important;letter-spacing:.1em!important}
+@media(max-width:380px){
+ .chaos-toast{padding: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important}
+ .chaos-card{width:100%!important;padding:21px 17px!important}
+}
 \n</style>
 </head>
 <body>
@@ -221,7 +260,7 @@ if(preview)unlock();else{tick();setInterval(tick,250)}
 let sceneBusy=false;
 function showScene(n){if(sceneBusy)return;const scenes=[...document.querySelectorAll('#arrival .scene')],current=scenes.find(el=>el.classList.contains('active'));if(!current||Number(current.id.replace('scene',''))===n)return;sceneBusy=true;const arrivalPanel=document.getElementById('arrival');const effects=['fx-stars','fx-soft','fx-pop','fx-portal','fx-finale','fx-glitter'];arrivalPanel.classList.remove('fx-stars','fx-soft','fx-pop','fx-finale','fx-portal','fx-glitter');arrivalPanel.classList.add(effects[n]||'fx-glitter');current.classList.add('leaving');sidekick.classList.remove('dizzy');void sidekick.offsetWidth;sidekick.classList.add('dizzy');setTimeout(()=>{current.classList.remove('active','leaving');scenes[n].classList.add('active');sceneBusy=false;setTimeout(()=>arrivalPanel.classList.remove('fx-stars','fx-soft','fx-pop','fx-finale','fx-portal','fx-glitter'),1250);if(n===4)fireworks()},430)}
 document.querySelectorAll('.next-scene').forEach(btn=>btn.addEventListener('click',()=>{if(!btn.dataset.teased){btn.dataset.teased='1';btn.classList.add('button-tease');btn.textContent=btn.dataset.next==='1'?'Hehe, not yet. Tap again!':'Nice try. One more tap!';setTimeout(()=>btn.classList.remove('button-tease'),650);return}showScene(Number(btn.dataset.next))}));
-document.getElementById('encoreDoor').addEventListener('click',function(){this.classList.add('hidden');document.getElementById('encoreNote').classList.remove('hidden');fireworks();sidekick.classList.add('happy');setTimeout(()=>{if(!document.getElementById('scene5').classList.contains('active'))return;const pop=document.createElement('div');pop.className='chaos-toast';pop.innerHTML='<strong>WAIT LANG. 😭</strong><p>May nakalimutan pala akong sabihin… promise, cute lang ’to.</p><button type="button" id="bonusReveal">Okay, ano na naman? 😂</button>';document.body.appendChild(pop);document.getElementById('bonusReveal').addEventListener('click',()=>{pop.remove();document.body.classList.add('crew-finale');sidekick.classList.add('happy');moon.classList.add('wave');fireworks();const last=document.createElement('div');last.className='chaos-toast';last.innerHTML='<strong>Team 2027! 🌙✦</strong><p>Moon says: kaya mo ’yan.<br>Star says: we believe in you.<br>And I say: sana maging gentle ang year na ’to sa’yo. ✨</p><button type="button" id="crewOkay">Okay, last na talaga. Hehe.</button>';document.body.appendChild(last);document.getElementById('crewOkay').addEventListener('click',()=>{last.remove();document.body.classList.remove('crew-finale')})})},2200)});
+document.getElementById('encoreDoor').addEventListener('click',function(){this.classList.add('hidden');document.getElementById('encoreNote').classList.remove('hidden');fireworks();sidekick.classList.add('happy');setTimeout(()=>{if(!document.getElementById('scene5').classList.contains('active'))return;const pop=document.createElement('div');pop.className='chaos-toast';pop.innerHTML='<div class="chaos-card"><strong>WAIT LANG. 😭</strong><p>May nakalimutan pala akong sabihin… promise, cute lang ’to.</p><button type="button" id="bonusReveal">Okay, ano na naman? 😂</button></div>';document.body.appendChild(pop);document.getElementById('bonusReveal').addEventListener('click',()=>{pop.remove();document.body.classList.add('crew-finale');sidekick.classList.add('happy');moon.classList.add('wave');fireworks();const last=document.createElement('div');last.className='chaos-toast';last.innerHTML='<div class="chaos-card"><strong>Team 2027! 🌙✦</strong><p>Moon says: kaya mo ’yan.<br>Star says: we believe in you.<br>And I say: sana maging gentle ang year na ’to sa’yo. ✨</p><button type="button" id="crewOkay">Okay, last na talaga. Hehe.</button></div>';document.body.appendChild(last);document.getElementById('crewOkay').addEventListener('click',()=>{last.remove();document.body.classList.remove('crew-finale')})})},2200)});
 document.getElementById('tinyEnvelope').addEventListener('click',function(){this.classList.add('open');this.textContent='✧';this.disabled=true;document.getElementById('envelopeNote').classList.remove('hidden')});document.getElementById('giftBox').addEventListener('click',function(){this.textContent='✨';this.disabled=true;document.getElementById('giftNote').classList.remove('hidden');document.getElementById('finish').classList.remove('hidden')});document.getElementById('makeStar').addEventListener('click',function(){if(this.dataset.done)return;this.dataset.done='1';this.classList.add('chosen');this.textContent='✧';this.disabled=true;document.getElementById('wish').textContent='Your wish is on its way…';document.getElementById('constellation').classList.remove('hidden');setTimeout(()=>{document.getElementById('wish').textContent='Look. Your little star found its place.';document.getElementById('finaleLine').classList.remove('hidden');document.getElementById('giftWrap').classList.remove('hidden');fireworks()},1900)});
 document.getElementById('finish').addEventListener('click',()=>showScene(4));
 const secretDoor=document.getElementById('secretDoor');
