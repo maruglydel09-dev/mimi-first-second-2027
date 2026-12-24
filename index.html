@@ -588,6 +588,38 @@ body :is(.num,.signature,.finale-line,.eyebrow){color:#49316f;font-weight:800}
 @keyframes readyPulse{to{text-shadow:0 0 22px #ffd98a;transform:scale(1.025)}}
 @media(prefers-reduced-motion:reduce){#waiting.countdown-final,.countdown-glitch,#seconds.glitch{animation:none!important}}
 
+
+/* GLOBAL READABILITY PASS — opaque pastel surfaces with bold, dark typography. */
+:root{color-scheme:light;--gold:#72518b;--cream:#30243d;--muted:#5d526b}
+html,body{color:#30243d}
+body{background:radial-gradient(ellipse at 18% 12%,#f9dff0 0%,transparent 42%),radial-gradient(ellipse at 82% 78%,#d9f2f4 0%,transparent 43%),linear-gradient(145deg,#f6eaff,#fff3e5 55%,#e7f4ff)!important}
+.panel{background:linear-gradient(145deg,#fffdfbfa 0%,#f8f0fffa 52%,#effafffa 100%)!important;border:1px solid #b99bc9!important;box-shadow:0 22px 65px #66517b25,inset 0 1px #fff!important;backdrop-filter:blur(14px)}
+.panel h1,.scene h1{color:#352344!important;font-weight:800!important;text-shadow:none!important}
+.panel p,.panel .message,.panel .sub,.panel .wish,.panel .note,.panel .signature,.panel .adventure-prompt,.panel .adventure-progress{color:#40334f!important;font-weight:700!important;text-shadow:none!important}
+.panel .eyebrow,.panel .adventure-label,.panel .secret-sign{color:#67447d!important;font-weight:900!important}
+.panel .unit small{color:#574666!important;font-weight:800!important}
+.panel .num{color:#352344!important;font-weight:800!important}
+.panel .rule{background:linear-gradient(90deg,transparent,#9b70b5,transparent)!important}
+.panel button{background:linear-gradient(135deg,#eadcf8,#dff4f5)!important;color:#30213f!important;border:1.5px solid #9874ad!important;font-weight:900!important;text-shadow:none!important;box-shadow:0 5px 14px #6d52801c}
+.panel button:hover{background:linear-gradient(135deg,#dfc9f3,#cceef0)!important}
+.year-adventure{background:linear-gradient(145deg,#fffdfd,#f0e7fb 55%,#e5f7f7)!important;border:1.5px solid #a98abf!important;box-shadow:0 10px 25px #57416d18!important}
+.adventure-prompt,.adventure-progress{color:#3e304d!important;font-weight:800!important}
+.adventure-label{color:#65417b!important}
+.clue-button{background:#fff!important;color:#342342!important;border:1.5px solid #9c7bb0!important;font-weight:900!important}
+.clue-button span{color:#714b8b!important;font-weight:900!important}
+.clue-button.found{background:#e4d5f4!important;color:#2d203a!important}
+.clue-reveal,.fortune-reveal{background:#fffdfb!important;color:#30213f!important;border:1.5px solid #9e7eb3!important;font-weight:800!important;box-shadow:0 8px 20px #59456d18}
+.fortune-button{background:linear-gradient(120deg,#e9d8f7,#d8f2f2)!important;color:#30213f!important}
+#scene5 .secret-note{background:linear-gradient(145deg,#fffefa,#f5edfb)!important;border:1.5px solid #b295c5!important;color:#382947!important;font-weight:700!important;box-shadow:0 10px 25px #58436b18!important}
+#scene5 .secret-note::before{color:#704b89!important;font-weight:900!important}
+.chaos-toast{background:#31233eaa!important}
+.chaos-card{background:linear-gradient(145deg,#fffdfb,#f1e8fb)!important;border:1.5px solid #b295c5!important}
+.chaos-card strong,.chaos-card p{color:#342342!important;font-weight:800!important}
+.midnight{background:#31233e!important}
+.midnight p{color:#f4dffb!important}
+.midnight strong{color:#fff!important}
+#sky .star{background:#9b6db5!important;opacity:.55}
+@media(prefers-reduced-motion:reduce){.panel button{transition:none!important}}
 </style>
 </head>
 <body>
