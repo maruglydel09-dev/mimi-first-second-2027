@@ -443,6 +443,21 @@ button:active{transform:translateY(3px) scale(.98);box-shadow:0 4px 0 #7a60bb35,
 @media(max-width:390px){.panel{border-radius:26px}.unit{padding:11px 5px;min-width:50px}.scene{min-height:400px}}
 @media(prefers-reduced-motion:reduce){body::before,.scene button:not(.star-choice){animation:none!important}}
 
+
+/* READABILITY PASS: keep every readable text element dark */
+:root{--cream:#292044!important;--muted:#625674!important;--gold:#49336f!important;--violet:#50327f!important;--ice:#31566c!important}
+html,body{color:#292044!important}
+body :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,b,em,label,a,li,dt,dd,blockquote,figcaption,.sub,.message,.note,.eyebrow,.signature,.finale-line,.memory-date,.confession-foot,.moon-goodbye,.waiting-text){
+ color:#302344!important;
+}
+body :is(.muted,.note,footer,.sub,.eyebrow,.unit small,.memory-date){color:#554765!important}
+body button,body button :is(span,strong,small){color:#302344!important;text-shadow:none!important}
+body .chaos-toast,body .chaos-toast :is(p,strong,span,small),body .confession-card :is(p,strong,span,small),body .memory-moment .chaos-card :is(p,strong,span,small){color:#302344!important}
+body .moon-charm,body .moon-charm :is(span,strong),body .star-choice,body .star-choice :is(span,strong){color:#302344!important;text-shadow:none!important}
+body .num{color:#50327f!important}
+body a{color:#49336f!important}
+body a:visited{color:#49336f!important}
+
 </style>
 </head>
 <body>
