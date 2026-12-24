@@ -1051,10 +1051,12 @@ document.getElementById('encoreDoor').addEventListener('click',function(){this.c
    document.getElementById('keepMemory').addEventListener('click',function(){
     const ps=document.getElementById('memoryPS'),hint=document.getElementById('photoHint');
     if(ps.classList.contains('hidden')){
-     ps.classList.remove('hidden');this.textContent='Okay, this is the keepsake moment 📸';playSfx('reveal');grandFinale();
-    }else{
-     hint.classList.remove('hidden');this.textContent='One little universe, just for you. 💗';this.disabled=true;memory.classList.add('photo-ready');
+     ps.classList.remove('hidden');this.textContent='Show my keepsake moment 📸';playSfx('reveal');grandFinale();
+    }else if(hint.classList.contains('hidden')){
+     hint.classList.remove('hidden');this.textContent='Finish & keep this memory ✨';memory.classList.add('photo-ready');
      grandFinale();
+    }else{
+     memory.remove();document.body.classList.remove('crew-finale');playSfx('reveal');
     }
    });
   });
