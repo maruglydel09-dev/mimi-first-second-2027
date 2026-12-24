@@ -444,49 +444,25 @@ button:active{transform:translateY(3px) scale(.98);box-shadow:0 4px 0 #7a60bb35,
 @media(prefers-reduced-motion:reduce){body::before,.scene button:not(.star-choice){animation:none!important}}
 
 
-/* READABILITY PASS: keep every readable text element dark */
-:root{--cream:#292044!important;--muted:#625674!important;--gold:#49336f!important;--violet:#50327f!important;--ice:#31566c!important}
-html,body{color:#292044!important}
-body :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,b,em,label,a,li,dt,dd,blockquote,figcaption,.sub,.message,.note,.eyebrow,.signature,.finale-line,.memory-date,.confession-foot,.moon-goodbye,.waiting-text){
- color:#302344!important;
+/* ACCESSIBLE TYPE: bold, dark text without overriding layout or animation elements */
+html,body{color:#292039}
+body :is(h1,h2,h3,h4,h5,h6,p,small,label,a,li,dt,dd,blockquote,figcaption,.sub,.message,.note,.eyebrow,.signature,.finale-line,.memory-date,.confession-foot,.moon-goodbye,.waiting-text){
+  color:#302344;
+  font-weight:700;
+  opacity:1;
 }
-body :is(.muted,.note,footer,.sub,.eyebrow,.unit small,.memory-date){color:#554765!important}
-body button,body button :is(span,strong,small){color:#302344!important;text-shadow:none!important}
-body .chaos-toast,body .chaos-toast :is(p,strong,span,small),body .confession-card :is(p,strong,span,small),body .memory-moment .chaos-card :is(p,strong,span,small){color:#302344!important}
-body .moon-charm,body .moon-charm :is(span,strong),body .star-choice,body .star-choice :is(span,strong){color:#302344!important;text-shadow:none!important}
-body .num{color:#50327f!important}
-body a{color:#49336f!important}
-body a:visited{color:#49336f!important}
-
-
-/* FINAL LEGIBILITY PASS: strong type weight and dark contrast throughout */
-html,body,body *{
-  font-weight:700!important;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
+body :is(.muted,footer,.sub,.eyebrow,.unit small,.memory-date,.hint,.caption,.description,.secondary){
+  color:#51435f;
+  font-weight:700;
+  opacity:1;
 }
-body :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,b,em,label,a,li,dt,dd,blockquote,figcaption,div,section,article){
-  color:#292039!important;
-  opacity:1!important;
-  text-shadow:none!important;
-}
-body :is(.muted,.note,footer,.sub,.eyebrow,.unit small,.memory-date,.hint,.caption,.description,.secondary){
-  color:#51435f!important;
-  opacity:1!important;
-}
-body :is(button,input,textarea,select){font-weight:800!important;color:#292039!important}
-body :is(input,textarea)::placeholder{color:#655574!important;opacity:1!important;font-weight:700!important}
-body button,body button *{font-weight:800!important}
-body :is(.moon-charm,.star-choice,.memory-orbit,.final-star,.sidekick-spark){
-  font-weight:800!important;
-}
-body :is(.chaos-toast,.chaos-toast *, .confession-card,.confession-card *, .memory-moment,.memory-moment *){
-  color:#292039!important;opacity:1!important;font-weight:700!important;
-}
-body :is(.num,.signature,.finale-line,.eyebrow){color:#49316f!important;font-weight:800!important}
-@media(prefers-contrast:more){
- body,body *{color:#21172d!important}
-}
+body button{color:#292039;font-weight:800}
+body button :is(span,strong,small){color:inherit;font-weight:800}
+body :is(input,textarea,select){color:#292039;font-weight:700}
+body :is(input,textarea)::placeholder{color:#655574;opacity:1;font-weight:700}
+body :is(.chaos-toast,.chaos-toast p,.chaos-toast strong,.confession-card,.memory-moment .chaos-card){color:#292039}
+body :is(.chaos-toast p,.confession-card p,.memory-moment .chaos-card p){font-weight:700;opacity:1}
+body :is(.num,.signature,.finale-line,.eyebrow){color:#49316f;font-weight:800}
 
 </style>
 </head>
