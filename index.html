@@ -901,6 +901,78 @@ footer{color:#b3bbdf!important}
 }
 @media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
 
+
+/* READABILITY PASS — enforce accessible contrast across every scene and reveal. */
+#waiting,#arrival,.panel,.scene,.chaos-toast,.moon-goodbye{
+ color:#f7f7ff!important;
+}
+#waiting,.panel{
+ background:linear-gradient(145deg,rgba(25,24,62,.97),rgba(13,29,53,.97))!important;
+ border-color:#b9dfff88!important;
+ box-shadow:0 24px 80px #030515bb,inset 0 1px #ffffff35,0 0 35px #8ce8ff18!important;
+}
+#arrival .scene::before{
+ background:linear-gradient(145deg,rgba(30,29,75,.94),rgba(15,38,61,.94))!important;
+ border:1px solid #b9dfff55!important;
+ box-shadow:0 16px 45px #03051566,inset 0 1px #ffffff22!important;
+}
+#waiting :is(h1,p,span,strong,label,small,div),
+#arrival .scene :is(h1,p,span,strong,label,small),
+.chaos-toast :is(strong,p,span,div),
+.moon-goodbye{
+ text-shadow:0 1px 2px #05081766;
+}
+#waiting h1,#arrival h1,.scene h1{color:#ffffff!important}
+#waiting .sub,#arrival .sub,.scene .sub,
+#arrival .message,.scene .message,
+#arrival .finale-line,.scene .finale-line,
+#arrival .wish,.scene .wish{color:#f0f2ff!important}
+#waiting .eyebrow,#arrival .eyebrow,.scene .eyebrow,
+.signature,.adventure-label{color:#c8d9ff!important}
+#waiting .note,#waiting .unit small,#waiting .countdown-tease,
+#waiting .visit-reward,#waiting .countdown-glitch,
+#waiting .midnight-checklist,#waiting .midnight-checklist label,
+.surprise-caption,.adventure-progress,footer{color:#e0e6ff!important}
+#waiting .countdown-tease,#waiting .visit-reward,
+#waiting .countdown-glitch,#waiting .midnight-checklist,
+.year-adventure,.secret-note,.envelope-note,.gift-note,
+.clue-reveal,.fortune-reveal,.vibe-result,.vanish-message{
+ background:rgba(9,16,42,.94)!important;
+ color:#f7f7ff!important;
+ border:1px solid #a9dfff88!important;
+ box-shadow:0 12px 34px #03051577,inset 0 1px #ffffff22!important;
+}
+#waiting .countdown-tease :is(span,p),
+#waiting .visit-reward :is(span,p),
+#waiting .countdown-glitch,
+#waiting .midnight-checklist :is(strong,label){
+ color:#f1f3ff!important;
+}
+#waiting input[type="checkbox"]{accent-color:#9ceaff}
+#waiting .num{color:#ffffff!important}
+button,.clue-button,.fortune-button,.star-choice,.envelope,.gift-box{
+ color:#ffffff!important;
+ text-shadow:0 1px 3px #08091f99!important;
+}
+button:disabled{color:#e7eaff!important;opacity:.88}
+#scene7 .secret-note,.envelope-note,.gift-note,
+.clue-reveal,.fortune-reveal,.year-adventure{
+ color:#f7f7ff!important;
+}
+#scene7 .secret-note :is(p,span,strong),
+.envelope-note,.gift-note,.clue-reveal,.fortune-reveal,
+.year-adventure :is(p,span,strong,div){color:#f4f5ff!important}
+.chaos-toast{
+ background:linear-gradient(145deg,rgba(28,25,75,.99),rgba(10,31,54,.99))!important;
+ border:1px solid #b9dfffaa!important;
+}
+.chaos-toast p,.chaos-toast strong{color:#ffffff!important}
+.moon-goodbye{background:#101d3a!important;color:#ffffff!important}
+.midnight{background:radial-gradient(ellipse at 50% 45%,#34306a,#15132f 56%,#09091b)!important}
+.midnight p,.midnight strong{color:#ffffff!important}
+::selection{background:#8ce8ff66;color:#ffffff}
+:focus-visible{outline:2px solid #b9efff!important;outline-offset:3px}
+
 </style>
 </head>
 <body>
