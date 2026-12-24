@@ -52,16 +52,16 @@ button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
 @keyframes letterRise{0%{opacity:0;transform:translateY(28px) rotateX(25deg);filter:blur(5px)}100%{opacity:1;transform:none;filter:none}}
 #scene2 h1{animation:softPop 1s cubic-bezier(.16,1,.3,1) both}
 @keyframes softPop{0%{opacity:0;transform:scale(.65) rotate(-4deg)}70%{transform:scale(1.04) rotate(1deg)}100%{opacity:1;transform:scale(1)}}
-#scene3 .star-choice{animation:starPulse 2.2s ease-in-out infinite;box-shadow:0 0 22px #e8c98e44}
+#scene5 .star-choice{animation:starPulse 2.2s ease-in-out infinite;box-shadow:0 0 22px #e8c98e44}
 @keyframes starPulse{0%,100%{transform:scale(1);box-shadow:0 0 12px #e8c98e33}50%{transform:scale(1.12);box-shadow:0 0 34px #e8c98e99}}
-#scene4 h1{animation:finalRise 1.3s cubic-bezier(.2,.8,.2,1) both}
+#scene6 h1{animation:finalRise 1.3s cubic-bezier(.2,.8,.2,1) both}
 @keyframes finalRise{0%{opacity:0;transform:translateY(35px) scale(.9);letter-spacing:.12em;filter:blur(9px)}100%{opacity:1;transform:none;letter-spacing:-.045em;filter:none}}
 .scene .eyebrow{margin-bottom:4px}
 .scene button:not(.star-choice){box-shadow:0 0 0 0 #e8c98e44;animation:buttonGlow 2.8s ease-in-out infinite}
 @keyframes buttonGlow{50%{box-shadow:0 0 22px 2px #e8c98e22}}
 .scene .next-scene::after{content:"  ✧";color:#e8c98e}
 .scene.active>*{animation:staggerIn .72s both;animation-delay:calc(var(--order,0)*95ms)}.scene.active>.eyebrow{--order:0}.scene.active>h1{--order:1}.scene.active>.rule{--order:2}.scene.active>.message,.scene.active>.secret-note{--order:3}.scene.active>.sub,.scene.active>.finale-line{--order:4}.scene.active>button{--order:5}@keyframes staggerIn{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-#scene5 .secret-note{background:linear-gradient(145deg,#fff4df12,#fff4df05);border:1px solid #e8c98e55;border-radius:18px;padding:22px 20px;box-shadow:inset 0 1px #ffffff20,0 18px 55px #0004;position:relative;animation:letterOpen 1.25s cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
+#scene7 .secret-note{background:linear-gradient(145deg,#fff4df12,#fff4df05);border:1px solid #e8c98e55;border-radius:18px;padding:22px 20px;box-shadow:inset 0 1px #ffffff20,0 18px 55px #0004;position:relative;animation:letterOpen 1.25s cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
 #scene5 .secret-note::before{content:"✧  A LITTLE LETTER FOR YOU  ✧";display:block;font:9px system-ui,sans-serif;letter-spacing:.18em;color:#e8c98e;margin:0 0 16px}
 @keyframes letterOpen{0%{opacity:0;transform:perspective(700px) rotateX(-18deg) translateY(20px);clip-path:inset(0 0 100% 0)}65%{clip-path:inset(0 0 0 0)}100%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
 .moon-charm{position:fixed;right:8%;top:12%;z-index:0;color:#e8c98e88;font-size:28px;filter:drop-shadow(0 0 12px #e8c98e66);animation:moonFloat 7s ease-in-out infinite;pointer-events:none}.shooting-star{position:fixed;z-index:5;top:18%;left:-20%;width:110px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,#fff4df,#e8c98e);box-shadow:0 0 10px #fff4df;transform:rotate(-22deg);animation:shoot 1.25s ease-out forwards}.shooting-star::after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #fff4df}@keyframes shoot{to{left:125%;top:48%;opacity:0}}@keyframes moonFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(16px) rotate(8deg)}}
@@ -864,6 +864,9 @@ body{background:radial-gradient(ellipse at 18% 12%,#f9dff0 0%,transparent 42%),r
   <button id="vanishTrigger" class="vanish-trigger" type="button">Wait… did a little message just disappear?</button>
   <button id="vanishReveal" class="vanish-reveal hidden" type="button">Read it anyway ✨</button>
   <p id="vanishKept" class="gift-note hidden">Tiny reminder before we move on: you don't have to have everything figured out to make this year meaningful. One little step at a time, okay? 🌙</p>
+<div class="scene" id="scene7">
+  <div class="eyebrow">THE OFFICIAL 2027 VIBE CHECK</div>
+  <h1>Let's read<br>the year. 🔮</h1>
   <div class="vibe-machine" id="vibeMachine">
     <div class="vibe-label">THE OFFICIAL 2027 VIBE CHECK</div>
     <p class="vibe-prompt">Let's consult the highly questionable New Year science. Ready? 😂</p>
@@ -871,6 +874,11 @@ body{background:radial-gradient(ellipse at 18% 12%,#f9dff0 0%,transparent 42%),r
     <button class="vibe-button" id="vibeButton" type="button">Check Mimi's 2027 vibe ✨</button>
     <p class="vibe-result hidden" id="vibeResult" aria-live="polite"></p>
   </div>
+  <button class="next-scene" data-next="4">Okay, what's my gift? 👀</button>
+</div>
+<div class="scene" id="scene6">
+  <div class="eyebrow">SINCE YOU ASKED… 👀</div>
+  <h1>My very important<br>gift request.</h1>
   <div class="gift-request" id="giftRequest">
     <div class="gift-kicker">SINCE YOU ASKED… 👀</div>
     <h2>My very important<br>gift request.</h2>
@@ -888,9 +896,9 @@ body{background:radial-gradient(ellipse at 18% 12%,#f9dff0 0%,transparent 42%),r
       <p>So ayun. That's my gift request. You can start granting it by telling me one random thing about yourself that I don't know yet. HAHAHA. No pressure, Mimi. 😌</p>
     </div>
   </div>
-  <button class="next-scene" data-next="3">Make a wish</button>
+  <button class="next-scene" data-next="5">Now, let's make a wish</button>
 </div>
-<div class="scene" id="scene3">
+<div class="scene" id="scene5">
   <div class="eyebrow">YOUR FIRST WISH OF 2027</div>
   <h1>Pick a<br>little star.</h1>
   <p class="sub">Tap the star and make a wish for your year ahead.</p>
@@ -906,7 +914,7 @@ body{background:radial-gradient(ellipse at 18% 12%,#f9dff0 0%,transparent 42%),r
     <button id="finish" class="hidden">One last look</button>
   </div>
 </div>
-<div class="scene" id="scene4">
+<div class="scene" id="scene6">
   <div class="eyebrow">A LITTLE LIGHT FOR THE YEAR AHEAD</div>
   <h1>Keep<br>shining.</h1>
   <div class="rule"></div>
@@ -914,7 +922,7 @@ body{background:radial-gradient(ellipse at 18% 12%,#f9dff0 0%,transparent 42%),r
   <div class="signature">Made for the first second · 2027</div>
   <button id="secretDoor" class="secret-trigger hidden">Psst… one last thing</button>
 </div>
-<div class="scene" id="scene5">
+<div class="scene" id="scene7">
   <div class="eyebrow">OKAY, NOW THIS IS THE LAST ONE</div>
   <h1>One more<br>little note.</h1>
   <div class="rule"></div>
@@ -1010,7 +1018,7 @@ document.addEventListener('click',e=>{
 
 const sidekick=document.createElement('button');sidekick.type='button';sidekick.className='star-sidekick';sidekick.innerHTML='<span class="sidekick-spark">✦</span><span class="sidekick-face">•ᴗ•</span>';sidekick.setAttribute('aria-label','A tiny star friend');document.body.appendChild(sidekick);
 let starTaps=0;sidekick.addEventListener('click',()=>{starTaps++;sidekick.classList.remove('happy','dizzy');void sidekick.offsetWidth;sidekick.classList.add(starTaps%4===0?'dizzy':'happy');sidekick.querySelector('.sidekick-face').textContent=starTaps%4===0?'xᴗx':starTaps%3===0?'>ᴗ<':starTaps%2===0?'•o•':'•ᴗ•';const note=document.createElement('span');note.className='moon-goodbye';note.textContent=starTaps===1?'Oh! You found my good side.':starTaps%4===0?'Hala, hilo na ako.':'Hehe, again!';note.style.left='5%';note.style.bottom='16%';note.style.top='auto';document.body.appendChild(note);setTimeout(()=>note.remove(),1500)});
-const moon=document.createElement('button');moon.type='button';moon.className='moon-charm';moon.textContent='☾';moon.setAttribute('aria-label','Say hello to the little moon');moon.title='Psst. Tap me.';document.body.appendChild(moon);let moonNapTimer;function scheduleMoonNap(){clearTimeout(moonNapTimer);moonNapTimer=setTimeout(()=>{if(Math.random()>.45){moon.classList.add('napping');setTimeout(()=>moon.classList.remove('napping'),1200)}scheduleMoonNap()},18000+Math.random()*14000)}scheduleMoonNap();let activeSceneIndex=0;let confessionSeen=false;const moonLines=[['hi, Mimi! 🌙','Hoy, welcome to 2027!','Okay, main character entrance mo na.'],['Psst… may tiny note ka.','I’m just checking if you opened the envelope. Hehe.'],['Reminder lang: good things are allowed to find you.','Moon-approved reminder. 🌙'],['Make a good wish ha. I’ll keep watch.','Star duty: activated.'],['Okay, that’s a wrap… or is it?','I’m not crying, may stardust lang.'],['Sige, last note na talaga. Probably.','Take your time reading, no rush.']];moon.addEventListener('click',()=>{moon.classList.remove('blink','peek');void moon.offsetWidth;moon.classList.add(Math.random()>.5?'blink':'peek');const note=document.createElement('span');note.className='moon-goodbye';note.textContent=confessionSeen?'AYIEEEE. Narinig ko ’yon. Crush na crush pala ha. 👀💗':moonLines[activeSceneIndex][Math.floor(Math.random()*moonLines[activeSceneIndex].length)];note.style.right='6%';note.style.top='19%';document.body.appendChild(note);setTimeout(()=>note.remove(),1800)});
+const moon=document.createElement('button');moon.type='button';moon.className='moon-charm';moon.textContent='☾';moon.setAttribute('aria-label','Say hello to the little moon');moon.title='Psst. Tap me.';document.body.appendChild(moon);let moonNapTimer;function scheduleMoonNap(){clearTimeout(moonNapTimer);moonNapTimer=setTimeout(()=>{if(Math.random()>.45){moon.classList.add('napping');setTimeout(()=>moon.classList.remove('napping'),1200)}scheduleMoonNap()},18000+Math.random()*14000)}scheduleMoonNap();let activeSceneIndex=0;let confessionSeen=false;const moonLines=[['hi, Mimi! 🌙','Hoy, welcome to 2027!','Okay, main character entrance mo na.'],['Psst… may tiny note ka.','I’m just checking if you opened the envelope. Hehe.'],['Reminder lang: good things are allowed to find you.','Moon-approved reminder. 🌙'],['Vibe check muna tayo. 🔮','2027 is looking suspiciously promising.'],['Aba, may gift request pa. 👀','Sige, pagbigyan natin. 😂'],['Make a good wish ha. I’ll keep watch.','Star duty: activated.'],['Okay, that’s a wrap… or is it?','I’m not crying, may stardust lang.'],['Sige, last note na talaga. Probably.','Take your time reading, no rush.']];moon.addEventListener('click',()=>{moon.classList.remove('blink','peek');void moon.offsetWidth;moon.classList.add(Math.random()>.5?'blink':'peek');const note=document.createElement('span');note.className='moon-goodbye';note.textContent=confessionSeen?'AYIEEEE. Narinig ko ’yon. Crush na crush pala ha. 👀💗':moonLines[activeSceneIndex][Math.floor(Math.random()*moonLines[activeSceneIndex].length)];note.style.right='6%';note.style.top='19%';document.body.appendChild(note);setTimeout(()=>note.remove(),1800)});
 // Tiny hidden stars: each one has a different little message.
 ['A tiny reminder: you’re doing better than you think. ✨','Plot twist: good things can happen on ordinary Tuesdays too.','Secret discovered! Claim one (1) imaginary high-five.'].forEach((msg,i)=>{const b=document.createElement('button');b.type='button';b.className='secret-speck s'+(i+1);b.textContent='✧';b.setAttribute('aria-label','A tiny hidden sparkle');b.addEventListener('click',()=>{if(b.classList.contains('found'))return;b.classList.add('found');const t=document.createElement('span');t.className='moon-goodbye';t.textContent=msg;t.style.left=i===1?'auto':'8%';t.style.right=i===1?'8%':'auto';t.style.top=i===2?'auto':(i===0?'31%':'auto');t.style.bottom=i===2?'28%':(i===1?'30%':'auto');document.body.appendChild(t);setTimeout(()=>{t.remove();b.remove()},2800)});document.body.appendChild(b)});
 function sendShootingStar(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const star=document.createElement('i');star.className='shooting-star';document.body.appendChild(star);setTimeout(()=>star.remove(),1400);setTimeout(sendShootingStar,11000+Math.random()*9000)}setTimeout(sendShootingStar,6500);
@@ -1165,12 +1173,12 @@ document.getElementById('giftRequestReveal').addEventListener('click',function()
 });
 document.getElementById('vanishTrigger').addEventListener('click',function(){this.classList.add('hidden');const note=document.createElement('p');note.className='vanish-message';note.textContent='Oops… this little thought almost floated away: I hope something unexpectedly lovely finds you this year. ✨';this.insertAdjacentElement('afterend',note);setTimeout(()=>{note.remove();document.getElementById('vanishReveal').classList.remove('hidden')},3300)});document.getElementById('vanishReveal').addEventListener('click',function(){this.classList.add('hidden');document.getElementById('vanishKept').classList.remove('hidden')});
 document.getElementById('orbitButton').addEventListener('click',function(){this.classList.add('orbit-active');this.textContent='✦';this.disabled=true;document.getElementById('orbitNote').classList.remove('hidden')});document.getElementById('giftBox').addEventListener('click',function(){this.textContent='✦';this.classList.add('orbit-active');this.disabled=true;document.getElementById('giftNote').classList.remove('hidden');document.getElementById('finish').classList.remove('hidden')});document.getElementById('makeStar').addEventListener('click',function(){if(this.dataset.done)return;this.dataset.done='1';this.classList.add('chosen');this.textContent='✧';this.disabled=true;document.getElementById('wish').textContent='Your wish is on its way…';document.getElementById('constellation').classList.remove('hidden');setTimeout(()=>{document.getElementById('wish').textContent='Look. Your little star found its place.';document.getElementById('finaleLine').classList.remove('hidden');document.getElementById('giftWrap').classList.remove('hidden');fireworks()},1900)});
-document.getElementById('finish').addEventListener('click',()=>showScene(4));
+document.getElementById('finish').addEventListener('click',()=>showScene(6));
 const secretDoor=document.getElementById('secretDoor');
-secretDoor.addEventListener('click',()=>showScene(5));
+secretDoor.addEventListener('click',()=>showScene(7));
 const revealSecret=()=>{if(!secretDoor.classList.contains('hidden'))return;secretDoor.classList.remove('hidden')};
 const originalShowScene=showScene;
-const sceneObserver=new MutationObserver(()=>{const finale=document.getElementById('scene4');const lastLetter=document.getElementById('scene5');if(lastLetter.classList.contains('active'))setTimeout(()=>{if(lastLetter.classList.contains('active'))document.getElementById('encoreDoor').classList.remove('hidden')},4300);if(finale.classList.contains('active')){moon.classList.remove('wave');void moon.offsetWidth;moon.classList.add('wave');const bye=document.createElement('span');bye.className='moon-goodbye';bye.textContent='Okay, that’s really everything na… unless may next surprise na naman. Hehe. 🌙';document.body.appendChild(bye);setTimeout(()=>bye.remove(),4300);setTimeout(()=>{if(finale.classList.contains('active'))revealSecret()},5200)}});
+const sceneObserver=new MutationObserver(()=>{const finale=document.getElementById('scene6');const lastLetter=document.getElementById('scene7');if(lastLetter.classList.contains('active'))setTimeout(()=>{if(lastLetter.classList.contains('active'))document.getElementById('encoreDoor').classList.remove('hidden')},4300);if(finale.classList.contains('active')){moon.classList.remove('wave');void moon.offsetWidth;moon.classList.add('wave');const bye=document.createElement('span');bye.className='moon-goodbye';bye.textContent='Okay, that’s really everything na… unless may next surprise na naman. Hehe. 🌙';document.body.appendChild(bye);setTimeout(()=>bye.remove(),4300);setTimeout(()=>{if(finale.classList.contains('active'))revealSecret()},5200)}});
 sceneObserver.observe(document.getElementById('scene4'),{attributes:true,attributeFilter:['class']});
 
 function sendWanderingStar(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||arrival.classList.contains('hidden'))return;const star=document.createElement('span');star.className='wander-star';star.textContent='✦';star.style.setProperty('--wander-y',(18+Math.random()*58)+'vh');document.body.appendChild(star);setTimeout(()=>star.remove(),5400);setTimeout(sendWanderingStar,14500+Math.random()*9500)}
