@@ -1104,6 +1104,65 @@ footer{color:#d6d9f2!important}
 }
 @media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
 
+
+/* FINAL CONTRAST SWEEP — cover every existing and dynamically-created element. */
+#waiting *, #arrival *, body > .chaos-toast, body > .chaos-toast *,
+body > .moon-goodbye, body > .moon-goodbye * {
+  color:#fffaff !important;
+}
+#waiting .eyebrow, #arrival .eyebrow,
+#waiting .reward-label, #waiting .tease-label,
+#arrival .signature, #arrival .adventure-label,
+#arrival .clue-button span {
+  color:#ffe5b5 !important;
+}
+#waiting .note, #waiting .unit small, #waiting footer,
+#arrival .surprise-caption, #arrival .adventure-progress,
+#arrival .vibe-label, #arrival .vibe-prompt,
+#arrival .photo-hint, #arrival .confession-foot,
+#arrival .memory-date, #arrival .memory-ps {
+  color:#f0edff !important;
+}
+/* Any button, including hidden-reveal and dynamically injected buttons. */
+#waiting button, #arrival button, body > .chaos-toast button,
+body > .chaos-toast .chaos-card button {
+  color:#ffffff !important;
+  background:linear-gradient(120deg,#35234f 0%,#17466b 58%,#542d50 100%) !important;
+  border:1px solid #d8caff !important;
+  text-shadow:0 1px 2px #050817 !important;
+  box-shadow:0 7px 22px #02040fb0,inset 0 1px #ffffff45 !important;
+}
+#waiting button:disabled, #arrival button:disabled,
+body > .chaos-toast button:disabled {
+  color:#f2efff !important;
+  background:linear-gradient(120deg,#29213d,#18344d) !important;
+  opacity:1 !important;
+}
+/* Ensure small cards/reveals never fall back to translucent, low-contrast fills. */
+#arrival .vibe-machine, #arrival .gift-request,
+#arrival .gift-fakes, #arrival .gift-real,
+#arrival .orbit-wrap, #arrival .year-adventure,
+#arrival .clue-reveal, #arrival .fortune-reveal,
+#arrival .envelope-note, #arrival .gift-note,
+#arrival .secret-note, #arrival .vibe-result,
+#arrival .vanish-message, #waiting .countdown-tease,
+#waiting .visit-reward, #waiting .countdown-glitch,
+#waiting .midnight-checklist {
+  background:linear-gradient(145deg,rgba(9,14,34,.99),rgba(22,26,57,.99)) !important;
+  border-color:#bfcaff !important;
+  color:#fffaff !important;
+}
+#arrival .gift-fakes span, #arrival .gift-real *,
+#arrival .vibe-machine *, #arrival .orbit-wrap *,
+#arrival .year-adventure *, #arrival .secret-note *,
+#arrival .clue-reveal *, #arrival .fortune-reveal *,
+#arrival .envelope-note *, #arrival .gift-note *,
+#arrival .vibe-result *, #waiting .midnight-checklist * {
+  color:#fffaff !important;
+}
+#arrival .gift-fakes span {display:block}
+#arrival .gift-fakes span + span {margin-top:7px}
+
 </style>
 </head>
 <body>
