@@ -1175,6 +1175,43 @@ body > .chaos-toast button:disabled {
 }
 #arrival .gift-request .gift-fakes span * {color:#17243b !important;}
 
+
+/* PRIVATE EVENT PREVIEW: only enabled by ?event-preview=1; never affects the real countdown. */
+.event-preview-mode #waiting::before{
+ content:"PRIVATE PREVIEW · 65-SECOND RUN";
+ display:inline-block;margin:0 auto 16px;padding:8px 13px;border-radius:999px;
+ color:#342044;background:linear-gradient(110deg,#ffe8b7,#f8d8ef,#d8f4ff);
+ border:1px solid #9d79ae;font:900 9px/1.2 system-ui,sans-serif;letter-spacing:.16em;
+ box-shadow:0 5px 22px #8a68a633;
+}
+#waiting.countdown-minute{
+ border-color:#e8c98e!important;
+ box-shadow:0 0 0 2px #e8c98e33,0 0 44px #e9a9d955,0 22px 65px #66517b25!important;
+}
+#waiting.countdown-minute .num{
+ color:#70436f!important;text-shadow:0 0 18px #e8b5e8aa!important;
+}
+#waiting.countdown-minute .clock{animation:eventClock 1.8s ease-in-out infinite}
+#waiting.countdown-final{
+ border-color:#b77ad1!important;
+ box-shadow:0 0 0 4px #e6b6ff55,0 0 70px #df9bff99,0 22px 65px #66517b25!important;
+}
+#waiting.countdown-final .num{
+ color:#633a78!important;text-shadow:0 0 22px #e9b5ff!important;
+}
+#waiting.countdown-final .countdown-tease{background:linear-gradient(120deg,#fff0c9,#f9d7ed,#e1e7ff)!important}
+@keyframes eventClock{50%{transform:scale(1.025);filter:drop-shadow(0 0 12px #e9b2e8)}}
+@media(prefers-reduced-motion:reduce){#waiting.countdown-minute .clock{animation:none!important}}
+
+/* MIDNIGHT CELEBRATION: fireworks frame the greeting before the first scene opens. */
+.midnight{background:radial-gradient(ellipse at 50% 45%,#38234e 0%,#171b3c 48%,#090d20 100%)!important}
+.midnight-celebration{position:relative;z-index:10;max-width:560px;margin:auto;padding:26px 18px;animation:midnightGreeting 1s cubic-bezier(.2,.8,.2,1) both}
+.midnight-celebration p{color:#ffe4ad!important;font-size:10px!important;letter-spacing:.28em!important}
+.midnight-celebration strong{font:italic  clamp(36px,9vw,62px)/1.13 Georgia,serif!important;color:#fff8ec!important;text-shadow:0 0 24px #f3b6df99,0 4px 22px #0008!important}
+.midnight-celebration span{display:block;margin-top:24px;color:#ffe4ad;font-size:24px;letter-spacing:.65em;text-shadow:0 0 18px #ffe4ad}
+#burst.celebration-on{z-index:9}
+@keyframes midnightGreeting{from{opacity:0;transform:translateY(18px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.midnight-celebration{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1309,7 +1346,7 @@ body > .chaos-toast button:disabled {
 </div>
 </section>
 </main>
-<div class="midnight" id="midnight" aria-live="polite"><div><p>Wait… there’s something else.</p><strong>One more second.</strong></div></div>
+<div class="midnight" id="midnight" aria-live="polite"><div class="midnight-celebration"><p>THE FIRST MOMENT OF 2027</p><strong>Happy New Year,<br>Ssob babe.<br>Happy 2027!</strong><span>✦ ✧ ✦</span></div></div>
 <canvas class="burst" id="burst"></canvas>
 <button id="soundToggle" class="sound-toggle" type="button" aria-label="Tap anywhere to start music" title="Tap anywhere to start music; use this button to mute">♫</button>
 <footer>MADE FOR A LITTLE MIDNIGHT MOMENT</footer>
@@ -1398,7 +1435,9 @@ const moon=document.createElement('button');moon.type='button';moon.className='m
 function sendShootingStar(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const star=document.createElement('i');star.className='shooting-star';document.body.appendChild(star);setTimeout(()=>star.remove(),1400);setTimeout(sendShootingStar,11000+Math.random()*9000)}setTimeout(sendShootingStar,6500);
 document.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;for(let i=0;i<4;i++){const p=document.createElement('span');p.className='tap-spark';p.textContent=['✦','✧','·'][i%3];p.style.left=(e.clientX+(Math.random()*24-12))+'px';p.style.top=(e.clientY+(Math.random()*18-9))+'px';p.style.setProperty('--dx',(Math.random()*70-35)+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),850)}});for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.opacity=(.2+Math.random()*.7);sky.appendChild(s)}
 // January 1, 2027 00:00:00 in Manila (UTC+8) = 2026-12-31T16:00:00Z.
-const target=Date.UTC(2026,11,31,16,0,0);
+const eventPreview=new URLSearchParams(location.search).get('event-preview')==='1';
+if(eventPreview)document.body.classList.add('event-preview-mode');
+const target=eventPreview?Date.now()+65_000:Date.UTC(2026,11,31,16,0,0);
 const countdownTeasers=[
  "Bumalik ka na naman? 👀 Curious ka na ba? Hindi pa puwede, hehe.",
  "Reminder lang: may surprise dito. At oo, worth the wait 'to. 🤭",
@@ -1462,9 +1501,10 @@ const params=new URLSearchParams(location.search);
 const preview=params.get('preview')==='1';
 const waiting=document.getElementById('waiting'),arrival=document.getElementById('arrival');
 let unlocked=false;
-function unlock(){if(unlocked)return;unlocked=true;const veil=document.getElementById('midnight');setTimeout(()=>{veil.classList.add('show');setTimeout(()=>{waiting.classList.add('hidden');arrival.classList.remove('hidden');arrival.classList.add('reveal');fireworks();setTimeout(sendWanderingStar,9000);setTimeout(()=>veil.classList.remove('show'),700)},1700)},preview?350:0)}
+function unlock(){if(unlocked)return;unlocked=true;const veil=document.getElementById('midnight');const burst=document.getElementById('burst');setTimeout(()=>{veil.classList.add('show');burst.classList.add('celebration-on');grandFinale();setTimeout(()=>{waiting.classList.add('hidden');arrival.classList.remove('hidden');arrival.classList.add('reveal');fireworks();setTimeout(sendWanderingStar,9000);setTimeout(()=>{veil.classList.remove('show');burst.classList.remove('celebration-on')},1400)},3200)},preview?350:0)}
 function tick(){
  const left=target-Date.now();
+ if(left<=60_000)document.getElementById('waiting').classList.add('countdown-minute');
  if(left<=10_000){document.getElementById('waiting').classList.add('countdown-final');const tease=document.getElementById('countdownTease');if(tease)tease.textContent='OKAY, THIS IS REALLY HAPPENING. READY NA? 😭✨';const glitch=document.getElementById('countdownGlitch');if(glitch)glitch.textContent='No more teasing. Midnight is almost here. 💗';}
  if(left<=0){unlock();return}
  const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
