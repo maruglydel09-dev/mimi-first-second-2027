@@ -1,0 +1,1573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d20">
+<meta name="description" content="A little midnight surprise for Mimi.">
+<title>Meet Me at the First Second</title>
+<style>
+:root{color-scheme:dark;--gold:#e8c98e;--cream:#fff4df;--muted:#aeb8d2}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#080d20;color:var(--cream);font-family:Georgia,'Times New Roman',serif}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 42%,#1c2c50 0%,#101a35 38%,#080d20 78%)}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff4df;opacity:.7;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.55)}}
+.wrap{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:32px 20px}
+.panel{width:min(100%,520px);text-align:center;padding:clamp(26px,7vw,48px) clamp(20px,6vw,42px);border:1px solid #d8c18b45;border-radius:28px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 25px 90px #0006,inset 0 1px #ffffff18;backdrop-filter:blur(12px)}
+.eyebrow{font:600 10px/1.5 system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:400;font-size:clamp(38px,10vw,62px);line-height:1.02;letter-spacing:-.045em;margin:22px 0 14px}
+.sub{font-size:16px;line-height:1.7;color:#d2d9e9;margin:0 auto;max-width:360px}
+.rule{width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:27px auto}
+.clock{display:flex;justify-content:center;gap:clamp(8px,3vw,18px);margin:25px 0 8px}
+.unit{min-width:58px}.num{display:block;font:300 clamp(30px,8vw,46px)/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff8e9}
+.unit small{display:block;margin-top:7px;font:10px system-ui,sans-serif;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.note{font:11px system-ui,sans-serif;color:#9caac7;letter-spacing:.08em;margin-top:22px}
+button{border:1px solid #e8c98e99;color:#fff2d7;background:linear-gradient(135deg,#b78d4b44,#fff4df0d);border-radius:999px;padding:14px 24px;font:600 11px system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;cursor:pointer;transition:transform .25s,background .25s}
+button:active{transform:scale(.97)}button:hover{background:#e8c98e26}
+.hidden{display:none!important}
+.reveal{animation:appear 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes appear{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:2}
+.message{font-size:18px;line-height:1.85;color:#e6e9f1}
+.signature{font:11px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:28px}
+.midnight{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#030611;text-align:center;padding:28px;opacity:0;pointer-events:none;transition:opacity 1s ease}.midnight.show{opacity:1;pointer-events:auto}.midnight p{font:600 11px system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#e8c98e}.midnight strong{display:block;font:italic 32px Georgia,serif;letter-spacing:0;color:#fff4df;margin-top:18px}.scene{display:none;min-height:420px;flex-direction:column;align-items:center;justify-content:center;animation:sceneIn .9s cubic-bezier(.2,.8,.2,1) both;position:relative}.scene.active{display:flex}.scene h1{margin-top:25px}.scene .message{max-width:390px}.scene button{margin-top:28px}.scene .star-choice{margin-top:24px}@keyframes sceneIn{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+.scene.leaving{display:flex;animation:sceneOut .42s ease forwards;pointer-events:none}@keyframes sceneOut{to{opacity:0;transform:translateY(-18px) scale(.96);filter:blur(8px)}}
+#arrival{position:relative;overflow:hidden}
+#arrival::after{content:"✦  ·  ✧     ·  ✦";position:fixed;inset:auto 0 9%;text-align:center;color:#e8c98e66;font:18px Georgia,serif;letter-spacing:1.1em;pointer-events:none;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-13px);opacity:.8}}
+#arrival.fx-stars::before,#arrival.fx-soft::before,#arrival.fx-pop::before,#arrival.fx-finale::before,#arrival.fx-portal::before,#arrival.fx-glitter::before{content:"";position:fixed;inset:-20%;z-index:4;pointer-events:none;opacity:0}
+#arrival.fx-stars::before{background:radial-gradient(circle at 50% 50%,#fff4df55 0 1px,transparent 2px),radial-gradient(circle at 30% 30%,#e8c98e66 0 2px,transparent 3px),radial-gradient(circle at 75% 65%,#fff4df66 0 2px,transparent 3px);background-size:75px 75px,110px 110px,90px 90px;animation:starDissolve .9s ease}
+#arrival.fx-soft::before{background:radial-gradient(ellipse at center,#fff4df55,transparent 58%);animation:softBloom .8s ease}
+#arrival.fx-pop::before{background:radial-gradient(circle at center,#e8c98e55,transparent 45%);animation:popBloom .7s cubic-bezier(.2,.8,.2,1)}
+#arrival.fx-finale::before{background:radial-gradient(ellipse at center,#fff4df88,transparent 60%);animation:finalFlash 1s ease}
+@keyframes starDissolve{0%{opacity:0;transform:scale(.6) rotate(-8deg)}35%{opacity:1}100%{opacity:0;transform:scale(1.35) rotate(8deg)}}
+@keyframes softBloom{0%{opacity:0;transform:scale(.4)}45%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+@keyframes popBloom{0%{opacity:0;transform:scale(.2)}35%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
+@keyframes finalFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+#arrival.fx-portal::before{background:repeating-conic-gradient(from 0deg at 50% 50%,#e8c98e00 0deg,#e8c98e22 7deg,#fff4df00 15deg);mask-image:radial-gradient(circle,black,transparent 68%);animation:portalSpin 1.05s cubic-bezier(.2,.8,.2,1)}
+#arrival.fx-glitter::before{background:radial-gradient(circle at 20% 35%,#fff4dfaa 0 1px,transparent 3px),radial-gradient(circle at 75% 25%,#e8c98eaa 0 2px,transparent 4px),radial-gradient(circle at 65% 75%,#fff4df99 0 1px,transparent 3px),radial-gradient(circle at 35% 80%,#e8c98e88 0 2px,transparent 4px);background-size:100% 100%;animation:glitterBurst 1.2s ease}
+@keyframes portalSpin{0%{opacity:0;transform:scale(.2) rotate(-80deg)}40%{opacity:1}100%{opacity:0;transform:scale(1.5) rotate(80deg)}}@keyframes glitterBurst{0%{opacity:0;transform:scale(.65)}35%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+.scene:nth-child(2) h1{animation:letterRise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes letterRise{0%{opacity:0;transform:translateY(28px) rotateX(25deg);filter:blur(5px)}100%{opacity:1;transform:none;filter:none}}
+#scene2 h1{animation:softPop 1s cubic-bezier(.16,1,.3,1) both}
+@keyframes softPop{0%{opacity:0;transform:scale(.65) rotate(-4deg)}70%{transform:scale(1.04) rotate(1deg)}100%{opacity:1;transform:scale(1)}}
+#scene5 .star-choice{animation:starPulse 2.2s ease-in-out infinite;box-shadow:0 0 22px #e8c98e44}
+@keyframes starPulse{0%,100%{transform:scale(1);box-shadow:0 0 12px #e8c98e33}50%{transform:scale(1.12);box-shadow:0 0 34px #e8c98e99}}
+#scene6 h1{animation:finalRise 1.3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes finalRise{0%{opacity:0;transform:translateY(35px) scale(.9);letter-spacing:.12em;filter:blur(9px)}100%{opacity:1;transform:none;letter-spacing:-.045em;filter:none}}
+.scene .eyebrow{margin-bottom:4px}
+.scene button:not(.star-choice){box-shadow:0 0 0 0 #e8c98e44;animation:buttonGlow 2.8s ease-in-out infinite}
+@keyframes buttonGlow{50%{box-shadow:0 0 22px 2px #e8c98e22}}
+.scene .next-scene::after{content:"  ✧";color:#e8c98e}
+.scene.active>*{animation:staggerIn .72s both;animation-delay:calc(var(--order,0)*95ms)}.scene.active>.eyebrow{--order:0}.scene.active>h1{--order:1}.scene.active>.rule{--order:2}.scene.active>.message,.scene.active>.secret-note{--order:3}.scene.active>.sub,.scene.active>.finale-line{--order:4}.scene.active>button{--order:5}@keyframes staggerIn{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+#scene7 .secret-note{background:linear-gradient(145deg,#fff4df12,#fff4df05);border:1px solid #e8c98e55;border-radius:18px;padding:22px 20px;box-shadow:inset 0 1px #ffffff20,0 18px 55px #0004;position:relative;animation:letterOpen 1.25s cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
+#scene7 .secret-note::before{content:"✧  A LITTLE LETTER FOR YOU  ✧";display:block;font:9px system-ui,sans-serif;letter-spacing:.18em;color:#e8c98e;margin:0 0 16px}
+@keyframes letterOpen{0%{opacity:0;transform:perspective(700px) rotateX(-18deg) translateY(20px);clip-path:inset(0 0 100% 0)}65%{clip-path:inset(0 0 0 0)}100%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+.moon-charm{position:fixed;right:8%;top:12%;z-index:0;color:#e8c98e88;font-size:28px;filter:drop-shadow(0 0 12px #e8c98e66);animation:moonFloat 7s ease-in-out infinite;pointer-events:none}.shooting-star{position:fixed;z-index:5;top:18%;left:-20%;width:110px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,#fff4df,#e8c98e);box-shadow:0 0 10px #fff4df;transform:rotate(-22deg);animation:shoot 1.25s ease-out forwards}.shooting-star::after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #fff4df}@keyframes shoot{to{left:125%;top:48%;opacity:0}}@keyframes moonFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(16px) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.scene.leaving,#arrival::after,.scene .star-choice,.scene button:not(.star-choice){animation:none!important}}.star-choice{display:inline-grid;place-items:center;width:54px;height:54px;margin:14px 5px 0;border-radius:50%;border:1px solid #e8c98e88;background:#ffffff0b;color:#ffe8b8;font-size:23px;cursor:pointer;transition:.3s}.star-choice.chosen{background:#e8c98e33;box-shadow:0 0 30px #e8c98e88;transform:scale(1.12)}.wish{font:13px/1.7 system-ui,sans-serif;color:#d2d9e9;margin-top:12px;min-height:24px}.constellation{margin:20px auto 0;max-width:300px;animation:appear 1.2s ease both}.constellation svg{width:100%;height:auto;overflow:visible}.constellation line{stroke:#e8c98e;stroke-width:1;stroke-dasharray:140;stroke-dashoffset:140;animation:drawline 2s ease forwards}.constellation circle{fill:#fff4df;filter:drop-shadow(0 0 5px #e8c98e);opacity:0;animation:starlight .6s ease forwards}.constellation circle:nth-of-type(1){animation-delay:.2s}.constellation circle:nth-of-type(2){animation-delay:.5s}.constellation circle:nth-of-type(3){animation-delay:.8s}.constellation circle:nth-of-type(4){animation-delay:1.1s}.constellation circle:nth-of-type(5){animation-delay:1.4s}@keyframes drawline{to{stroke-dashoffset:0}}@keyframes starlight{to{opacity:1}}.finale-line{font:italic 17px/1.7 Georgia,serif;color:#fff0ce;margin:14px auto 0;max-width:290px;animation:appear 1.4s ease both}footer{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#8491ad;font:9px system-ui,sans-serif;letter-spacing:.16em}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.moon-charm,.shooting-star{display:none!important}}
+.moon-charm{pointer-events:auto;cursor:pointer;border:0;background:transparent;padding:0;font:28px Georgia,serif;letter-spacing:0;text-transform:none;box-shadow:none}.moon-charm.blink{animation:moonPeek .75s ease}.moon-charm.wave{animation:moonWave 1.2s ease}@keyframes moonWave{0%,100%{transform:rotate(0)}20%{transform:rotate(-22deg) translateY(-5px)}40%{transform:rotate(20deg)}60%{transform:rotate(-16deg)}80%{transform:rotate(12deg)}}.moon-goodbye{position:fixed;right:6%;top:19%;z-index:6;max-width:190px;padding:9px 12px;border:1px solid #e8c98e55;border-radius:14px;background:#101a35ed;color:#f6e7c8;font:11px/1.5 system-ui,sans-serif;animation:appear .5s ease both;pointer-events:none}@keyframes moonPeek{25%{transform:translateY(-12px) rotate(-18deg) scale(1.18)}55%{transform:translateY(2px) rotate(14deg)}}.shooting-star{animation:shootPlay 1.65s cubic-bezier(.2,.8,.2,1) forwards}@keyframes shootPlay{0%{left:-22%;top:16%;opacity:0}12%{opacity:1}48%{left:52%;top:42%;transform:rotate(12deg)}68%{left:70%;top:28%;transform:rotate(-12deg)}100%{left:125%;top:48%;opacity:0}}.tap-spark{position:fixed;z-index:7;pointer-events:none;color:#ffe8b8;font-size:16px;text-shadow:0 0 12px #e8c98e;animation:sparkFly .8s ease-out forwards}@keyframes sparkFly{to{transform:translate(var(--dx),-42px) scale(.2) rotate(80deg);opacity:0}}.envelope-wrap,.gift-wrap{display:grid;justify-items:center;gap:9px;margin:16px auto 0}.envelope{width:76px;height:52px;border:1px solid #e8c98e99;border-radius:7px;background:#e8c98e22;color:#f8dfad;font-size:25px;cursor:pointer}.envelope.open{animation:envelopeOpen .65s ease forwards}@keyframes envelopeOpen{45%{transform:translateY(-8px) rotate(7deg) scale(1.1)}100%{transform:translateY(-2px) rotate(0) scale(1)}}.envelope-note,.gift-note{max-width:290px;padding:12px 15px;border:1px solid #e8c98e55;border-radius:14px;background:#fff4df0d;color:#f4e5c7;font:13px/1.65 system-ui,sans-serif;animation:appear .55s ease both}.gift-box{font-size:37px;border:0;background:transparent;cursor:pointer;animation:giftWiggle 2.4s ease-in-out infinite}@keyframes giftWiggle{0%,78%,100%{transform:rotate(0)}82%{transform:rotate(-9deg)}87%{transform:rotate(8deg)}92%{transform:rotate(-5deg)}}.surprise-caption{font:10px system-ui,sans-serif;letter-spacing:.12em;color:#aeb8d2;margin-top:3px}
+.star-sidekick{position:fixed;left:5%;bottom:7%;z-index:6;width:54px;height:54px;border:0!important;border-radius:50%!important;background:#182541cc!important;box-shadow:0 0 22px #e8c98e33!important;padding:0!important;display:grid;place-items:center;letter-spacing:0!important;text-transform:none!important;animation:sidekickFloat 3.5s ease-in-out infinite;backdrop-filter:blur(8px)}
+.sidekick-spark{font-size:35px;color:#f7dba5;text-shadow:0 0 14px #e8c98e;grid-area:1/1}.sidekick-face{font:11px system-ui,sans-serif;color:#26334d;grid-area:1/1;margin-top:2px}
+.star-sidekick.happy{animation:sidekickHappy .65s ease}.star-sidekick.dizzy{animation:sidekickDizzy .7s ease}
+@keyframes sidekickFloat{50%{transform:translateY(-9px) rotate(8deg)}}@keyframes sidekickHappy{35%{transform:scale(1.3) rotate(18deg)}70%{transform:scale(.9) rotate(-12deg)}}@keyframes sidekickDizzy{25%{transform:rotate(35deg) scale(.85)}55%{transform:rotate(-35deg) scale(1.1)}}
+.moon-charm.peek{animation:moonPeek .8s ease,moonPeekSlide .8s ease}@keyframes moonPeekSlide{0%,100%{translate:0 0}35%{translate:-24px 8px}65%{translate:12px -4px}}
+.button-tease{animation:buttonNope .55s ease}@keyframes buttonNope{20%,60%{transform:translateX(-7px) rotate(-2deg)}40%,80%{transform:translateX(7px) rotate(2deg)}}
+#encoreDoor{margin-top:20px}.gift-note{margin:12px auto 0}
+@media(prefers-reduced-motion:reduce){.star-sidekick,.button-tease,.moon-charm.peek{animation:none!important}}
+
+/* Keep the moon above scene cards and give it a clear, tappable home. */
+.moon-charm{position:fixed!important;top:max(14px,env(safe-area-inset-top))!important;right:max(14px,env(safe-area-inset-right))!important;z-index:8!important;width:46px;height:46px;display:grid;place-items:center;border:1px solid #e8c98e66!important;border-radius:50%!important;background:linear-gradient(145deg,#253454ee,#101a35e8)!important;color:#f8dfad!important;font-size:29px!important;line-height:1;box-shadow:0 5px 24px #0005,0 0 20px #e8c98e33!important;backdrop-filter:blur(9px);pointer-events:auto!important;cursor:pointer;opacity:.96}
+.moon-charm:focus-visible{outline:2px solid #f8dfad;outline-offset:3px}
+@media(max-width:380px){.moon-charm{width:40px;height:40px;font-size:25px!important;right:10px!important;top:max(10px,env(safe-area-inset-top))!important}}
+
+
+/* Cute Chaos 3.0 — tiny discoveries */
+.secret-speck{position:fixed;z-index:7;border:0!important;background:transparent!important;color:#f6dfad!important;padding:8px!important;font-size:17px!important;line-height:1!important;opacity:.58;filter:drop-shadow(0 0 8px #f6dfad);cursor:pointer;animation:speckTwinkle 3.2s ease-in-out infinite}
+.secret-speck.s1{left:8%;top:25%}.secret-speck.s2{right:12%;bottom:24%;animation-delay:1.1s}.secret-speck.s3{left:18%;bottom:19%;animation-delay:2s}
+@keyframes speckTwinkle{50%{opacity:1;transform:scale(1.35) rotate(20deg)}}
+.secret-speck.found{animation:speckFound .6s ease forwards}@keyframes speckFound{to{transform:scale(2.2) rotate(90deg);opacity:0}}
+.moon-charm.napping{animation:moonNap 1.1s ease forwards!important}@keyframes moonNap{40%{transform:translateY(10px) rotate(25deg) scale(.75);opacity:.3}100%{transform:translateY(0) rotate(0) scale(1);opacity:1}}
+.chaos-toast{position:fixed;z-index:12;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86vw,320px);padding:23px 20px;border:1px solid #e8c98e88;border-radius:22px;background:linear-gradient(145deg,#1d2b4cfa,#0c1429fa);box-shadow:0 18px 70px #0009;text-align:center;color:#f8e9c9;animation:appear .5s ease both}
+.chaos-toast strong{display:block;font:500 23px/1.2 Georgia,serif;margin-bottom:10px}.chaos-toast p{font:13px/1.6 system-ui,sans-serif;color:#d5ddef}
+.chaos-toast button{margin-top:8px}
+.crew-finale .moon-charm{animation:moonCrew 1.3s ease!important}.crew-finale .star-sidekick{animation:sidekickHappy 1s ease 2!important}
+@keyframes moonCrew{30%{transform:translateY(-16px) rotate(-20deg) scale(1.2)}65%{transform:translateY(5px) rotate(18deg)}}
+@media(prefers-reduced-motion:reduce){.secret-speck,.chaos-toast,.moon-charm.napping{animation:none!important}}
+\n/* New Year side quest: compact, playful discoveries (no gift/parcel motif). */
+.year-adventure{width:100%;max-width:390px;margin:22px auto 4px;padding:17px 14px;border:1px solid #e8c98e55;border-radius:20px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:inset 0 1px #ffffff20,0 12px 34px #0003}
+.adventure-label{font:700 9px system-ui,sans-serif;letter-spacing:.2em;color:#f0d39d}
+.adventure-prompt{font:13px/1.55 system-ui,sans-serif;color:#e9e4d8;margin:9px auto 13px;max-width:310px}
+.clue-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.clue-button{min-width:0;padding:11px 5px!important;border-radius:13px!important;border:1px solid #e8c98e66!important;background:#ffffff0b!important;color:#fff0d0!important;font:700 10px/1.35 system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;white-space:normal}
+.clue-button span{display:block;color:#e8c98e;font-size:9px;margin-bottom:5px}
+.clue-button.found{background:#e8c98e2b!important;border-color:#f6d99b!important}
+.clue-reveal,.fortune-reveal{max-width:320px;margin:12px auto 0;padding:12px 13px;border-radius:13px;background:#090f20;color:#fff0d0;border:1px solid #e8c98e66;font:13px/1.6 system-ui,sans-serif;animation:appear .45s ease both}
+.fortune-area{margin-top:13px}
+.fortune-button{padding:12px 16px!important;font-size:10px!important;letter-spacing:.08em!important;background:linear-gradient(120deg,#b58ad944,#65c7c244)!important;border-color:#d9c8ff99!important;color:#fff!important}
+.adventure-progress{margin:10px 0 0;color:#c6cce0;font:10px system-ui,sans-serif;letter-spacing:.06em}
+@media(max-width:360px){.clue-row{gap:5px}.clue-button{font-size:9px!important;padding:10px 3px!important}.year-adventure{padding:14px 10px}}
+@media(prefers-reduced-motion:reduce){.clue-reveal,.fortune-reveal{animation:none!important}}
+
+/* Keep the surprise cards centered: the generic appear animation resets transforms. */
+.chaos-toast{position:fixed!important;inset:0!important;z-index:30!important;display:grid!important;place-items:center!important;width:auto!important;max-width:none!important;height:auto!important;box-sizing:border-box!important;padding:18px!important;transform:none!important;border:0!important;border-radius:0!important;background:#050a18a8!important;box-shadow:none!important;animation:none!important;overflow:visible!important;pointer-events:auto!important}
+.chaos-toast strong,.chaos-toast p,.chaos-toast button{grid-column:1;justify-self:center}
+.chaos-toast strong,.chaos-toast p,.chaos-toast button{width:min(86vw,320px);box-sizing:border-box;text-align:center}
+.chaos-toast strong{align-self:end;margin:0;padding:23px 20px 8px;border:1px solid #e8c98e88;border-bottom:0;border-radius:22px 22px 0 0;background:linear-gradient(145deg,#1d2b4cfa,#0c1429fa);box-shadow:0 -12px 40px #0005}
+.chaos-toast p{align-self:center;margin:0;padding:8px 20px 12px;border-left:1px solid #e8c98e88;border-right:1px solid #e8c98e88;background:#101a35}
+.chaos-toast button{align-self:start;margin:0;padding:14px 18px;border:1px solid #e8c98e88;border-top:0;border-radius:0 0 22px 22px;background:#101a35;white-space:normal;line-height:1.5}
+.chaos-toast p{max-width:100%;overflow-wrap:anywhere}
+
+/* Mobile-safe modal layout for the encore popups. */
+.chaos-toast{
+ position:fixed!important;inset:0!important;z-index:40!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;height:100vh!important;height:100dvh!important;
+ max-width:none!important;margin:0!important;padding:
+ max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+ max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))!important;
+ box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;
+ background:#050a18b8!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;transform:none!important;animation:none!important;
+}
+.chaos-card{
+ width:min(100%,340px)!important;max-width:340px!important;min-width:0!important;
+ max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+ overflow-y:auto!important;overscroll-behavior:contain!important;
+ margin:auto!important;padding:24px clamp(18px,5vw,24px)!important;
+ box-sizing:border-box!important;text-align:center!important;
+ border:1px solid #e8c98e88!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#1d2b4cfa,#0c1429fa)!important;
+ box-shadow:0 18px 70px #0009!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+}
+.chaos-card strong{display:block!important;width:100%!important;margin:0 0 12px!important;
+ font:500 clamp(21px,6vw,24px)/1.25 Georgia,serif!important;color:#f8e9c9!important}
+.chaos-card p{display:block!important;width:100%!important;max-width:100%!important;
+ margin:0!important;padding:0!important;border:0!important;background:transparent!important;
+ font:14px/1.65 system-ui,sans-serif!important;color:#d5ddef!important;
+ white-space:normal!important;overflow-wrap:anywhere!important}
+.chaos-card button{display:block!important;width:100%!important;max-width:100%!important;
+ min-height:48px!important;margin:18px 0 0!important;padding:13px 16px!important;
+ border:1px solid #e8c98e99!important;border-radius:999px!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+ font:600 11px/1.5 system-ui,sans-serif!important;letter-spacing:.1em!important}
+@media(max-width:380px){
+ .chaos-toast{padding: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important}
+ .chaos-card{width:100%!important;padding:21px 17px!important}
+}
+\n
+/* Cute Chaos 4.0 — wandering light, disappearing note, and small-screen comfort. */
+.wander-star{position:fixed;z-index:5;left:-42px;top:var(--wander-y,38vh);width:28px;height:28px;display:grid;place-items:center;
+ color:#fff0c8;font:22px Georgia,serif;text-shadow:0 0 8px #fff4df,0 0 20px #e8c98e;
+ pointer-events:none;opacity:0;animation:wanderAcross 5.2s cubic-bezier(.35,.05,.25,1) forwards}
+@keyframes wanderAcross{
+ 0%{opacity:0;transform:translate3d(0,0,0) rotate(-25deg) scale(.5)}
+ 12%{opacity:1}
+ 42%{transform:translate3d(42vw,-16px,0) rotate(35deg) scale(1.05);opacity:1}
+ 58%,76%{transform:translate3d(58vw,8px,0) rotate(0) scale(1.18);opacity:1}
+ 100%{transform:translate3d(118vw,-35px,0) rotate(100deg) scale(.35);opacity:0}
+}
+.vanish-trigger{margin-top:14px!important;padding:9px 14px!important;border-color:#e8c98e55!important;
+ background:#ffffff08!important;color:#c9d4e9!important;font:10px/1.5 system-ui,sans-serif!important;
+ letter-spacing:.08em!important;text-transform:none!important;box-shadow:none!important;animation:none!important}
+.vanish-message{max-width:310px;margin:12px auto 0;padding:14px 16px;border:1px solid #e8c98e66;
+ border-radius:15px;background:#fff4df0d;color:#f8e9c9;font:13px/1.65 system-ui,sans-serif;
+ animation:vanishAway 3.2s ease forwards}
+@keyframes vanishAway{0%,58%{opacity:1;transform:translateY(0);filter:blur(0)}100%{opacity:0;transform:translateY(-16px);filter:blur(5px)}}
+.vanish-reveal{margin-top:10px!important;box-shadow:none!important;animation:appear .5s ease both}
+@media(max-height:760px){
+ .wrap{place-items:start center;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:28px}
+ .panel{margin:auto 0}
+ .scene{min-height:0}
+ .scene h1{margin:14px 0 10px}
+ .rule{margin:18px auto}
+ .scene button{margin-top:18px}
+ #scene5.active{justify-content:flex-start}
+ #scene5 .secret-note{font-size:13px;line-height:1.65;padding:18px 16px}
+}
+@media(max-width:380px){
+ .scene .message{font-size:16px;line-height:1.7}
+ #scene5 .secret-note{font-size:12.5px;line-height:1.62}
+}
+@media(prefers-reduced-motion:reduce){.wander-star,.vanish-message{animation:none!important;opacity:1}}
+
+
+/* Original, lightweight midnight soundtrack controls. */
+.sound-toggle{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;
+ width:44px;height:44px;padding:0!important;display:grid;place-items:center;border-radius:50%!important;
+ border:1px solid #e8c98e77!important;background:#14213bed!important;color:#f8dfad!important;
+ font:18px/1 system-ui,sans-serif!important;letter-spacing:0!important;box-shadow:0 5px 22px #0006!important;
+ backdrop-filter:blur(10px);text-transform:none!important;animation:none!important}
+.sound-toggle:focus-visible{outline:2px solid #f8dfad;outline-offset:3px}
+@media(max-width:380px){.sound-toggle{width:40px;height:40px;right:12px!important;bottom:max(12px,env(safe-area-inset-bottom))!important}}
+@media(prefers-reduced-motion:reduce){.sound-toggle{transition:none!important}}
+
+
+/* New Year identity: a threshold into a fresh little universe, not a delivery. */
+.universe-gate{position:relative;width:104px;height:104px;margin:18px auto 10px;display:grid;place-items:center;isolation:isolate}
+.gate-orbit{position:absolute;inset:4px;border:1px solid #e8c98e99;border-radius:50%;box-shadow:0 0 25px #8daee955,inset 0 0 22px #e8c98e22;animation:gateTurn 9s linear infinite}
+.gate-orbit:before,.gate-orbit:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#fff4df;box-shadow:0 0 13px 3px #e8c98e;left:9px;top:14px}
+.gate-orbit:after{width:4px;height:4px;left:auto;right:4px;top:62px;background:#a9c9ff;box-shadow:0 0 12px 3px #a9c9ff}
+.gate-core{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#f6dfad33,#172746 68%,#0b1327);border:1px solid #e8c98e88;color:#fff0ce;font:italic 22px Georgia,serif;box-shadow:0 0 35px #779bd955;animation:gatePulse 3s ease-in-out infinite}
+.gate-spark{position:absolute;right:-5px;top:7px;color:#fff4df;font-size:17px;animation:gateSpark 2s ease-in-out infinite}
+@keyframes gateTurn{to{transform:rotate(360deg)}}@keyframes gatePulse{50%{transform:scale(1.07);box-shadow:0 0 48px #779bd988}}@keyframes gateSpark{50%{transform:translate(5px,-7px) scale(1.5);opacity:.45}}
+.orbit-wrap{display:grid;justify-items:center;gap:9px;margin:16px auto 0}
+.orbit-button{width:58px;height:58px;border:1px solid #e8c98e99!important;border-radius:50%!important;padding:0!important;background:radial-gradient(circle,#e8c98e44,#172746 70%)!important;color:#fff0ce!important;font:28px Georgia,serif!important;box-shadow:0 0 25px #8daee955!important;animation:orbitPulse 2.4s ease-in-out infinite}
+.orbit-button.orbit-active{animation:orbitPop .65s ease forwards;background:radial-gradient(circle,#fff4df88,#263e68)!important}
+@keyframes orbitPulse{50%{transform:scale(1.12);box-shadow:0 0 38px #a9c9ff88!important}}@keyframes orbitPop{45%{transform:scale(1.35) rotate(35deg);filter:brightness(1.7)}100%{transform:scale(1);filter:none}}
+@media(prefers-reduced-motion:reduce){.gate-orbit,.gate-core,.gate-spark,.orbit-button{animation:none!important}}
+
+
+.confession-card{border-color:#e9c4d8!important;box-shadow:0 0 34px #d58eb944,0 18px 60px #050a18aa!important}
+.confession-card strong{color:#ffe0ed!important;letter-spacing:.02em}
+.confession-card p{line-height:1.75}
+.confession-card .confession-foot{color:#f2d6e4;font-family:Georgia,serif;font-style:italic;margin-top:12px}
+
+
+/* Final encore: one last star, then a tiny celebratory curtain call. */
+.final-star{position:fixed;z-index:35;left:-30%;top:22%;width:170px;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,#fff4df,#f5d59b);box-shadow:0 0 16px #fff4df;transform:rotate(-18deg);animation:finalStarRun 1.8s cubic-bezier(.2,.8,.2,1) forwards}
+.final-star:after{content:"✦";position:absolute;right:-4px;top:-13px;color:#fff8e9;font-size:18px;text-shadow:0 0 16px #fff4df}
+@keyframes finalStarRun{0%{left:-30%;top:18%;opacity:0}15%{opacity:1}55%{left:48%;top:38%}100%{left:130%;top:53%;opacity:0}}
+.confession-card{border-color:#f0a9c788!important;box-shadow:0 18px 70px #0009,0 0 34px #f0a9c722!important}
+.confession-card strong{color:#ffd4e7!important}
+@media(prefers-reduced-motion:reduce){.final-star{display:none!important}}
+
+
+.memory-moment .chaos-card{border-color:#e8c98e88!important;background:radial-gradient(ellipse at 50% 0%,#e8c98e22,transparent 65%),linear-gradient(145deg,#1d2b4cfa,#0c1429fa)!important}
+.memory-moment .chaos-card strong{color:#fff0ce!important;font-size:25px!important}
+.memory-date{font:10px/1.5 system-ui,sans-serif!important;letter-spacing:.28em;color:#e8c98e!important;margin:4px auto 14px!important}
+.memory-orbit{width:68px;height:68px;display:grid;place-items:center;margin:0 auto 16px;border:1px solid #e8c98e88;border-radius:50%;color:#ffe8b8;font:32px Georgia,serif;text-shadow:0 0 18px #e8c98e;box-shadow:0 0 28px #e8c98e33;animation:memoryPulse 3s ease-in-out infinite}
+@keyframes memoryPulse{50%{transform:scale(1.09) rotate(18deg);box-shadow:0 0 42px #e8c98e66}}
+@media(prefers-reduced-motion:reduce){.memory-orbit{animation:none!important}}
+
+
+/* MIDNIGHT DREAM FESTIVAL — visual refresh; all scenes, copy and interactions preserved. */
+:root{
+ color-scheme:dark;
+ --gold:#f1d6a0;
+ --cream:#fff7f2;
+ --muted:#c3c4e6;
+ --violet:#b7a0ff;
+ --ice:#a9e7ff;
+}
+html,body{background:#09091d;color:var(--cream)}
+body{
+ background:
+  radial-gradient(ellipse at 14% 18%,#48347a88 0%,transparent 36%),
+  radial-gradient(ellipse at 88% 28%,#164c7180 0%,transparent 34%),
+  radial-gradient(ellipse at 52% 92%,#34205f88 0%,transparent 42%),
+  linear-gradient(145deg,#09091d 0%,#11142f 48%,#080d20 100%);
+}
+body::before{
+ content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 25% 30%,#9b78ff20,transparent 34%),
+  radial-gradient(ellipse at 72% 42%,#65d9ff18,transparent 38%),
+  radial-gradient(ellipse at 50% 80%,#e8a8ff14,transparent 40%);
+ filter:blur(38px);animation:festivalAurora 18s ease-in-out infinite alternate;
+}
+@keyframes festivalAurora{0%{transform:translate3d(-2%,1%,0) rotate(-4deg) scale(1)}100%{transform:translate3d(3%,-2%,0) rotate(5deg) scale(1.12)}}
+#sky{z-index:0}
+.star{background:#e8f7ff;box-shadow:0 0 7px #a9e7ff;opacity:.8}
+.wrap{z-index:1}
+.panel{
+ border:1px solid #b9a8ff55;
+ border-radius:30px;
+ background:linear-gradient(145deg,#ffffff12,#9d8bff08 48%,#ffffff05);
+ box-shadow:0 28px 100px #02030e99,0 0 55px #7964d51c,inset 0 1px #ffffff24;
+ backdrop-filter:blur(18px) saturate(1.2);
+}
+.eyebrow,.signature{color:#d9c5ff}
+h1{color:#fff8ff;text-shadow:0 0 34px #b7a0ff26}
+.sub,.message{color:#e1e4fb}
+.note{color:#b9c3e9}
+.rule{background:linear-gradient(90deg,transparent,#b7a0ff,#a9e7ff,transparent)}
+.num{color:#f8f5ff;text-shadow:0 0 22px #9b8bff33}
+.unit small{color:#bfc7e8}
+button{
+ border:1px solid #c4b4ff99;
+ color:#fffaff;
+ background:linear-gradient(115deg,#8065c65c,#4b8da64a 55%,#ffffff12);
+ box-shadow:0 8px 28px #02030e55,inset 0 1px #ffffff30;
+ backdrop-filter:blur(12px);
+}
+button:hover{background:linear-gradient(115deg,#9a7de77a,#5aaac66b,#ffffff20);box-shadow:0 0 28px #a88cff3a}
+.scene button:not(.star-choice){box-shadow:0 0 22px #9f8bff22;animation:festivalButtonGlow 3s ease-in-out infinite}
+@keyframes festivalButtonGlow{50%{box-shadow:0 0 28px #9d8bff42,0 0 14px #8ee6ff22}}
+#arrival::after{color:#c9b9ff77;text-shadow:0 0 18px #9b8bff88}
+.moon-charm{
+ border-color:#b9a8ff77!important;
+ background:linear-gradient(145deg,#41346eeF,#101b39ed)!important;
+ color:#f2eaff!important;
+ box-shadow:0 5px 24px #0007,0 0 24px #9d8bff55!important;
+}
+.star-choice{border-color:#b9a8ff99;background:radial-gradient(circle,#8e78c94d,#ffffff08);color:#eff7ff;box-shadow:0 0 24px #9d8bff44}
+.star-choice.chosen{background:#9d8bff55;box-shadow:0 0 34px #a9e7ff88}
+.constellation line{stroke:#b7a0ff}
+.constellation circle{fill:#e7f8ff;filter:drop-shadow(0 0 7px #a9e7ff)}
+.finale-line{color:#f0e7ff}
+#scene5 .secret-note{
+ border-color:#b9a8ff66;
+ background:linear-gradient(145deg,#b7a0ff18,#7adfff08,#ffffff05);
+ box-shadow:inset 0 1px #ffffff24,0 18px 60px #02030e66,0 0 30px #9d8bff15;
+}
+#scene5 .secret-note::before{color:#d8c8ff}
+.chaos-toast{
+ border-color:#b9a8ff99;
+ background:radial-gradient(ellipse at 50% 0%,#9d8bff28,transparent 65%),linear-gradient(145deg,#24204afa,#10162ffa);
+ box-shadow:0 20px 80px #02030ecc,0 0 40px #9d8bff26;
+ color:#fff7ff;
+ backdrop-filter:blur(18px);
+}
+.chaos-toast p{color:#e4e5fb}
+.chaos-toast button{border-color:#b9a8ff99}
+.memory-moment .chaos-card{border-color:#b9a8ff99!important;background:radial-gradient(ellipse at 50% 0%,#a9e7ff22,transparent 60%),linear-gradient(145deg,#282044fa,#10162ffa)!important}
+.memory-moment .chaos-card strong{color:#f6efff!important}
+.memory-date{color:#c9bbff!important}
+.memory-orbit{border-color:#b9a8ff99;color:#e9e1ff;text-shadow:0 0 18px #b7a0ff;box-shadow:0 0 30px #9d8bff44}
+.confession-card{border-color:#e9b7e5aa!important;box-shadow:0 18px 70px #0009,0 0 36px #d88bdf33!important}
+.confession-card strong{color:#ffe3f8!important}
+.confession-card .confession-foot{color:#f2d6f1}
+.star-sidekick{background:linear-gradient(145deg,#3b3266ee,#152b49ed)!important;box-shadow:0 0 24px #a9e7ff44!important}
+.sidekick-spark{color:#e6ddff;text-shadow:0 0 16px #b7a0ff,0 0 26px #a9e7ff}
+.secret-speck{color:#c9c0ff!important;filter:drop-shadow(0 0 10px #a9e7ff)}
+.moon-goodbye{border-color:#b9a8ff66;background:#171a39ed;color:#f2eaff}
+.final-star{background:linear-gradient(90deg,transparent,#fff,#a9e7ff,#c5a8ff);box-shadow:0 0 18px #b9a8ff}
+.final-star:after{color:#fff;text-shadow:0 0 18px #a9e7ff}
+#waiting{border-color:#b9a8ff66}
+#waiting .eyebrow{color:#d9c5ff}
+footer{color:#aab3dc}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
+
+
+/* DREAMY Y2K WONDERLAND — a full change of visual personality */
+:root{color-scheme:light;--gold:#7456c8;--cream:#292044;--muted:#756b91;--violet:#8055dc;--ice:#28a9cb}
+html,body{background:#f8edff;color:#292044}
+body{
+ overflow-x:hidden;
+ background:
+  radial-gradient(ellipse at 8% 12%,#ffc5e5 0%,transparent 34%),
+  radial-gradient(ellipse at 92% 17%,#a9eaff 0%,transparent 35%),
+  radial-gradient(ellipse at 80% 88%,#d4c1ff 0%,transparent 37%),
+  radial-gradient(ellipse at 12% 90%,#fff0a9 0%,transparent 31%),
+  linear-gradient(135deg,#fff5fb 0%,#f1eaff 48%,#e8f8ff 100%);
+}
+body::before{
+ content:"";position:fixed;inset:-12%;z-index:0;pointer-events:none;opacity:.8;
+ background:
+  radial-gradient(ellipse at 22% 30%,#ff9edb55 0 9%,transparent 27%),
+  radial-gradient(ellipse at 76% 28%,#8be6f855 0 10%,transparent 29%),
+  radial-gradient(ellipse at 54% 80%,#b69aff44 0 12%,transparent 32%);
+ filter:blur(28px);animation:y2kDrift 16s ease-in-out infinite alternate;
+}
+@keyframes y2kDrift{to{transform:translate3d(3%,-2%,0) scale(1.08) rotate(5deg)}}
+#sky{opacity:.25;z-index:0}
+.star{background:#fff;box-shadow:0 0 8px #a57bdb;opacity:.9}
+.wrap{z-index:1;padding-top:max(28px,env(safe-area-inset-top));padding-bottom:max(36px,env(safe-area-inset-bottom))}
+.panel{
+ width:min(100%,540px);border:1px solid #ffffffd9;border-radius:34px;
+ background:linear-gradient(145deg,#ffffffd9,#fff9ffb8 48%,#effaffc9);
+ box-shadow:0 28px 75px #8966b52b,0 7px 24px #6d55a51a,inset 0 2px #fff;
+ backdrop-filter:blur(22px) saturate(1.35);
+}
+.eyebrow{color:#7652c7;font-weight:800;letter-spacing:.24em}
+h1{color:#35245b;text-shadow:0 2px #fff,0 8px 28px #b88be833;font-weight:700;letter-spacing:-.055em}
+.sub,.message{color:#5d5275}
+.rule{height:3px;border-radius:9px;background:linear-gradient(90deg,transparent,#ff8ecb,#8e70e8,#70d9ec,transparent)}
+.clock{gap:clamp(7px,2.5vw,15px)}
+.unit{min-width:55px;padding:13px 8px;border:1px solid #fff;border-radius:18px;background:linear-gradient(150deg,#ffffffd9,#f5eaffbb);box-shadow:0 8px 22px #9670bd22,inset 0 1px #fff}
+.num{color:#6844b5;font-weight:700;text-shadow:0 2px #fff}
+.unit small{color:#82739b;font-weight:700}
+.note,footer{color:#887b9f}
+.signature{color:#7956c5}
+button{
+ border:1px solid #ffffff;color:#fff;
+ background:linear-gradient(115deg,#ff86c7 0%,#a27be9 52%,#65cfe7 100%);
+ border-radius:18px;padding:15px 25px;font-weight:800;letter-spacing:.11em;
+ box-shadow:0 9px 0 #7a60bb35,0 14px 30px #9465c844,inset 0 2px #ffffffa8;
+ text-shadow:0 1px 4px #583b8b44;backdrop-filter:blur(8px);
+}
+button:hover{background:linear-gradient(115deg,#ff9bd2,#b091f4 52%,#7bdcf0);box-shadow:0 7px 0 #7a60bb35,0 18px 34px #9465c855,inset 0 2px #fff}
+button:active{transform:translateY(3px) scale(.98);box-shadow:0 4px 0 #7a60bb35,0 8px 18px #9465c833}
+.scene{min-height:440px}
+.scene h1{font-size:clamp(39px,10vw,66px)}
+.scene .message{font-size:17px;line-height:1.8}
+.scene button:not(.star-choice){animation:y2kButtonBob 3.8s ease-in-out infinite;box-shadow:0 9px 0 #7a60bb35,0 14px 28px #9465c833,inset 0 2px #ffffffa8}
+@keyframes y2kButtonBob{50%{transform:translateY(-3px) rotate(-.5deg)}}
+#arrival::after{content:"✿   ◌   ✧   ◌   ✿";bottom:5%;color:#a47bdc55;letter-spacing:.55em;font-size:20px}
+#arrival.fx-stars::before{background:radial-gradient(circle,#fff 0 3px,transparent 4px),radial-gradient(circle,#ff8ecb 0 4px,transparent 5px),radial-gradient(circle,#7bdcf0 0 3px,transparent 4px);background-size:65px 65px,105px 105px,85px 85px}
+#arrival.fx-soft::before{background:radial-gradient(ellipse at center,#ffb9e6aa,transparent 62%)}
+#arrival.fx-pop::before{background:radial-gradient(circle at center,#a88af2aa,transparent 48%)}
+#arrival.fx-finale::before{background:radial-gradient(ellipse at center,#fff2a9dd,transparent 62%)}
+#arrival.fx-portal::before{background:repeating-conic-gradient(from 0deg at 50% 50%,#ff9bd200 0deg,#ff9bd255 8deg,#7bdcf000 16deg);mask-image:radial-gradient(circle,black,transparent 70%)}
+#arrival.fx-glitter::before{background:radial-gradient(circle at 20% 35%,#ff8ecbaa 0 3px,transparent 5px),radial-gradient(circle at 75% 25%,#7bdcf0cc 0 3px,transparent 5px),radial-gradient(circle at 65% 75%,#a88af2cc 0 3px,transparent 5px),radial-gradient(circle at 35% 80%,#ffdb76cc 0 3px,transparent 5px)}
+.moon-charm{
+ color:#fff!important;border:1px solid #ffffff!important;
+ background:linear-gradient(145deg,#ff9dd4,#9874e9 58%,#6bcde5)!important;
+ box-shadow:0 7px 18px #8762c944,0 0 0 5px #ffffff66!important;
+ text-shadow:0 2px 8px #62428c88;
+}
+.star-sidekick{
+ background:linear-gradient(145deg,#fff,#f8dafa 50%,#d9f7ff)!important;
+ border:1px solid #fff!important;box-shadow:0 8px 25px #9e76c955,0 0 0 5px #ffffff55!important;
+}
+.sidekick-spark{color:#a26bd7;text-shadow:0 0 12px #ff9bd2}
+.secret-speck{color:#a36bd4!important;filter:drop-shadow(0 0 9px #ff9bd2)}
+.star-choice{
+ border:1px solid #fff;background:linear-gradient(145deg,#ffb7e4,#b5a0ff 58%,#9ceafa);
+ color:white;box-shadow:0 8px 24px #9871ce66, inset 0 2px #ffffffaa;
+}
+.star-choice.chosen{background:linear-gradient(145deg,#ffe28b,#ff9bd2,#9ceafa);box-shadow:0 0 36px #ff9bd2}
+.constellation line{stroke:#9c78db;stroke-width:1.6}
+.constellation circle{fill:#fff;filter:drop-shadow(0 0 7px #ff8ecb)}
+.finale-line{color:#7454b3}
+#scene5 .secret-note{
+ border:1px solid #fff;background:linear-gradient(145deg,#fffdfd,#fcecff 55%,#eafaff);
+ color:#51436b;box-shadow:0 18px 44px #9b76c933,inset 0 2px #fff;
+}
+#scene5 .secret-note::before{color:#9865c9}
+.chaos-toast{
+ border:1px solid #ffffff;background:linear-gradient(145deg,#fffdfd,#fcecff 52%,#eafaff);
+ box-shadow:0 25px 80px #654a873d,0 0 0 7px #ffffff55,inset 0 2px #fff;
+ color:#35254e;backdrop-filter:blur(20px) saturate(1.3);
+}
+.chaos-toast strong{color:#7146b3}
+.chaos-toast p{color:#635575}
+.chaos-toast button{border-radius:16px}
+.confession-card{border-color:#ffb4df!important;box-shadow:0 25px 80px #a34b9340,0 0 0 7px #fff8!important}
+.confession-card strong{color:#c34b96!important}
+.confession-card p{color:#665071!important}
+.confession-card .confession-foot{color:#a34e9a}
+.memory-moment .chaos-card{border-color:#fff!important;background:linear-gradient(145deg,#fffdfd,#f9eaff 52%,#e7faff)!important}
+.memory-moment .chaos-card strong{color:#6846ad!important}
+.memory-date{color:#a16bc7!important}
+.memory-orbit{
+ border:2px solid #fff;background:linear-gradient(145deg,#ffb9e5,#b9a5ff 55%,#9ceafa);
+ color:white;text-shadow:0 2px 10px #7650b5;box-shadow:0 10px 28px #956cc955,inset 0 2px #ffffffaa;
+}
+.moon-goodbye{border-color:#fff;background:#fff5ffed;color:#674e83;box-shadow:0 8px 24px #8863b933}
+.final-star{background:linear-gradient(90deg,transparent,#ff9bd2,#fff,#7bdcf0);box-shadow:0 0 18px #c38bea}
+.final-star:after{color:#fff;text-shadow:0 0 18px #ff8ecb}
+.envelope-note,.gift-note{border-color:#fff;background:linear-gradient(145deg,#fff,#f8eaff);color:#59466f;box-shadow:0 12px 28px #8962b522}
+.gift-box{filter:drop-shadow(0 8px 10px #a27be955)}
+#waiting .eyebrow{color:#865ac6}
+#waiting .sub{color:#655578}
+#waiting .num{color:#754cba}
+@media(max-width:390px){.panel{border-radius:26px}.unit{padding:11px 5px;min-width:50px}.scene{min-height:400px}}
+@media(prefers-reduced-motion:reduce){body::before,.scene button:not(.star-choice){animation:none!important}}
+
+
+/* ACCESSIBLE TYPE: bold, dark text without overriding layout or animation elements */
+html,body{color:#292039}
+body :is(h1,h2,h3,h4,h5,h6,p,small,label,a,li,dt,dd,blockquote,figcaption,.sub,.message,.note,.eyebrow,.signature,.finale-line,.memory-date,.confession-foot,.moon-goodbye,.waiting-text){
+  color:#302344;
+  font-weight:700;
+  opacity:1;
+}
+body :is(.muted,footer,.sub,.eyebrow,.unit small,.memory-date,.hint,.caption,.description,.secondary){
+  color:#51435f;
+  font-weight:700;
+  opacity:1;
+}
+body button{color:#292039;font-weight:800}
+body button :is(span,strong,small){color:inherit;font-weight:800}
+body :is(input,textarea,select){color:#292039;font-weight:700}
+body :is(input,textarea)::placeholder{color:#655574;opacity:1;font-weight:700}
+body :is(.chaos-toast,.chaos-toast p,.chaos-toast strong,.confession-card,.memory-moment .chaos-card){color:#292039}
+body :is(.chaos-toast p,.confession-card p,.memory-moment .chaos-card p){font-weight:700;opacity:1}
+body :is(.num,.signature,.finale-line,.eyebrow){color:#49316f;font-weight:800}
+
+
+/* TITLE CONTRAST: give every encore heading its own dark ribbon and bright lettering */
+.chaos-toast .chaos-card > strong{
+  display:block!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  padding:12px 14px!important;
+  margin:0 0 14px!important;
+  border:1px solid #b99bd4!important;
+  border-radius:14px!important;
+  background:linear-gradient(135deg,#38204f 0%,#56316f 58%,#31546a 100%)!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  font-weight:900!important;
+  text-shadow:0 1px 2px #160c22!important;
+  opacity:1!important;
+}
+/* HIGH-CONTRAST ENCORE MODALS: WAIT LANG through the final keepsake */
+.chaos-toast .chaos-card,
+.chaos-toast .chaos-card.memory-moment{
+  background:linear-gradient(145deg,#ffffff 0%,#fff4fb 55%,#effaff 100%)!important;
+  border:2px solid #8b5aa8!important;
+  box-shadow:0 18px 70px #30204466,inset 0 2px 0 #fff!important;
+}
+.chaos-toast .chaos-card strong,
+.chaos-toast .chaos-card p,
+.chaos-toast .chaos-card .confession-foot,
+.chaos-toast .chaos-card .memory-date{
+  color:#241532!important;
+  opacity:1!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+}
+.chaos-toast .chaos-card strong{
+  font-family:system-ui,sans-serif!important;
+  font-size:clamp(21px,6vw,25px)!important;
+  line-height:1.3!important;
+}
+.chaos-toast .chaos-card p{
+  font-family:system-ui,sans-serif!important;
+  font-size:15px!important;
+  line-height:1.7!important;
+}
+.chaos-toast .chaos-card .confession-foot,
+.chaos-toast .chaos-card .memory-date{color:#59316f!important}
+.chaos-toast .chaos-card button{
+  background:linear-gradient(135deg,#f6c8e4,#d9d0ff 55%,#bfeefa)!important;
+  color:#21132e!important;
+  border:2px solid #68417f!important;
+  border-radius:16px!important;
+  font:800 14px/1.45 system-ui,sans-serif!important;
+  letter-spacing:0!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  box-shadow:0 4px 0 #68417f!important;
+}
+.chaos-toast .chaos-card button:active{transform:translateY(2px);box-shadow:0 2px 0 #68417f!important}
+.chaos-toast .chaos-card .memory-orbit{color:#241532!important;font-weight:900!important}
+/* VISIT-BY-VISIT COUNTDOWN TEASER */
+.countdown-tease{
+  position:relative;
+  margin:18px auto 4px;
+  max-width:440px;
+  padding:14px 17px 13px;
+  border:1.5px solid #bd91d7;
+  border-radius:18px;
+  background:linear-gradient(135deg,#fff0fa 0%,#f1eaff 52%,#e8faff 100%);
+  box-shadow:0 9px 24px #8e6eb522,inset 0 1px 0 #fff;
+  animation:teaseFloat 3.8s ease-in-out infinite;
+}
+.countdown-tease .tease-label{
+  display:block;
+  margin-bottom:6px;
+  color:#69418a!important;
+  font-size:10px;
+  line-height:1.2;
+  font-weight:900;
+  letter-spacing:1.7px;
+}
+.countdown-tease p{
+  margin:0;
+  color:#30203f!important;
+  font-size:14px;
+  line-height:1.55;
+  font-weight:800;
+}
+@keyframes teaseFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.countdown-tease{animation:none}}
+
+
+/* COUNTDOWN EXTRAS — small, playful and mobile-friendly */
+.visit-reward{margin:10px auto 0;padding:9px 12px;max-width:440px;border-radius:14px;background:#fff7d9;border:1px solid #d9b95f;color:#35223f;font:800 12px/1.45 system-ui,sans-serif}
+.visit-reward .reward-label{display:block;font-size:9px;letter-spacing:1.5px;color:#70448a;margin-bottom:3px}
+.countdown-glitch{min-height:19px;margin:8px auto 0;color:#ffe4a8;font:800 11px/1.4 system-ui,sans-serif;letter-spacing:.03em}
+#seconds.glitch{animation:numberGlitch .42s steps(2,end)}
+@keyframes numberGlitch{0%{transform:translateX(0);text-shadow:none}25%{transform:translateX(-3px);text-shadow:3px 0 #ff9bd4,-3px 0 #8eeaff}55%{transform:translateX(3px);text-shadow:-3px 0 #ff9bd4,3px 0 #8eeaff}100%{transform:none;text-shadow:none}}
+.midnight-checklist{margin:13px auto 0;padding:11px 13px;max-width:440px;text-align:left;border:1px solid #d5b8e4;border-radius:15px;background:linear-gradient(135deg,#fff7fc,#f0f0ff);color:#30203f}
+.midnight-checklist strong{display:block;margin-bottom:7px;font:900 10px/1.3 system-ui,sans-serif;letter-spacing:1.3px;color:#69418a}
+.midnight-checklist label{display:flex;align-items:center;gap:8px;padding:4px 0;color:#30203f;font:800 11px/1.35 system-ui,sans-serif}
+.midnight-checklist input{width:15px;height:15px;accent-color:#8053a1;flex:0 0 auto}
+#waiting.countdown-final{border-color:#ffe3a0;box-shadow:0 0 0 2px #ffe3a044,0 0 55px #f7c8ff55,inset 0 1px #ffffff55;animation:midnightReady 1s ease-in-out infinite alternate}
+#waiting.countdown-final .eyebrow{color:#ffe4a8}
+#waiting.countdown-final .num{color:#fff0bd;text-shadow:0 0 18px #ffd98a}
+#waiting.countdown-final .countdown-tease{animation:teaseFloat .7s ease-in-out infinite}
+#waiting.countdown-final h1{animation:readyPulse .8s ease-in-out infinite alternate}
+@keyframes midnightReady{to{box-shadow:0 0 0 4px #ffe3a044,0 0 75px #f7c8ff88,inset 0 1px #ffffff66}}
+@keyframes readyPulse{to{text-shadow:0 0 22px #ffd98a;transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){#waiting.countdown-final,.countdown-glitch,#seconds.glitch{animation:none!important}}
+
+
+/* GLOBAL READABILITY PASS — opaque pastel surfaces with bold, dark typography. */
+:root{color-scheme:light;--gold:#72518b;--cream:#30243d;--muted:#5d526b}
+html,body{color:#30243d}
+body{background:radial-gradient(ellipse at 18% 12%,#f9dff0 0%,transparent 42%),radial-gradient(ellipse at 82% 78%,#d9f2f4 0%,transparent 43%),linear-gradient(145deg,#f6eaff,#fff3e5 55%,#e7f4ff)!important}
+.panel{background:linear-gradient(145deg,#fffdfbfa 0%,#f8f0fffa 52%,#effafffa 100%)!important;border:1px solid #b99bc9!important;box-shadow:0 22px 65px #66517b25,inset 0 1px #fff!important;backdrop-filter:blur(14px)}
+.panel h1,.scene h1{color:#352344!important;font-weight:800!important;text-shadow:none!important}
+.panel p,.panel .message,.panel .sub,.panel .wish,.panel .note,.panel .signature,.panel .adventure-prompt,.panel .adventure-progress{color:#40334f!important;font-weight:700!important;text-shadow:none!important}
+.panel .eyebrow,.panel .adventure-label,.panel .secret-sign{color:#67447d!important;font-weight:900!important}
+.panel .unit small{color:#574666!important;font-weight:800!important}
+.panel .num{color:#352344!important;font-weight:800!important}
+.panel .rule{background:linear-gradient(90deg,transparent,#9b70b5,transparent)!important}
+.panel button{background:linear-gradient(135deg,#eadcf8,#dff4f5)!important;color:#30213f!important;border:1.5px solid #9874ad!important;font-weight:900!important;text-shadow:none!important;box-shadow:0 5px 14px #6d52801c}
+.panel button:hover{background:linear-gradient(135deg,#dfc9f3,#cceef0)!important}
+.year-adventure{background:linear-gradient(145deg,#fffdfd,#f0e7fb 55%,#e5f7f7)!important;border:1.5px solid #a98abf!important;box-shadow:0 10px 25px #57416d18!important}
+.adventure-prompt,.adventure-progress{color:#3e304d!important;font-weight:800!important}
+.adventure-label{color:#65417b!important}
+.clue-button{background:#fff!important;color:#342342!important;border:1.5px solid #9c7bb0!important;font-weight:900!important}
+.clue-button span{color:#714b8b!important;font-weight:900!important}
+.clue-button.found{background:#e4d5f4!important;color:#2d203a!important}
+.clue-reveal,.fortune-reveal{background:#fffdfb!important;color:#30213f!important;border:1.5px solid #9e7eb3!important;font-weight:800!important;box-shadow:0 8px 20px #59456d18}
+.fortune-button{background:linear-gradient(120deg,#e9d8f7,#d8f2f2)!important;color:#30213f!important}
+#scene5 .secret-note{background:linear-gradient(145deg,#fffefa,#f5edfb)!important;border:1.5px solid #b295c5!important;color:#382947!important;font-weight:700!important;box-shadow:0 10px 25px #58436b18!important}
+#scene5 .secret-note::before{color:#704b89!important;font-weight:900!important}
+.chaos-toast{background:#31233eaa!important}
+.chaos-card{background:linear-gradient(145deg,#fffdfb,#f1e8fb)!important;border:1.5px solid #b295c5!important}
+.chaos-card strong,.chaos-card p{color:#342342!important;font-weight:800!important}
+.midnight{background:#31233e!important}
+.midnight p{color:#f4dffb!important}
+.midnight strong{color:#fff!important}
+#sky .star{background:#9b6db5!important;opacity:.55}
+@media(prefers-reduced-motion:reduce){.panel button{transition:none!important}}
+
+/* New Year vibe machine — one playful animated interaction, not a collectible/reveal sequence. */
+.vibe-machine{width:100%;max-width:390px;margin:22px auto 4px;padding:18px 15px 17px;border:1px solid #b8a5dc;border-radius:22px;background:linear-gradient(145deg,#fff9f0,#f0eaff 58%,#e4f7f4);box-shadow:0 12px 34px #44345b22}
+.vibe-label{font:800 10px/1.4 system-ui,sans-serif;letter-spacing:.17em;color:#38294f}
+.vibe-prompt{max-width:310px;margin:9px auto 10px;color:#38294f;font:700 13px/1.55 system-ui,sans-serif}
+.vibe-orbit{width:74px;height:74px;margin:12px auto;display:grid;place-items:center;border-radius:50%;border:2px solid #8c72b6;background:radial-gradient(circle at 35% 30%,#fff,#e5d8ff 55%,#c8f0e8);box-shadow:0 0 0 7px #fff9,0 8px 22px #4d3a6b22}
+.vibe-orbit span{font:34px/1 Georgia,serif;color:#3c2c58;text-shadow:0 2px 0 #fff}
+.vibe-orbit span.spinning{animation:vibeSpin .23s linear infinite}
+@keyframes vibeSpin{to{transform:rotate(360deg) scale(1.15)}}
+.vibe-button{margin-top:5px!important;background:linear-gradient(110deg,#d8c5ff,#c5eee4)!important;border:1px solid #8d78b5!important;color:#2e2342!important;font:800 11px/1.3 system-ui,sans-serif!important;letter-spacing:.03em!important;text-transform:none!important;padding:13px 18px!important}
+.vibe-button:disabled{opacity:.72;cursor:wait}
+.vibe-result{max-width:320px;margin:13px auto 0;padding:13px 14px;border:1px solid #a998c9;border-radius:15px;background:#fff;color:#302443;font:750 13px/1.65 system-ui,sans-serif;animation:appear .45s ease both}
+@media(max-width:360px){.vibe-machine{padding:15px 11px}.vibe-prompt,.vibe-result{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.vibe-orbit span.spinning{animation:none!important}}
+
+
+/* Since You Asked — a cheeky little gift request reveal. */
+.gift-request{width:100%;max-width:390px;margin:20px auto 4px;padding:18px 16px;border:1px solid #e8c98e66;border-radius:20px;background:linear-gradient(145deg,#fff4df14,#ffffff05);box-shadow:inset 0 1px #ffffff20,0 12px 34px #0003}
+.gift-request .gift-kicker{font:700 9px system-ui,sans-serif;letter-spacing:.2em;color:#f0d39d}
+.gift-request h2{font:italic 25px/1.15 Georgia,serif;color:#fff0d0;margin:10px 0}
+.gift-request p{font:13px/1.65 system-ui,sans-serif;color:#e2e6f0;margin:8px auto;max-width:330px}
+.gift-request .gift-fakes{display:grid;gap:7px;margin:13px 0}
+.gift-request .gift-fakes span{display:block;padding:9px 11px;border:1px solid #e8c98e35;border-radius:12px;background:#090f203f;color:#f3e8d2;font:12px/1.45 system-ui,sans-serif}
+.gift-request button{margin-top:10px;max-width:100%;white-space:normal;line-height:1.45;letter-spacing:.08em}
+.gift-request .gift-real{margin-top:14px;padding:14px 13px;border:1px solid #e8c98e77;border-radius:15px;background:linear-gradient(145deg,#e8c98e18,#ffffff08);color:#fff0d0;font:13px/1.75 system-ui,sans-serif;animation:appear .65s ease both}
+.gift-request .gift-real strong{display:block;color:#ffe2a9;margin-bottom:6px;font:italic 18px Georgia,serif}
+@media(max-width:360px){.gift-request{padding:15px 11px}.gift-request h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.gift-request .gift-real{animation:none}}
+
+/* Readability pass: high-contrast, solid gift-request panel. */
+.gift-request{
+  background:#fff7e8!important;
+  border:2px solid #d7b878!important;
+  color:#17243b!important;
+  box-shadow:0 16px 42px #0006,inset 0 1px #fff!important;
+}
+.gift-request .gift-kicker{color:#654719!important;font-weight:800!important}
+.gift-request h2{color:#17243b!important;font-weight:700!important}
+.gift-request p{color:#26344b!important;font-weight:700!important}
+.gift-request .gift-fakes span{
+  background:#ffffff!important;
+  border:1px solid #c9b58f!important;
+  color:#17243b!important;
+  font-weight:700!important;
+}
+.gift-request button{
+  background:#263a5b!important;
+  border:2px solid #17243b!important;
+  color:#ffffff!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+}
+.gift-request button:disabled{background:#40536e!important;color:#fff!important;opacity:1!important}
+.gift-request .gift-real{
+  background:#fffdf7!important;
+  border:2px solid #c9a96d!important;
+  color:#17243b!important;
+  font-weight:700!important;
+}
+.gift-request .gift-real strong{color:#513817!important;font-weight:700!important}
+.gift-request .gift-real p{color:#26344b!important;font-weight:700!important}
+
+
+/* Mimi's replies: make the final WAIT LANG sequence feel like live chat, not generic CTA buttons. */
+.chaos-toast .chaos-card{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+.chaos-toast .chaos-card button{
+  position:relative!important;
+  align-self:flex-end!important;
+  width:auto!important;
+  max-width:92%!important;
+  min-width:72%!important;
+  margin:24px 0 2px auto!important;
+  padding:13px 17px 13px 42px!important;
+  border-radius:19px 19px 5px 19px!important;
+  text-align:left!important;
+  background:linear-gradient(135deg,#f7c9e6 0%,#e2d5ff 55%,#c8f0f8 100%)!important;
+  border:1.5px solid #76508f!important;
+  color:#241532!important;
+  box-shadow:0 4px 0 #76508f,0 8px 18px #795b9630!important;
+  font:800 14px/1.45 system-ui,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.chaos-toast .chaos-card button::before{
+  content:"M";
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  width:23px;height:23px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#9b6fc1,#e89acb);
+  color:#fff;font:900 11px system-ui,sans-serif;
+  box-shadow:0 2px 7px #68417f55;
+}
+.chaos-toast .chaos-card button::after{
+  content:"";
+  position:absolute;right:-5px;bottom:5px;width:9px;height:9px;
+  background:#c8f0f8;border-right:1.5px solid #76508f;
+  transform:skewY(-35deg) rotate(8deg);
+}
+.chaos-toast .chaos-card button:active{
+  transform:translateY(2px) scale(.985)!important;
+  box-shadow:0 2px 0 #76508f!important;
+}
+.chaos-toast .chaos-card button:focus-visible{outline:3px solid #8d65b3;outline-offset:4px}
+@media(max-width:380px){
+ .chaos-toast .chaos-card button{max-width:100%!important;font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .chaos-toast .chaos-card button{transition:none!important}
+}
+
+
+
+/* Keepsake moment: a calm, photo-worthy card after the final reveal. */
+.memory-moment{width:min(90vw,430px)!important;max-height:min(86svh,760px);overflow-y:auto;padding:16px!important;background:#08091bef!important;border-color:#c7b3ff88!important;box-shadow:0 24px 90px #02030ecc,0 0 55px #a88cff33!important}
+.memory-moment .chaos-card{padding:clamp(20px,5vw,30px)!important;border-radius:24px!important;background:radial-gradient(ellipse at 50% 0%,#b7a0ff25,transparent 58%),radial-gradient(ellipse at 100% 100%,#79dff022,transparent 50%),linear-gradient(145deg,#211b43,#11172f)!important;border:1px solid #c7b3ff88!important}
+.memory-moment .chaos-card>p:not(.memory-date){color:#f2efff!important;font:14px/1.75 Georgia,serif!important}
+.memory-moment .memory-ps{margin:16px auto 0!important;padding:13px 14px;border:1px dashed #d7c6ff88;border-radius:15px;background:#ffffff0b;color:#fff0d0!important;font:italic 13px/1.7 Georgia,serif!important;animation:appear .7s ease both}
+.memory-moment .photo-hint{margin:12px auto 0!important;color:#d9caff!important;font:700 10px/1.5 system-ui,sans-serif!important;letter-spacing:.04em}
+.memory-moment .chaos-card button{margin-top:18px!important;max-width:100%;white-space:normal}
+.memory-moment.photo-ready{border-color:transparent!important;background:transparent!important;box-shadow:none!important}
+.memory-moment.photo-ready .chaos-card{box-shadow:0 22px 75px #02030eaa,0 0 55px #a88cff33!important}
+@media(max-height:700px){.memory-moment{max-height:82svh;padding:10px!important}.memory-moment .memory-orbit{width:48px;height:48px;margin-bottom:9px}.memory-moment .chaos-card{padding:17px!important}.memory-moment .chaos-card strong{font-size:21px!important}}
+@media(prefers-reduced-motion:reduce){.memory-moment .memory-ps{animation:none!important}}
+
+
+/* Screenshot-ready keepsake: true viewport centering and a polished postcard finish. */
+.memory-moment{
+ position:fixed!important;inset:0!important;left:0!important;top:0!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ max-width:none!important;max-height:none!important;min-width:0!important;
+ margin:0!important;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))!important;
+ box-sizing:border-box!important;display:grid!important;place-items:center!important;
+ transform:none!important;overflow-y:auto!important;overflow-x:hidden!important;
+ background:radial-gradient(ellipse at 50% 42%,#28345fc9 0%,#10172deF 58%,#080d1beF 100%)!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+.memory-moment .chaos-card{
+ width:min(100%,390px)!important;max-width:390px!important;max-height:calc(100dvh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+ margin:auto!important;padding:clamp(24px,6vw,34px) clamp(20px,6vw,30px)!important;
+ overflow-y:auto!important;box-sizing:border-box!important;
+ border:1px solid #e9d7a8!important;border-radius:28px!important;
+ background:radial-gradient(ellipse at 50% 0%,#fff9e6 0%,#f8edda 55%,#eee0ca 100%)!important;
+ box-shadow:0 24px 85px #02040dbb,0 0 0 6px #f4dfad18,0 0 45px #d8c18b33!important;
+}
+.memory-moment .chaos-card .memory-orbit{
+ width:54px;height:54px;margin:0 auto 16px;display:grid;place-items:center;
+ border:1px solid #b99a61;border-radius:50%;background:radial-gradient(circle,#fffefa,#ead8b5);
+ color:#8b6b39;font:30px Georgia,serif;box-shadow:0 0 0 6px #c7a66c18,0 8px 22px #987b4a22;
+}
+.memory-moment .chaos-card strong{
+ color:#26314a!important;font:700 clamp(23px,6vw,29px)/1.2 Georgia,serif!important;
+ letter-spacing:-.025em!important;margin:0 auto 12px!important;
+}
+.memory-moment .chaos-card .memory-date{
+ color:#967543!important;font:700 11px/1.4 system-ui,sans-serif!important;letter-spacing:.22em!important;margin:0 auto 18px!important;
+}
+.memory-moment .chaos-card>p:not(.memory-date){
+ color:#344057!important;font:600 14px/1.75 Georgia,serif!important;
+}
+.memory-moment .chaos-card .memory-ps{
+ margin:18px auto 0!important;padding:14px 15px!important;
+ border:1px dashed #b99a61!important;border-radius:16px!important;
+ background:#fffaf0!important;color:#57462e!important;font:italic 600 13px/1.7 Georgia,serif!important;
+}
+.memory-moment .chaos-card .photo-hint{
+ margin:15px auto 0!important;color:#80663e!important;font:800 10px/1.55 system-ui,sans-serif!important;letter-spacing:.07em!important;
+}
+.memory-moment .chaos-card button{
+ margin:20px auto 0!important;border:1px solid #26314a!important;
+ background:#26314a!important;color:#fff8e9!important;
+ font:800 11px/1.5 system-ui,sans-serif!important;letter-spacing:.08em!important;
+}
+@media(max-height:700px){
+ .memory-moment .chaos-card{padding:19px 18px!important}
+ .memory-moment .chaos-card .memory-orbit{width:42px;height:42px;margin-bottom:10px}
+ .memory-moment .chaos-card strong{font-size:22px!important}
+ .memory-moment .chaos-card>p:not(.memory-date){font-size:12px!important;line-height:1.55!important}
+ .memory-moment .chaos-card .memory-ps{margin-top:12px!important;padding:10px!important;font-size:11px!important}
+ .memory-moment .chaos-card .photo-hint{margin-top:10px!important}
+ .memory-moment .chaos-card button{margin-top:13px!important}
+}
+
+
+/* AURORA GLASS — a fresh visual identity, separate from the old pastel and gold-star looks. */
+:root{
+ color-scheme:dark;
+ --gold:#b9c7ff;--cream:#f7f5ff;--muted:#c2c6e8;
+ --aurora-ink:#100d27;--aurora-lilac:#b6a0ff;--aurora-ice:#8ce8ff;--aurora-pink:#f1a8e8;
+}
+html,body{background:#100d27!important;color:#f7f5ff!important}
+body{
+ background:
+  radial-gradient(ellipse at 12% 18%,#563c9a99 0,transparent 42%),
+  radial-gradient(ellipse at 88% 28%,#146d91a8 0,transparent 40%),
+  radial-gradient(ellipse at 50% 100%,#673c8c88 0,transparent 48%),
+  linear-gradient(145deg,#100d27 0%,#17183d 48%,#10152f 100%)!important;
+}
+body::before{
+ content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;
+ background:
+  conic-gradient(from 205deg at 35% 42%,transparent 0 18%,#9a79ff19 25%,#75e8ff20 32%,transparent 43% 65%,#e7a2f01a 73%,transparent 82%);
+ filter:blur(48px);animation:auroraDrift 22s ease-in-out infinite alternate;
+}
+@keyframes auroraDrift{from{transform:translate3d(-3%,1%,0) rotate(-7deg) scale(.96)}to{transform:translate3d(4%,-2%,0) rotate(8deg) scale(1.08)}}
+#sky{opacity:.32;mix-blend-mode:screen}
+#sky .star{background:#d9f8ff;box-shadow:0 0 8px #a9eaff}
+.wrap{z-index:1}
+.panel{
+ border:1px solid #c5caff55!important;border-radius:30px!important;
+ background:linear-gradient(135deg,#ffffff1c,#b5baff0a 55%,#82e7ff0b)!important;
+ box-shadow:0 28px 90px #05051699,inset 0 1px #ffffff35,0 0 55px #8b7aff18!important;
+ backdrop-filter:blur(22px) saturate(145%)!important;
+}
+.eyebrow,.signature,.scene .next-scene::after{color:#b9caff!important}
+h1,.scene h1{color:#fffaff!important;text-shadow:0 5px 35px #b5a2ff35}
+.sub,.message,.wish,.adventure-prompt{color:#e4e6ff!important}
+.note,.unit small,.surprise-caption,.adventure-progress{color:#c1c9ec!important}
+.rule{background:linear-gradient(90deg,transparent,#9feaff,#b9a5ff,transparent)!important}
+.num{color:#f6f7ff!important;text-shadow:0 0 24px #8ce8ff35}
+button{
+ border:1px solid #a9dfffaa!important;color:#fff!important;
+ background:linear-gradient(115deg,#7770d966,#4ab6d344 58%,#c17ddc33)!important;
+ box-shadow:0 8px 28px #08071f66,inset 0 1px #ffffff45!important;
+ backdrop-filter:blur(12px);transition:transform .25s,filter .25s,box-shadow .25s!important;
+}
+button:hover{filter:brightness(1.18);box-shadow:0 10px 32px #7e8cff35,inset 0 1px #ffffff55!important}
+.scene button:not(.star-choice){animation:auroraButton 3.5s ease-in-out infinite!important}
+@keyframes auroraButton{50%{box-shadow:0 0 28px 3px #8ce8ff25,inset 0 1px #ffffff55}}
+.scene{isolation:isolate}
+.scene::before{
+ content:"";position:absolute;z-index:-1;inset:8% -4%;border-radius:36px;
+ background:linear-gradient(135deg,#ffffff0a,#a8a2ff0a 48%,#72eaff0a);
+ border:1px solid #c7caff1c;filter:blur(.1px);pointer-events:none;
+}
+.midnight{background:radial-gradient(ellipse at 50% 45%,#34306a,#15132f 56%,#09091b)!important}
+.midnight p{color:#b9caff!important}
+.midnight strong{color:#f6f4ff!important}
+.moon-charm{
+ color:#d9d4ff!important;border-color:#a9caff88!important;
+ background:linear-gradient(145deg,#5e57a9ee,#182b54ed)!important;
+ box-shadow:0 6px 28px #08071f88,0 0 26px #a58aff55!important;
+}
+.moon-goodbye,.chaos-toast{
+ border-color:#a9caff88!important;
+ background:linear-gradient(145deg,#292553f5,#142d4af5)!important;
+ color:#fbfaff!important;box-shadow:0 20px 70px #050516bb,0 0 34px #8d83ff20!important;
+}
+.chaos-toast p{color:#e2e8ff!important}
+.secret-speck{color:#a9efff!important;filter:drop-shadow(0 0 10px #8ce8ff)!important}
+.star-sidekick{background:linear-gradient(145deg,#4b4389ee,#163e5aee)!important;box-shadow:0 0 25px #8ce8ff44!important}
+.sidekick-spark{color:#d9f8ff!important;text-shadow:0 0 16px #8ce8ff!important}
+.star-choice{
+ border-color:#a9dfffaa!important;background:linear-gradient(145deg,#7770d944,#4ab6d322)!important;
+ color:#f5f4ff!important;box-shadow:0 0 22px #8ce8ff22!important;
+}
+.star-choice.chosen{background:#9b8bff55!important;box-shadow:0 0 32px #8ce8ff88!important}
+.constellation line{stroke:#a9eaff!important}
+.constellation circle{fill:#e4fbff!important;filter:drop-shadow(0 0 7px #8ce8ff)!important}
+.final-star{filter:hue-rotate(35deg)}
+#scene7 .secret-note,.envelope-note,.gift-note,.clue-reveal,.fortune-reveal,.year-adventure{
+ border-color:#a9caff66!important;
+ background:linear-gradient(135deg,#ffffff18,#9a8dff0c 55%,#72eaff0c)!important;
+ color:#f5f4ff!important;box-shadow:inset 0 1px #ffffff35,0 18px 55px #05051655!important;
+ backdrop-filter:blur(18px) saturate(135%)!important;
+}
+#scene7 .secret-note::before{color:#a9eaff!important}
+.clue-button{border-color:#a9caff88!important;background:#ffffff12!important;color:#fff!important}
+.clue-button span{color:#a9eaff!important}
+.fortune-button{border-color:#d1b4ff!important;background:linear-gradient(120deg,#7b69d988,#369bb588)!important}
+.envelope{border-color:#a9dfff!important;background:#8b83ff33!important;color:#f5f4ff!important}
+.gift-box{filter:drop-shadow(0 0 16px #a58aff66)}
+#arrival::after{color:#a9dfff55!important}
+.shooting-star{background:linear-gradient(90deg,transparent,#dffaff,#bba8ff)!important;box-shadow:0 0 12px #8ce8ff!important}
+.shooting-star::after{background:#fff!important;box-shadow:0 0 14px 4px #8ce8ff!important}
+.tap-spark{color:#c9f7ff!important;text-shadow:0 0 14px #8ce8ff!important}
+footer{color:#b3bbdf!important}
+@media(max-width:520px){
+ .panel{border-radius:25px!important;padding:clamp(24px,7vw,38px) clamp(17px,5vw,27px)!important}
+ .scene::before{inset:5% -2%}
+}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
+
+
+/* READABILITY PASS — enforce accessible contrast across every scene and reveal. */
+#waiting,#arrival,.panel,.scene,.chaos-toast,.moon-goodbye{
+ color:#f7f7ff!important;
+}
+#waiting,.panel{
+ background:linear-gradient(145deg,rgba(25,24,62,.97),rgba(13,29,53,.97))!important;
+ border-color:#b9dfff88!important;
+ box-shadow:0 24px 80px #030515bb,inset 0 1px #ffffff35,0 0 35px #8ce8ff18!important;
+}
+#arrival .scene::before{
+ background:linear-gradient(145deg,rgba(30,29,75,.94),rgba(15,38,61,.94))!important;
+ border:1px solid #b9dfff55!important;
+ box-shadow:0 16px 45px #03051566,inset 0 1px #ffffff22!important;
+}
+#waiting :is(h1,p,span,strong,label,small,div),
+#arrival .scene :is(h1,p,span,strong,label,small),
+.chaos-toast :is(strong,p,span,div),
+.moon-goodbye{
+ text-shadow:0 1px 2px #05081766;
+}
+#waiting h1,#arrival h1,.scene h1{color:#ffffff!important}
+#waiting .sub,#arrival .sub,.scene .sub,
+#arrival .message,.scene .message,
+#arrival .finale-line,.scene .finale-line,
+#arrival .wish,.scene .wish{color:#f0f2ff!important}
+#waiting .eyebrow,#arrival .eyebrow,.scene .eyebrow,
+.signature,.adventure-label{color:#c8d9ff!important}
+#waiting .note,#waiting .unit small,#waiting .countdown-tease,
+#waiting .visit-reward,#waiting .countdown-glitch,
+#waiting .midnight-checklist,#waiting .midnight-checklist label,
+.surprise-caption,.adventure-progress,footer{color:#e0e6ff!important}
+#waiting .countdown-tease,#waiting .visit-reward,
+#waiting .countdown-glitch,#waiting .midnight-checklist,
+.year-adventure,.secret-note,.envelope-note,.gift-note,
+.clue-reveal,.fortune-reveal,.vibe-result,.vanish-message{
+ background:rgba(9,16,42,.94)!important;
+ color:#f7f7ff!important;
+ border:1px solid #a9dfff88!important;
+ box-shadow:0 12px 34px #03051577,inset 0 1px #ffffff22!important;
+}
+#waiting .countdown-tease :is(span,p),
+#waiting .visit-reward :is(span,p),
+#waiting .countdown-glitch,
+#waiting .midnight-checklist :is(strong,label){
+ color:#f1f3ff!important;
+}
+#waiting input[type="checkbox"]{accent-color:#9ceaff}
+#waiting .num{color:#ffffff!important}
+button,.clue-button,.fortune-button,.star-choice,.envelope,.gift-box{
+ color:#ffffff!important;
+ text-shadow:0 1px 3px #08091f99!important;
+}
+button:disabled{color:#e7eaff!important;opacity:.88}
+#scene7 .secret-note,.envelope-note,.gift-note,
+.clue-reveal,.fortune-reveal,.year-adventure{
+ color:#f7f7ff!important;
+}
+#scene7 .secret-note :is(p,span,strong),
+.envelope-note,.gift-note,.clue-reveal,.fortune-reveal,
+.year-adventure :is(p,span,strong,div){color:#f4f5ff!important}
+.chaos-toast{
+ background:linear-gradient(145deg,rgba(28,25,75,.99),rgba(10,31,54,.99))!important;
+ border:1px solid #b9dfffaa!important;
+}
+.chaos-toast p,.chaos-toast strong{color:#ffffff!important}
+.moon-goodbye{background:#101d3a!important;color:#ffffff!important}
+.midnight{background:radial-gradient(ellipse at 50% 45%,#34306a,#15132f 56%,#09091b)!important}
+.midnight p,.midnight strong{color:#ffffff!important}
+::selection{background:#8ce8ff66;color:#ffffff}
+:focus-visible{outline:2px solid #b9efff!important;outline-offset:3px}
+
+
+/* MIDNIGHT PRISM — NEW YEAR EDITION
+   One cohesive palette: ink-plum, sapphire, rose light and champagne-white.
+   Contrast is deliberately enforced on every text-bearing surface. */
+:root{
+ color-scheme:dark;
+ --np-ink:#090b20;--np-plum:#211337;--np-blue:#173b68;
+ --np-rose:#f3a8c6;--np-ice:#9beaff;--np-champagne:#ffe5b5;
+ --np-white:#fffaff;--np-soft:#e9e9ff;
+}
+html,body{min-height:100%;background:var(--np-ink)!important;color:var(--np-white)!important}
+body{
+ background:
+  radial-gradient(ellipse at 8% 12%,#75365e99 0,transparent 34%),
+  radial-gradient(ellipse at 91% 17%,#145b8d99 0,transparent 37%),
+  radial-gradient(ellipse at 50% 105%,#49306f99 0,transparent 45%),
+  linear-gradient(145deg,#090b20 0%,#17112f 48%,#091b32 100%)!important;
+}
+body::before{
+ content:"";position:fixed;inset:-18%;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 22% 40%,#f3a8c61c,transparent 35%),
+  radial-gradient(ellipse at 72% 34%,#78dfff20,transparent 38%),
+  conic-gradient(from 220deg at 50% 50%,transparent 0 25%,#f7c98b12 31%,transparent 38% 62%,#a78bfa18 70%,transparent 78%);
+ filter:blur(38px);animation:prismDrift 24s ease-in-out infinite alternate;
+}
+@keyframes prismDrift{from{transform:translate3d(-2%,1%,0) rotate(-5deg) scale(.96)}to{transform:translate3d(3%,-2%,0) rotate(6deg) scale(1.06)}}
+#sky{opacity:.23;mix-blend-mode:screen}
+#sky .star{background:#fff1d7;box-shadow:0 0 9px #f3a8c6}
+.wrap{position:relative;z-index:1}
+.panel,#waiting,#arrival{
+ background:linear-gradient(145deg,rgba(31,23,57,.97),rgba(11,28,52,.97))!important;
+ border:1px solid #d9c5ff66!important;border-radius:30px!important;
+ box-shadow:0 28px 90px #02040fbf,inset 0 1px #ffffff35,0 0 48px #9b8aff16!important;
+ backdrop-filter:blur(20px) saturate(125%)!important;
+}
+#arrival .scene{isolation:isolate}
+#arrival .scene::before{
+ inset:5% -3%!important;border-radius:27px!important;
+ background:linear-gradient(145deg,rgba(42,28,68,.98),rgba(12,35,59,.98))!important;
+ border:1px solid #b9d9ff55!important;
+ box-shadow:0 18px 50px #02040f66,inset 0 1px #ffffff25!important;
+}
+#waiting *,#arrival .scene *,#midnight *,
+.chaos-toast *, .moon-goodbye{
+ color:var(--np-white)!important;
+}
+#waiting h1,#arrival .scene h1{color:#fffaff!important;text-shadow:0 4px 28px #f3a8c633!important}
+#waiting .sub,#arrival .scene .sub,
+#arrival .scene .message,#arrival .scene .wish,
+#arrival .scene .finale-line{color:#f1efff!important}
+#waiting .eyebrow,#arrival .scene .eyebrow,
+#waiting .reward-label,#waiting .tease-label,
+#arrival .scene .signature{color:var(--np-champagne)!important}
+#waiting .note,#waiting .unit small,
+#waiting .countdown-tease,#waiting .visit-reward,
+#waiting .countdown-glitch,#waiting .midnight-checklist,
+#waiting .midnight-checklist label{color:#e9edff!important}
+#waiting .num{color:#ffffff!important;text-shadow:0 0 22px #9beaff55!important}
+.rule{background:linear-gradient(90deg,transparent,#f3a8c6,#9beaff,#ffe5b5,transparent)!important}
+button,.clue-button,.fortune-button,.star-choice,.envelope,.gift-box{
+ color:#fffaff!important;
+ background:linear-gradient(115deg,#56366f,#24527a 58%,#713b67)!important;
+ border:1px solid #d5c8ffbb!important;
+ box-shadow:0 8px 28px #02040f88,inset 0 1px #ffffff44,0 0 18px #9beaff16!important;
+ text-shadow:0 1px 3px #08091f99!important;
+}
+button:hover{filter:brightness(1.17)!important;box-shadow:0 10px 32px #9beaff35,inset 0 1px #ffffff66!important}
+button:disabled{color:#e9e9f8!important;opacity:.9}
+.scene button:not(.star-choice){animation:prismButton 3.4s ease-in-out infinite!important}
+@keyframes prismButton{50%{box-shadow:0 0 26px 2px #f3a8c633,inset 0 1px #ffffff55!important}}
+/* All in-flow cards, prompts, notes and interactive reveals use a readable solid glass. */
+#waiting .countdown-tease,#waiting .visit-reward,
+#waiting .countdown-glitch,#waiting .midnight-checklist,
+.year-adventure,.secret-note,.envelope-note,.gift-note,
+.clue-reveal,.fortune-reveal,.vibe-result,.vanish-message,
+.orbit-wrap,.vibe-machine,.gift-request,.gift-real,.gift-fakes{
+ background:linear-gradient(145deg,rgba(12,19,45,.98),rgba(25,24,58,.98))!important;
+ border:1px solid #b9d9ff88!important;border-radius:18px!important;
+ color:#fffaff!important;
+ box-shadow:0 14px 38px #02040f88,inset 0 1px #ffffff22!important;
+ backdrop-filter:blur(16px)!important;
+}
+#waiting .countdown-tease *,#waiting .visit-reward *,
+#waiting .countdown-glitch *,#waiting .midnight-checklist *,
+.year-adventure *, .secret-note *, .envelope-note *,
+.gift-note *, .clue-reveal *, .fortune-reveal *,
+.vibe-result *, .vanish-message *, .orbit-wrap *,
+.vibe-machine *, .gift-request *, .gift-real *, .gift-fakes *{
+ color:#f7f5ff!important;
+}
+#waiting .midnight-checklist input{accent-color:#f3a8c6}
+.adventure-label,.clue-button span{color:var(--np-champagne)!important}
+#scene7 .secret-note::before{color:var(--np-ice)!important}
+.chaos-toast{
+ background:linear-gradient(145deg,rgba(37,23,64,.99),rgba(10,35,59,.99))!important;
+ border:1px solid #e3c8ffbb!important;border-radius:24px!important;
+ box-shadow:0 24px 85px #02040fdd,0 0 35px #f3a8c622!important;
+}
+.chaos-toast p{color:#f3f1ff!important}
+.midnight{background:radial-gradient(ellipse at 50% 45%,#49305f,#15142f 58%,#080b1d)!important}
+.midnight p{color:var(--np-champagne)!important}
+.midnight strong{color:#fffaff!important}
+.moon-charm{
+ color:#fff0d4!important;border-color:#f3c9ddaa!important;
+ background:linear-gradient(145deg,#57375f,#173b61)!important;
+ box-shadow:0 6px 28px #02040f99,0 0 25px #f3a8c644!important;
+}
+.moon-goodbye{background:#111b3af5!important;border:1px solid #e0c9ff99!important;color:#fffaff!important}
+.secret-speck{color:#ffe5b5!important;filter:drop-shadow(0 0 10px #f3a8c6)!important}
+.star-sidekick{background:linear-gradient(145deg,#56366f,#17466a)!important;border:1px solid #b9d9ff88!important}
+.sidekick-spark{color:#fff0d4!important;text-shadow:0 0 16px #f3a8c6!important}
+.star-choice{border-color:#d5c8ff!important;background:linear-gradient(145deg,#56366f,#24527a)!important;color:#fff!important}
+.star-choice.chosen{background:#794d86!important;box-shadow:0 0 32px #f3a8c688!important}
+.constellation line{stroke:#f3c9dd!important}
+.constellation circle{fill:#fff1d7!important;filter:drop-shadow(0 0 7px #f3a8c6)!important}
+.envelope{background:linear-gradient(145deg,#704766,#274f75)!important}
+.gift-box{filter:drop-shadow(0 0 16px #f3a8c666)}
+#arrival::after{color:#f3c9dd88!important}
+.shooting-star{background:linear-gradient(90deg,transparent,#fff1d7,#f3a8c6)!important;box-shadow:0 0 12px #f3a8c6!important}
+.shooting-star::after{background:#fff!important;box-shadow:0 0 14px 4px #f3a8c6!important}
+.tap-spark{color:#fff1d7!important;text-shadow:0 0 14px #f3a8c6!important}
+footer{color:#d6d9f2!important}
+::selection{background:#f3a8c677;color:#fff!important}
+:focus-visible{outline:2px solid #ffe5b5!important;outline-offset:3px}
+@media(max-width:520px){
+ .panel{border-radius:25px!important;padding:clamp(24px,7vw,38px) clamp(17px,5vw,27px)!important}
+ #arrival .scene::before{inset:3% -1%!important}
+}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
+
+
+/* FINAL CONTRAST SWEEP — cover every existing and dynamically-created element. */
+#waiting *, #arrival *, body > .chaos-toast, body > .chaos-toast *,
+body > .moon-goodbye, body > .moon-goodbye * {
+  color:#fffaff !important;
+}
+#waiting .eyebrow, #arrival .eyebrow,
+#waiting .reward-label, #waiting .tease-label,
+#arrival .signature, #arrival .adventure-label,
+#arrival .clue-button span {
+  color:#ffe5b5 !important;
+}
+#waiting .note, #waiting .unit small, #waiting footer,
+#arrival .surprise-caption, #arrival .adventure-progress,
+#arrival .vibe-label, #arrival .vibe-prompt,
+#arrival .photo-hint, #arrival .confession-foot,
+#arrival .memory-date, #arrival .memory-ps {
+  color:#f0edff !important;
+}
+/* Any button, including hidden-reveal and dynamically injected buttons. */
+#waiting button, #arrival button, body > .chaos-toast button,
+body > .chaos-toast .chaos-card button {
+  color:#ffffff !important;
+  background:linear-gradient(120deg,#35234f 0%,#17466b 58%,#542d50 100%) !important;
+  border:1px solid #d8caff !important;
+  text-shadow:0 1px 2px #050817 !important;
+  box-shadow:0 7px 22px #02040fb0,inset 0 1px #ffffff45 !important;
+}
+#waiting button:disabled, #arrival button:disabled,
+body > .chaos-toast button:disabled {
+  color:#f2efff !important;
+  background:linear-gradient(120deg,#29213d,#18344d) !important;
+  opacity:1 !important;
+}
+/* Ensure small cards/reveals never fall back to translucent, low-contrast fills. */
+#arrival .vibe-machine, #arrival .gift-request,
+#arrival .gift-fakes, #arrival .gift-real,
+#arrival .orbit-wrap, #arrival .year-adventure,
+#arrival .clue-reveal, #arrival .fortune-reveal,
+#arrival .envelope-note, #arrival .gift-note,
+#arrival .secret-note, #arrival .vibe-result,
+#arrival .vanish-message, #waiting .countdown-tease,
+#waiting .visit-reward, #waiting .countdown-glitch,
+#waiting .midnight-checklist {
+  background:linear-gradient(145deg,rgba(9,14,34,.99),rgba(22,26,57,.99)) !important;
+  border-color:#bfcaff !important;
+  color:#fffaff !important;
+}
+#arrival .gift-fakes span, #arrival .gift-real *,
+#arrival .vibe-machine *, #arrival .orbit-wrap *,
+#arrival .year-adventure *, #arrival .secret-note *,
+#arrival .clue-reveal *, #arrival .fortune-reveal *,
+#arrival .envelope-note *, #arrival .gift-note *,
+#arrival .vibe-result *, #waiting .midnight-checklist * {
+  color:#fffaff !important;
+}
+#arrival .gift-fakes span {display:block}
+#arrival .gift-fakes span + span {margin-top:7px}
+
+
+/* FIX: the fake gift wishlist chips need dark ink on their light paper surfaces. */
+#arrival .gift-request .gift-fakes span {
+  color:#17243b !important;
+  background:#fffaf0 !important;
+  border:1px solid #c9b58f !important;
+  font-weight:800 !important;
+  text-shadow:none !important;
+  box-shadow:0 3px 10px #02040f22 !important;
+}
+#arrival .gift-request .gift-fakes span * {color:#17243b !important;}
+
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main class="wrap">
+<section class="panel" id="waiting" aria-live="polite">
+<div class="eyebrow">A little something for Mimi</div>
+<h1>Meet Me at<br>the First Second.</h1>
+<p class="sub">Somewhere between the last second of this year and the first of the next, there's a little surprise with your name on it.</p>
+<div class="rule"></div>
+<div class="eyebrow">Until 2027 begins</div>
+<div class="clock" id="clock">
+<div class="unit"><span class="num" id="days">00</span><small>Days</small></div>
+<div class="unit"><span class="num" id="hours">00</span><small>Hours</small></div>
+<div class="unit"><span class="num" id="minutes">00</span><small>Minutes</small></div>
+<div class="unit"><span class="num" id="seconds">00</span><small>Seconds</small></div>
+</div>
+<p class="note" id="status">JANUARY 1, 2027 · 12:00 AM · PHILIPPINE TIME</p>
+<div class="countdown-tease" aria-live="polite">
+  <span class="tease-label">PSST… A LITTLE UPDATE</span>
+  <p id="countdownTease">May sasabihin sana ako… pero hindi pa. Hehe. 👀</p>
+</div>
+<div class="visit-reward" aria-live="polite"><span class="reward-label">TODAY'S VERY IMPORTANT ACHIEVEMENT</span><span id="visitReward">Certified Midnight Detective 👀</span></div>
+<p class="countdown-glitch" id="countdownGlitch" aria-live="polite">The countdown is behaving. For now. 😇</p>
+<div class="midnight-checklist" id="midnightChecklist">
+<strong>MIDNIGHT PREPARATION CHECKLIST</strong>
+<label><input type="checkbox" data-check="comfy"> Get comfy.</label>
+<label><input type="checkbox" data-check="smile"> Prepare your biggest smile.</label>
+<label><input type="checkbox" data-check="peek"> Stop trying to peek. 🤨</label>
+<label><input type="checkbox" data-check="ready"> Be ready for 2027!</label>
+</div>
+
+<div class="rule"></div>
+<p class="sub" style="font-size:13px">No need to rush. Just come back when the new year arrives. ✦</p>
+</section>
+<section class="panel hidden" id="arrival">
+<div class="scene active" id="scene0">
+  <div class="eyebrow">12:00 AM · A NEW YEAR BEGINS</div>
+  <h1 class="reveal">Hello,<br>2027.</h1>
+  <p class="sub reveal">Okay, you made it. Happy New Year, Mimi! ✨</p>
+  <div class="rule"></div>
+  <p class="message reveal">New year na naman. I hope this one brings you more reasons to smile, more little wins to celebrate, and plenty of moments that make ordinary days feel a bit less ordinary.</p>
+  <p class="sub" style="margin-top:22px">And because a new year deserves at least one tiny plot twist…</p>
+  <div class="universe-gate" aria-hidden="true"><span class="gate-orbit"></span><span class="gate-core">2027</span><span class="gate-spark">✦</span></div><button class="next-scene" data-next="1">Step into 2027</button>
+</div>
+<div class="scene" id="scene1">
+  <div class="eyebrow">A LITTLE NOTE, JUST BECAUSE</div>
+  <h1>Just a<br>reminder.</h1>
+  <div class="rule"></div>
+  <p class="message">Thank you for being part of a few of my days. I hope life is a little kinder to you this year. Take care of yourself, enjoy the little things, and don't forget to have fun along the way.</p>
+  <p class="sub" style="margin-top:18px">No pressure, no grand speech — just wishing you a really good 2027. 🌙</p>
+  <div class="orbit-wrap"><button id="orbitButton" class="orbit-button" aria-label="Activate a little orbit">✧</button><span class="surprise-caption">Psst… may little signal from your new universe.</span><p id="orbitNote" class="envelope-note hidden">Signal received! ✨ Sana may random happy moments ka this year — yung tipong mapapangiti ka na lang bigla. Hehe.</p></div>
+  <button class="next-scene" data-next="2">There's one more thing</button>
+</div>
+<div class="scene" id="scene2">
+  <div class="eyebrow">A SMALL SECRET</div>
+  <h1>One little<br>reminder.</h1>
+  <div class="rule"></div>
+  <p class="message">You deserve good things, even on the most ordinary days. Don't forget that, okay? ✨</p>
+  <p class="sub" style="margin-top:18px">And now, one tiny tradition for the year ahead.</p>
+  <button id="vanishTrigger" class="vanish-trigger" type="button">Wait… did a little message just disappear?</button>
+  <button id="vanishReveal" class="vanish-reveal hidden" type="button">Read it anyway ✨</button>
+  <p id="vanishKept" class="gift-note hidden">Tiny reminder before we move on: you don't have to have everything figured out to make this year meaningful. One little step at a time, okay? 🌙</p>
+  <button class="next-scene" data-next="3">Now, let's check your 2027 vibe 🔮</button>
+</div>
+<div class="scene" id="scene3">
+  <div class="eyebrow">THE OFFICIAL 2027 VIBE CHECK</div>
+  <h1>Let's read<br>the year. 🔮</h1>
+  <div class="vibe-machine" id="vibeMachine">
+    <div class="vibe-label">THE OFFICIAL 2027 VIBE CHECK</div>
+    <p class="vibe-prompt">Let's consult the highly questionable New Year science. Ready? 😂</p>
+    <div class="vibe-orbit" aria-hidden="true"><span id="vibeOrb">✦</span></div>
+    <button class="vibe-button" id="vibeButton" type="button">Check Mimi's 2027 vibe ✨</button>
+    <p class="vibe-result hidden" id="vibeResult" aria-live="polite"></p>
+  </div>
+  <button class="next-scene" data-next="4">Okay, what's my gift? 👀</button>
+</div>
+<div class="scene" id="scene4">
+  <div class="eyebrow">SINCE YOU ASKED… 👀</div>
+  <h1>My very important<br>gift request.</h1>
+  <div class="gift-request" id="giftRequest">
+      <p>Remember when you asked me what gift I want? Well… pinag-isipan ko talaga. HAHAHA. 😂</p>
+    <div class="gift-fakes" aria-label="A few definitely serious gift options">
+      <span>🍟 A lifetime supply of snacks. Non-negotiable.</span>
+      <span>😂 Unlimited kulit privileges. No refunds.</span>
+      <span>🎟️ One VIP pass to annoy you occasionally.</span>
+      <span>👀 A little more of your time… ay, wait.</span>
+    </div>
+    <button type="button" id="giftRequestReveal">REVEAL HER VERY IMPORTANT GIFT REQUEST ✨</button>
+    <div class="gift-real hidden" id="giftRequestReal" aria-live="polite">
+      <strong>Okay, here's my actual answer. 🤍</strong>
+      Honestly, I don't think it's something you can wrap or put in a box. I'd rather have more chances to know you, hear your random stories, share silly moments, and make little memories with you. Nothing grand naman. Just more little moments, whenever life allows.
+      <p>So ayun. That's my gift request. You can start granting it by telling me one random thing about yourself that I don't know yet. HAHAHA. No pressure, Mimi. 😌</p>
+    </div>
+  </div>
+  <button class="next-scene" data-next="5">Now, let's make a wish</button>
+</div>
+<div class="scene" id="scene5">
+  <div class="eyebrow">YOUR FIRST WISH OF 2027</div>
+  <h1>Pick a<br>little star.</h1>
+  <p class="sub">Tap the star and make a wish for your year ahead.</p>
+  <button id="makeStar" class="star-choice" aria-label="Make a wish on your star">✦</button>
+  <p id="wish" class="wish" aria-live="polite">Your little wish starts here.</p>
+  <div id="constellation" class="constellation hidden" aria-label="A constellation made from your star">
+    <svg viewBox="0 0 300 150" role="img" aria-label="Five glowing stars joined together in the night sky">
+      <line x1="35" y1="95" x2="91" y2="45"/><line x1="91" y1="45" x2="151" y2="77"/><line x1="151" y1="77" x2="211" y2="35"/><line x1="211" y1="35" x2="265" y2="91"/>
+      <circle cx="35" cy="95" r="3"/><circle cx="91" cy="45" r="4"/><circle cx="151" cy="77" r="5"/><circle cx="211" cy="35" r="4"/><circle cx="265" cy="91" r="3"/>
+    </svg>
+    <p id="finaleLine" class="finale-line hidden">One little star for your year ahead. Make it a good one, Mimi. Happy 2027. ✨</p>
+    <div id="giftWrap" class="orbit-wrap hidden"><button id="giftBox" class="orbit-button" aria-label="Send your constellation a little spark">✧</button><span class="surprise-caption">One last spark for your constellation.</span><p id="giftNote" class="gift-note hidden">A little reminder to keep a pocketful of wonder wherever 2027 takes you. ✨</p></div>
+    <button id="finish" class="hidden">One last look</button>
+  </div>
+</div>
+<div class="scene" id="scene6">
+  <div class="eyebrow">A LITTLE LIGHT FOR THE YEAR AHEAD</div>
+  <h1>Keep<br>shining.</h1>
+  <div class="rule"></div>
+  <p class="finale-line">Here's to more little wins, unexpected happy moments, and a kinder 2027. Happy New Year, Mimi. ✨</p>
+  <div class="signature">Made for the first second · 2027</div>
+  <button id="secretDoor" class="secret-trigger hidden">Psst… one last thing</button>
+</div>
+<div class="scene" id="scene7">
+  <div class="eyebrow">OKAY, NOW THIS IS THE LAST ONE</div>
+  <h1>One more<br>little note.</h1>
+  <div class="rule"></div>
+  <p class="secret-note">Akala mo tapos na, hehe. One last thing lang: I'm really looking forward to getting to know you more this 2027. Sana mas marami pa tayong kwentuhan, random updates, kulit moments, and little stories to share — kahit simpleng kamustahan lang or usapang kung anu-ano. I hope we get to discover more things about each other, one conversation at a time, and make more little memories along the way. No pressure or expectations naman; I'm just glad our paths crossed, and I'm looking forward to whatever nice moments this year brings. For you, I genuinely wish a year full of good surprises, peaceful days, new opportunities, and reasons to be proud of yourself. Sana matupad yung mga plans and wishes mo, and when things get a little difficult, I hope you find the strength and support you need to get through them. Don't forget to celebrate your small wins too, okay? You deserve good things, not just today but on ordinary days din. Here's to a lovely 2027, Mimi. I’m wishing you nothing but the best. Take care always, and enjoy every little bit of this year. ✨</p>
+  <div class="secret-sign">A tiny extra, just for you · 2027</div>
+  <div class="rule"></div>
+  <p class="sub">There. Now you can officially enjoy your new year. 🌙</p>
+  <button id="encoreDoor" class="hidden">Wait… one tiny encore?</button>
+  <p id="encoreNote" class="gift-note hidden">HAHAHA, okay promise, last na talaga. Wishing you a year full of little plot twists — the good kind. Happy 2027 again, Mimi! ✨</p>
+</div>
+</section>
+</main>
+<div class="midnight" id="midnight" aria-live="polite"><div><p>Wait… there’s something else.</p><strong>One more second.</strong></div></div>
+<canvas class="burst" id="burst"></canvas>
+<button id="soundToggle" class="sound-toggle" type="button" aria-label="Tap anywhere to start music" title="Tap anywhere to start music; use this button to mute">♫</button>
+<footer>MADE FOR A LITTLE MIDNIGHT MOMENT</footer>
+<script>
+(function(){
+const sky=document.getElementById('sky');
+const soundButton=document.getElementById('soundToggle');
+let audioContext=null,masterGain=null,musicGain=null,audioStarted=false,soundMuted=false,musicTimer=null,musicStep=0;
+const melody=[523.25,659.25,783.99,1046.5,783.99,659.25,587.33,783.99,880,1046.5,1174.66,1046.5,783.99,659.25,587.33,523.25];
+const bassline=[130.81,130.81,164.81,164.81,174.61,174.61,146.83,146.83];
+const chords=[[523.25,659.25,783.99],[440,554.37,659.25],[349.23,440,523.25],[392,493.88,587.33]];
+function makeTone(freq,duration=1.1,volume=.035,wave='sine',delay=0){
+ if(!audioContext||soundMuted||audioContext.state!=='running')return;
+ const now=audioContext.currentTime+delay,osc=audioContext.createOscillator(),gain=audioContext.createGain();
+ osc.type=wave;osc.frequency.setValueAtTime(freq,now);
+ gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),now+.045);
+ gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+ osc.connect(gain);gain.connect(musicGain||masterGain);osc.start(now);osc.stop(now+duration+.04);
+}
+function playSfx(kind){
+ if(!audioContext||!audioStarted||soundMuted||audioContext.state!=='running')return;
+ const now=audioContext.currentTime;
+ const notes={tap:[740,.12,.025],star:[1174.66,.65,.055],envelope:[587.33,.3,.04],gift:[880,.7,.05],transition:[440,.55,.035],moon:[659.25,.42,.035],sparkle:[987.77,.38,.035],firework:[196,.75,.045],reveal:[783.99,.6,.045],click:[523.25,.18,.025]};
+ const [freq,duration,volume]=notes[kind]||notes.tap;
+ makeTone(freq,duration,volume,'sine');
+ if(kind==='star'||kind==='gift'||kind==='reveal'){makeTone(freq*1.25,duration*.72,volume*.55,'triangle',.11);makeTone(freq*1.5,duration*.58,volume*.35,'sine',.22)}
+ if(kind==='firework'){makeTone(freq*2.02,.55,volume*.3,'triangle',.08);makeTone(freq*3.01,.42,volume*.2,'sine',.16)}
+ if(kind==='transition'){makeTone(freq*1.5,.45,volume*.45,'sine',.12)}
+}
+function musicLoop(){
+ if(!audioStarted||soundMuted||!audioContext||audioContext.state!=='running')return;
+ const step=musicStep%16;
+ const freq=melody[step];
+ const bass=bassline[Math.floor(step/2)%bassline.length];
+ // Bright, bouncy lead with a little bell-like harmony.
+ makeTone(freq,.31,.052,'triangle');
+ if(step%2===1)makeTone(freq*2,.18,.012,'sine',.045);
+ // A warm bass pulse and a soft kick keep the rhythm moving.
+ makeTone(bass,.22,.045,'sine');
+ if(step%4===0)makeTone(92,.13,.075,'sine');
+ // Little offbeat sparkle and chord stabs give it a celebratory lift.
+ if(step%2===1)makeTone(1760,.055,.012,'sine',.035);
+ if(step%4===0){const chord=chords[Math.floor(step/4)];chord.forEach((n,i)=>makeTone(n,.48,.014,'sine',i*.025));}
+ musicStep++;
+ musicTimer=setTimeout(musicLoop,380);
+}
+async function startSoundtrack(){
+ if(audioStarted)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  audioContext=new AC();masterGain=audioContext.createGain();masterGain.gain.value=.95;masterGain.connect(audioContext.destination);
+  musicGain=audioContext.createGain();musicGain.gain.value=.9;musicGain.connect(masterGain);
+  await audioContext.resume();audioStarted=true;soundButton.textContent='♫';soundButton.setAttribute('aria-label','Mute music and sound effects');soundButton.title='Music and sound effects are on';
+  musicLoop();
+  makeTone(1046.5,.8,.07,'sine');makeTone(1318.5,.7,.045,'triangle',.12);makeTone(1568,.9,.035,'sine',.24);
+ }catch(e){soundButton.textContent='♪';soundButton.title='Tap to enable sound'}
+}
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#soundToggle'))return;startSoundtrack()},{once:true,capture:true});
+document.addEventListener('keydown',e=>{if(e.target.closest('#soundToggle'))return;startSoundtrack()},{once:true,capture:true});
+soundButton.addEventListener('click',async()=>{
+ if(!audioStarted){await startSoundtrack();return}
+ soundMuted=!soundMuted;
+ if(audioContext&&audioContext.state==='suspended'&&!soundMuted)await audioContext.resume();
+ soundButton.textContent=soundMuted?'♪×':'♫';soundButton.setAttribute('aria-label',soundMuted?'Turn music and sound effects on':'Mute music and sound effects');soundButton.title=soundMuted?'Sound is muted':'Music and sound effects are on';
+ if(musicTimer){clearTimeout(musicTimer);musicTimer=null}
+ if(!soundMuted)musicLoop();
+});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button');if(!el||el===soundButton)return;
+ if(el.id==='makeStar')playSfx('star');
+ else if(el.id==='orbitButton')playSfx('star');
+ else if(el.id==='giftBox')playSfx('star');
+ else if(el.classList.contains('moon-charm'))playSfx('moon');
+ else if(el.classList.contains('star-sidekick'))playSfx('sparkle');
+ else if(el.classList.contains('next-scene')||el.id==='finish'||el.classList.contains('secret-trigger'))playSfx('transition');
+ else if(el.classList.contains('secret-speck')||el.id==='vanishReveal')playSfx('reveal');
+ else if(el.id==='encoreDoor'||el.id==='vanishTrigger')playSfx('sparkle');
+ else playSfx('tap');
+},true);
+
+const sidekick=document.createElement('button');sidekick.type='button';sidekick.className='star-sidekick';sidekick.innerHTML='<span class="sidekick-spark">✦</span><span class="sidekick-face">•ᴗ•</span>';sidekick.setAttribute('aria-label','A tiny star friend');document.body.appendChild(sidekick);
+let starTaps=0;sidekick.addEventListener('click',()=>{starTaps++;sidekick.classList.remove('happy','dizzy');void sidekick.offsetWidth;sidekick.classList.add(starTaps%4===0?'dizzy':'happy');sidekick.querySelector('.sidekick-face').textContent=starTaps%4===0?'xᴗx':starTaps%3===0?'>ᴗ<':starTaps%2===0?'•o•':'•ᴗ•';const note=document.createElement('span');note.className='moon-goodbye';note.textContent=starTaps===1?'Oh! You found my good side.':starTaps%4===0?'Hala, hilo na ako.':'Hehe, again!';note.style.left='5%';note.style.bottom='16%';note.style.top='auto';document.body.appendChild(note);setTimeout(()=>note.remove(),1500)});
+const moon=document.createElement('button');moon.type='button';moon.className='moon-charm';moon.textContent='☾';moon.setAttribute('aria-label','Say hello to the little moon');moon.title='Psst. Tap me.';document.body.appendChild(moon);let moonNapTimer;function scheduleMoonNap(){clearTimeout(moonNapTimer);moonNapTimer=setTimeout(()=>{if(Math.random()>.45){moon.classList.add('napping');setTimeout(()=>moon.classList.remove('napping'),1200)}scheduleMoonNap()},18000+Math.random()*14000)}scheduleMoonNap();let activeSceneIndex=0;let confessionSeen=false;const moonLines=[['hi, Mimi! 🌙','Hoy, welcome to 2027!','Okay, main character entrance mo na.'],['Psst… may tiny note ka.','I’m just checking if you opened the envelope. Hehe.'],['Reminder lang: good things are allowed to find you.','Moon-approved reminder. 🌙'],['Vibe check muna tayo. 🔮','2027 is looking suspiciously promising.'],['Aba, may gift request pa. 👀','Sige, pagbigyan natin. 😂'],['Make a good wish ha. I’ll keep watch.','Star duty: activated.'],['Okay, that’s a wrap… or is it?','I’m not crying, may stardust lang.'],['Sige, last note na talaga. Probably.','Take your time reading, no rush.']];moon.addEventListener('click',()=>{moon.classList.remove('blink','peek');void moon.offsetWidth;moon.classList.add(Math.random()>.5?'blink':'peek');const note=document.createElement('span');note.className='moon-goodbye';note.textContent=confessionSeen?'AYIEEEE. Narinig ko ’yon. Crush na crush pala ha. 👀💗':moonLines[activeSceneIndex][Math.floor(Math.random()*moonLines[activeSceneIndex].length)];note.style.right='6%';note.style.top='19%';document.body.appendChild(note);setTimeout(()=>note.remove(),1800)});
+// Tiny hidden stars: each one has a different little message.
+['A tiny reminder: you’re doing better than you think. ✨','Plot twist: good things can happen on ordinary Tuesdays too.','Secret discovered! Claim one (1) imaginary high-five.'].forEach((msg,i)=>{const b=document.createElement('button');b.type='button';b.className='secret-speck s'+(i+1);b.textContent='✧';b.setAttribute('aria-label','A tiny hidden sparkle');b.addEventListener('click',()=>{if(b.classList.contains('found'))return;b.classList.add('found');const t=document.createElement('span');t.className='moon-goodbye';t.textContent=msg;t.style.left=i===1?'auto':'8%';t.style.right=i===1?'8%':'auto';t.style.top=i===2?'auto':(i===0?'31%':'auto');t.style.bottom=i===2?'28%':(i===1?'30%':'auto');document.body.appendChild(t);setTimeout(()=>{t.remove();b.remove()},2800)});document.body.appendChild(b)});
+function sendShootingStar(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const star=document.createElement('i');star.className='shooting-star';document.body.appendChild(star);setTimeout(()=>star.remove(),1400);setTimeout(sendShootingStar,11000+Math.random()*9000)}setTimeout(sendShootingStar,6500);
+document.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;for(let i=0;i<4;i++){const p=document.createElement('span');p.className='tap-spark';p.textContent=['✦','✧','·'][i%3];p.style.left=(e.clientX+(Math.random()*24-12))+'px';p.style.top=(e.clientY+(Math.random()*18-9))+'px';p.style.setProperty('--dx',(Math.random()*70-35)+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),850)}});for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.opacity=(.2+Math.random()*.7);sky.appendChild(s)}
+// January 1, 2027 00:00:00 in Manila (UTC+8) = 2026-12-31T16:00:00Z.
+const target=Date.UTC(2026,11,31,16,0,0);
+const countdownTeasers=[
+ "Bumalik ka na naman? 👀 Curious ka na ba? Hindi pa puwede, hehe.",
+ "Reminder lang: may surprise dito. At oo, worth the wait 'to. 🤭",
+ "Checking the countdown again won't make midnight come faster… pero cute effort. 😂",
+ "May tinatago ako. Hindi ko sasabihin. Kahit tanungin mo pa ako nicely. 😌",
+ "If you're reading this again, consider this your tiny hint: get ready to smile. ✨",
+ "Uy, excited ka na? Same. Pero shhh… secret muna. 🤫",
+ "One little surprise is waiting here. No peeking behind the curtain! 🎀",
+ "Aba, regular visitor na yata kita. May points system ba 'to? 😂"
+];
+const teaseNode=document.getElementById('countdownTease');
+if(teaseNode){
+ let teaseIndex=0;
+ try{
+  const previous=Number(localStorage.getItem('mimiCountdownTeaseIndex'));
+  teaseIndex=Number.isInteger(previous)&&previous>=0?(previous+1)%countdownTeasers.length:0;
+  localStorage.setItem('mimiCountdownTeaseIndex',String(teaseIndex));
+ }catch(_){teaseIndex=Math.floor(Math.random()*countdownTeasers.length)}
+ teaseNode.textContent=countdownTeasers[teaseIndex];
+}
+const visitRewards=[
+ "Certified Midnight Detective 👀",
+ "Professional Countdown Checker 🕵️",
+ "Gold Medal in Being Curious 🥇",
+ "Official Member of the No-Peeking Club 🤫",
+ "Midnight VIP. Very Important Person. 🎀",
+ "Achievement unlocked: Bumalik Na Naman 😂",
+ "Chief Excitement Officer for 2027 ✨",
+ "You have excellent taste in surprises. Obviously. 😌"
+];
+try{
+ const visits=Math.max(0,Number(localStorage.getItem('mimiCountdownVisits'))||0);
+ const rewardIndex=visits%visitRewards.length;
+ const rewardNode=document.getElementById('visitReward');
+ if(rewardNode)rewardNode.textContent=visitRewards[rewardIndex];
+ localStorage.setItem('mimiCountdownVisits',String(visits+1));
+}catch(_){}
+document.querySelectorAll('#midnightChecklist input[data-check]').forEach(box=>{
+ const key='mimiMidnightCheck_'+box.dataset.check;
+ try{box.checked=localStorage.getItem(key)==='1'}catch(_){}
+ box.addEventListener('change',()=>{try{localStorage.setItem(key,box.checked?'1':'0')}catch(_){}});
+});
+const glitchLines=[
+ "Hoy. May countdown number na nagpa-cute. 😂",
+ "Walang nangyayari dito. Definitely. 👀",
+ "The clock said: kalma lang, excited ka lang. 😭",
+ "Tiny system check: surprise still classified. 🤫",
+ "Did that number just wink? Baka pagod ka lang. 😌"
+];
+let glitchTimer;
+function countdownGlitch(){
+ const node=document.getElementById('countdownGlitch'),secondsNode=document.getElementById('seconds');
+ if(!node||!secondsNode||document.getElementById('waiting').classList.contains('countdown-final'))return;
+ node.textContent=glitchLines[Math.floor(Math.random()*glitchLines.length)];
+ secondsNode.classList.remove('glitch');void secondsNode.offsetWidth;secondsNode.classList.add('glitch');
+ setTimeout(()=>secondsNode.classList.remove('glitch'),500);
+ glitchTimer=setTimeout(countdownGlitch,19000+Math.random()*18000);
+}
+glitchTimer=setTimeout(countdownGlitch,14000);
+const params=new URLSearchParams(location.search);
+const preview=params.get('preview')==='1';
+const waiting=document.getElementById('waiting'),arrival=document.getElementById('arrival');
+let unlocked=false;
+function unlock(){if(unlocked)return;unlocked=true;const veil=document.getElementById('midnight');setTimeout(()=>{veil.classList.add('show');setTimeout(()=>{waiting.classList.add('hidden');arrival.classList.remove('hidden');arrival.classList.add('reveal');fireworks();setTimeout(sendWanderingStar,9000);setTimeout(()=>veil.classList.remove('show'),700)},1700)},preview?350:0)}
+function tick(){
+ const left=target-Date.now();
+ if(left<=10_000){document.getElementById('waiting').classList.add('countdown-final');const tease=document.getElementById('countdownTease');if(tease)tease.textContent='OKAY, THIS IS REALLY HAPPENING. READY NA? 😭✨';const glitch=document.getElementById('countdownGlitch');if(glitch)glitch.textContent='No more teasing. Midnight is almost here. 💗';}
+ if(left<=0){unlock();return}
+ const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
+ document.getElementById('days').textContent=String(d).padStart(2,'0');
+ document.getElementById('hours').textContent=String(h).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+}
+if(preview)unlock();else{tick();setInterval(tick,250)}
+let sceneBusy=false;
+function showScene(n){if(sceneBusy)return;activeSceneIndex=n;const scenes=[...document.querySelectorAll('#arrival .scene')],current=scenes.find(el=>el.classList.contains('active'));if(!current||Number(current.id.replace('scene',''))===n)return;sceneBusy=true;const arrivalPanel=document.getElementById('arrival');const effects=['fx-stars','fx-soft','fx-pop','fx-portal','fx-finale','fx-glitter'];arrivalPanel.classList.remove('fx-stars','fx-soft','fx-pop','fx-finale','fx-portal','fx-glitter');arrivalPanel.classList.add(effects[n]||'fx-glitter');current.classList.add('leaving');sidekick.classList.remove('dizzy');void sidekick.offsetWidth;sidekick.classList.add('dizzy');setTimeout(()=>{current.classList.remove('active','leaving');scenes[n].classList.add('active');sceneBusy=false;setTimeout(()=>arrivalPanel.classList.remove('fx-stars','fx-soft','fx-pop','fx-finale','fx-portal','fx-glitter'),1250);if(n===4)fireworks()},430)}
+document.querySelectorAll('.next-scene').forEach(btn=>btn.addEventListener('click',()=>{if(!btn.dataset.teased){btn.dataset.teased='1';btn.classList.add('button-tease');btn.textContent=btn.dataset.next==='1'?'Hehe, not yet. Tap again!':'Nice try. One more tap!';setTimeout(()=>btn.classList.remove('button-tease'),650);return}showScene(Number(btn.dataset.next))}));
+document.getElementById('encoreDoor').addEventListener('click',function(){this.classList.add('hidden');document.getElementById('encoreNote').classList.remove('hidden');fireworks();sidekick.classList.add('happy');setTimeout(()=>{if(!document.getElementById('scene7').classList.contains('active'))return;const pop=document.createElement('div');pop.className='chaos-toast';pop.innerHTML='<div class="chaos-card"><strong>WAIT LANG. 😭</strong><p>May nakalimutan pala akong sabihin… promise, cute lang ’to.</p><button type="button" id="bonusReveal">Okay, ano na naman? 😂</button></div>';document.body.appendChild(pop);document.getElementById('bonusReveal').addEventListener('click',()=>{pop.remove();document.body.classList.add('crew-finale');sidekick.classList.add('happy');moon.classList.add('wave');fireworks();const last=document.createElement('div');last.className='chaos-toast';last.innerHTML='<div class="chaos-card confession-card"><strong>BREAKING NEWS: may aamin lang. 😭💗</strong><p>Tanong ka nang tanong kung crush kita… <b>crush ngani kita, hahaha!</b> Ikaw ang crushicakes, honeybunch sugar plum, at babycakes ko. Ayan ha, official announcement na. Baka kasi mamaya itanong mo na naman. 😂💗</p><p class="confession-foot">Happy New Year, crushie. Hehe. ✨</p><button type="button" id="crewOkay">HAHAHA okay, noted. 😂</button></div>';document.body.appendChild(last);confessionSeen=true;document.getElementById('crewOkay').addEventListener('click',()=>{
+ last.remove();document.body.classList.remove('crew-finale');
+ const star=document.createElement('i');star.className='final-star';document.body.appendChild(star);setTimeout(()=>star.remove(),1900);
+ setTimeout(()=>{
+  const reminder=document.createElement('div');reminder.className='chaos-toast';reminder.innerHTML='<div class="chaos-card"><strong>One last shooting star. ✨</strong><p>Make a wish for yourself, too. You deserve it. 💛</p><button type="button" id="lastEncore">Okay, NOW we’re done. 😂</button></div>';document.body.appendChild(reminder);
+  document.getElementById('lastEncore').addEventListener('click',()=>{
+   reminder.remove();fireworks();playSfx('reveal');
+   const encore=document.createElement('div');encore.className='chaos-toast';encore.innerHTML='<div class="chaos-card"><strong>BONUS UNLOCKED! 🎆</strong><p>Your first little universe of 2027 is officially complete. May this year be kind to you, Mimi. Keep shining, okay? ✨</p><button type="button" id="closeEncore">Hehe. Happy 2027! 💗</button></div>';document.body.appendChild(encore);
+   document.getElementById('closeEncore').addEventListener('click',()=>{
+   encore.remove();
+   const memory=document.createElement('div');
+   memory.className='chaos-toast memory-moment';
+   memory.innerHTML='<div class="chaos-card"><div class="memory-orbit">✧</div><strong>Your first little universe of 2027</strong><p class="memory-date">01 · 01 · 2027</p><p>One midnight, a few wishes, a little bit of kulit, and a tiny universe made just for you. Here’s to all the lovely little moments still waiting to happen, Mimi. ✨</p><p class="memory-ps">P.S. Sana, somewhere in 2027, may random moment na bigla kang mapapangiti—and sana maalala mong you deserve that kind of happiness. No reason needed. Hehe. 💗</p><p class="photo-hint">This little moment is yours. Screenshot it if you want to keep it. ✨</p><button type="button" id="keepMemory">Close keepsake & finish ✨</button></div>';
+   document.body.appendChild(memory);
+   playSfx('reveal');
+   const finishMemory=()=>{
+    memory.remove();
+    document.body.classList.remove('crew-finale');
+    playSfx('reveal');
+   };
+   memory.querySelector('#keepMemory').addEventListener('click',finishMemory);
+   memory.addEventListener('click',event=>{
+    if(event.target===memory)finishMemory();
+   });
+  });
+  });
+ },1050);
+})})},2200)});
+// One playful New Year-only interaction: a spinning 2027 vibe check.
+const vibeReadings=[
+ "Your 2027 vibe: soft life, loud laughter, and absolutely no unnecessary drama. Approved. 💅",
+ "Forecast says: main-character growth with a suspicious amount of cute little plot twists. 👀",
+ "Your energy this year: brave choices, cozy days, spontaneous kulit, and very good snacks. 😂",
+ "The official reading: more reasons to say 'HALA, ANG saya!' and fewer reasons to overthink. ✨",
+ "2027 has assigned you: CEO of your own happiness. Benefits include rest days and extra dessert. 🍰",
+ "Vibe detected: quietly becoming the best version of yourself. Ayie, character development! 🌷"
+];
+let vibeIndex=0;
+document.getElementById('vibeButton').addEventListener('click',()=>{
+ const button=document.getElementById('vibeButton');
+ const orb=document.getElementById('vibeOrb');
+ const result=document.getElementById('vibeResult');
+ if(button.disabled)return;
+ button.disabled=true;
+ result.classList.remove('hidden');
+ result.textContent='Analyzing the vibes… please do not disturb the very serious science. 🧪';
+ orb.classList.add('spinning');
+ let ticks=0;
+ const spin=setInterval(()=>{
+  orb.textContent=['✦','✧','✺','✹'][ticks%4];
+  ticks++;
+  if(ticks>=10){
+   clearInterval(spin);
+   orb.classList.remove('spinning');
+   result.textContent=vibeReadings[Math.floor(Math.random()*vibeReadings.length)];
+   button.textContent='Run the vibe check again 😂';
+   button.disabled=false;
+   playSfx('reveal');
+  }
+ },115);
+});
+document.getElementById('giftRequestReveal').addEventListener('click',function(){
+ const reveal=document.getElementById('giftRequestReal');
+ reveal.classList.remove('hidden');
+ this.textContent='REQUEST OFFICIALLY SUBMITTED. 😂';
+ this.disabled=true;
+ playSfx('reveal');
+});
+document.getElementById('vanishTrigger').addEventListener('click',function(){this.classList.add('hidden');const note=document.createElement('p');note.className='vanish-message';note.textContent='Oops… this little thought almost floated away: I hope something unexpectedly lovely finds you this year. ✨';this.insertAdjacentElement('afterend',note);setTimeout(()=>{note.remove();document.getElementById('vanishReveal').classList.remove('hidden')},3300)});document.getElementById('vanishReveal').addEventListener('click',function(){this.classList.add('hidden');document.getElementById('vanishKept').classList.remove('hidden')});
+document.getElementById('orbitButton').addEventListener('click',function(){this.classList.add('orbit-active');this.textContent='✦';this.disabled=true;document.getElementById('orbitNote').classList.remove('hidden')});document.getElementById('giftBox').addEventListener('click',function(){this.textContent='✦';this.classList.add('orbit-active');this.disabled=true;document.getElementById('giftNote').classList.remove('hidden');document.getElementById('finish').classList.remove('hidden')});document.getElementById('makeStar').addEventListener('click',function(){if(this.dataset.done)return;this.dataset.done='1';this.classList.add('chosen');this.textContent='✧';this.disabled=true;document.getElementById('wish').textContent='Your wish is on its way…';document.getElementById('constellation').classList.remove('hidden');setTimeout(()=>{document.getElementById('wish').textContent='Look. Your little star found its place.';document.getElementById('finaleLine').classList.remove('hidden');document.getElementById('giftWrap').classList.remove('hidden');const next=document.getElementById('finish');next.textContent='Continue to the finale ✨';next.classList.remove('hidden');fireworks()},1900)});
+document.getElementById('finish').addEventListener('click',()=>showScene(6));
+const secretDoor=document.getElementById('secretDoor');
+secretDoor.addEventListener('click',()=>showScene(7));
+const revealSecret=()=>{if(!secretDoor.classList.contains('hidden'))return;secretDoor.classList.remove('hidden')};
+const originalShowScene=showScene;
+const sceneObserver=new MutationObserver(()=>{const finale=document.getElementById('scene6');const lastLetter=document.getElementById('scene7');if(lastLetter.classList.contains('active'))setTimeout(()=>{if(lastLetter.classList.contains('active'))document.getElementById('encoreDoor').classList.remove('hidden')},4300);if(finale.classList.contains('active')){moon.classList.remove('wave');void moon.offsetWidth;moon.classList.add('wave');const bye=document.createElement('span');bye.className='moon-goodbye';bye.textContent='Okay, that’s really everything na… unless may next surprise na naman. Hehe. 🌙';document.body.appendChild(bye);setTimeout(()=>bye.remove(),4300);setTimeout(()=>{if(finale.classList.contains('active'))revealSecret()},5200)}});
+sceneObserver.observe(document.getElementById('scene6'),{attributes:true,attributeFilter:['class']});
+
+function sendWanderingStar(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||arrival.classList.contains('hidden'))return;const star=document.createElement('span');star.className='wander-star';star.textContent='✦';star.style.setProperty('--wander-y',(18+Math.random()*58)+'vh');document.body.appendChild(star);setTimeout(()=>star.remove(),5400);setTimeout(sendWanderingStar,14500+Math.random()*9500)}
+function grandFinale(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ fireworks();setTimeout(fireworks,420);setTimeout(fireworks,980);setTimeout(fireworks,1680);
+}
+function fireworks(){
+ playSfx('firework');
+ const c=document.getElementById('burst'),ctx=c.getContext('2d');let w,h,parts=[];
+ function size(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio}size();addEventListener('resize',size);
+ for(let k=0;k<5;k++){const x=w*(.18+Math.random()*.64),y=h*(.18+Math.random()*.42);for(let i=0;i<48;i++){const a=Math.PI*2*i/48,v=(1+Math.random()*3)*devicePixelRatio;parts.push({x,y,dx:Math.cos(a)*v,dy:Math.sin(a)*v,life:55+Math.random()*35,max:90})}}
+ let frame=0;function draw(){ctx.clearRect(0,0,w,h);parts.forEach(p=>{p.x+=p.dx;p.y+=p.dy;p.dy+=.018*devicePixelRatio;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle='#'+(['e8c98e','fff4df','9fb9ed'][Math.floor(p.life/9)%3]);ctx.beginPath();ctx.arc(p.x,p.y,1.5*devicePixelRatio,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;parts=parts.filter(p=>p.life>0);if(parts.length&&frame++<150)requestAnimationFrame(draw);else ctx.clearRect(0,0,w,h)}requestAnimationFrame(draw)
+}
+})();
+</script>
+</body>
+</html>
